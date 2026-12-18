@@ -358,7 +358,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 /* Collection page -------------------------------------------------------- */
 .c-hero { display: grid; grid-template-columns: 60.4% 1fr; min-height: clamp(520px, 62.5vw, 1200px); margin-top: clamp(0px, 1vw, 20px); }
 .c-hero__photo { overflow: hidden; }
-.c-hero__photo img { width: 100%; height: 100%; object-fit: cover; }
+.c-hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; } /* keep the top (face) in frame at full width */
 .c-hero__copy { display: flex; flex-direction: column; padding: clamp(60px, 23vw, 458px) var(--gutter) 0; text-align: center; }
 .c-hero__tagline { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 1.77vw, 34px); line-height: 1.3; }
 .c-hero__body { margin: clamp(16px, 2.2vw, 42px) auto 0; max-width: 560px; font-size: clamp(13px, 1.04vw, 20px); color: var(--ink-2); }
