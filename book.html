@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book a meeting — DOROCY</title>
+  <meta name="description" content="Book a meeting with DOROCY. Send your preferred date and time, and we’ll reply by email.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="book">
+  <main class="book">
+    <header class="book__head">
+      <h1 class="book__title">Book</h1>
+      <a class="book__close" href="index.html" data-close aria-label="Close">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2l36 36M38 2L2 38"/></svg>
+      </a>
+    </header>
+
+    <div class="book__grid">
+      <section class="book__draft" aria-labelledby="draft-title">
+        <h2 class="book__h" id="draft-title">New booking email</h2>
+        <p class="book__lead">Send us your preferred date and time, and we’ll reply by email.</p>
+        <dl class="book__meta">
+          <div><dt>To</dt><dd>DOROCY BM team</dd></div>
+          <div><dt>Subject</dt><dd>Meeting booking request</dd></div>
+        </dl>
+        <div class="book__preview" data-preview hidden>
+          <p class="book__preview-label">Email draft</p>
+          <p class="book__preview-body" data-preview-body></p>
+        </div>
+      </section>
+
+      <form class="book__form" novalidate data-book-form>
+        <div class="field">
+          <label for="b-name">Name</label>
+          <input id="b-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="b-email">Reply email</label>
+          <input id="b-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field">
+          <label for="b-date">Preferred date</label>
+          <input id="b-date" name="date" type="text" data-type="date" placeholder="Select a date" required>
+        </div>
+        <div class="field">
+          <label for="b-time">Preferred time</label>
+          <input id="b-time" name="time" type="text" data-type="time" placeholder="Select a time" min="10:00" max="19:00" step="1800" required>
+        </div>
+        <div class="field field--wide">
+          <label for="b-msg">Message (optional)</label>
+          <textarea id="b-msg" name="message" rows="4" placeholder="Tell us what the meeting is about or share any special requests."></textarea>
+        </div>
+        <p class="book__error" data-error role="alert" hidden></p>
+        <div class="book__actions">
+          <button class="book__send arrow" type="submit">Send&nbsp;<span class="arw" aria-hidden="true">&gt;</span></button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

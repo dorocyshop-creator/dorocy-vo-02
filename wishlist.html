@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wishlist — DOROCY</title>
+  <meta name="description" content="Your saved DOROCY pieces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="wishlist">
+
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html" aria-label="DOROCY home"><img src="assets/logo.svg" alt="DOROCY" width="242" height="30"></a>
+  </header>
+
+  <main>
+    <section class="wl-head">
+      <div class="wl-head__top">
+        <h1 class="wl-head__title">Wishlist</h1>
+        <a class="wl-head__close" href="index.html" data-wl-close aria-label="Close wishlist">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2l36 36M38 2L2 38"/></svg>
+        </a>
+      </div>
+      <div class="wl-bar" data-wl-bar>
+        <div class="wl-bar__left">
+          <button class="wl-check" type="button" data-wl-select aria-pressed="false" aria-label="Choose pieces to include">
+            <svg viewBox="0 0 20 15" aria-hidden="true"><path d="M1.5 7.5l5.5 5.5L18.5 1.5"/></svg>
+          </button>
+          <a class="wl-bar__inquire" href="#" data-wl-inquire>Inquire</a>
+          <span class="wl-bar__rule" aria-hidden="true"></span>
+          <span class="wl-bar__count" data-wl-count aria-live="polite">0</span>
+        </div>
+        <div class="wl-bar__right">
+          <button class="wl-bar__cancel" type="button" data-wl-cancel hidden>Cancel</button>
+          <a class="wl-bar__go" href="#" data-wl-go aria-label="Continue to inquiry">&gt;</a>
+        </div>
+      </div>
+      <p class="wl-hint" data-wl-hint hidden>Choose the pieces to include in your inquiry.</p>
+    </section>
+    <section class="wishlist" aria-label="Saved pieces">
+      <div class="wl-groups" data-wish-grid></div>
+      <div class="wishlist__empty" data-wish-empty hidden>
+        <p>Your wishlist is empty. Tap the heart on any piece to keep it here.</p>
+        <a class="u arrow" href="collection.html?line=weave">Explore the lines&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+      </div>    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div>
+        <a class="footer__logo" href="index.html"><img src="assets/logo.svg" alt="DOROCY" width="242" height="30"></a>
+        <dl class="footer__contact">
+          <dt>Email</dt><dd><a href="mailto:dorocyshop@gmail.com">dorocyshop@gmail.com</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/821084022520" target="_blank" rel="noopener">+82 10 8402 2520</a></dd>
+        </dl>
+      </div>
+      <div class="footer__cta">
+        <a class="arrow" href="book.html" data-book>Book a meeting&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+        <a class="arrow" href="#" data-mail="Line sheet request">Request line sheet&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Contact</p>
+  </footer>
+
+  <nav class="fnav" data-open="false" aria-label="Quick navigation">
+    <ul class="fnav__menu" id="fnav-menu">
+      <li><a class="fnav__item glass" data-line="weave" href="collection.html?line=weave">Weave</a></li>
+      <li><a class="fnav__item glass" data-line="yooyoung" href="collection.html?line=yooyoung">Yooyoung</a></li>
+      <li><a class="fnav__item glass" data-line="impasto" href="collection.html?line=impasto">Impasto</a></li>
+    </ul>
+    <div class="fnav__bar glass">
+      <a class="fnav__link" href="wishlist.html">Wish</a>
+      <button class="fnav__toggle" type="button" aria-expanded="false" aria-controls="fnav-menu" aria-label="Open lines menu">
+        <svg class="fnav__star" viewBox="0 0 50 75" aria-hidden="true"><path d="M25 0l3.55 28.45a5.9 5.9 0 0 0 4.59 5.1L50 37.5l-16.92 4.12a5.9 5.9 0 0 0-4.53 5.08L25 75l-3.55-28.3a5.9 5.9 0 0 0-4.53-5.08L0 37.5l16.87-3.95a5.9 5.9 0 0 0 4.58-5.1Z"/></svg>
+        <svg class="fnav__x" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+      </button>
+      <a class="fnav__link" href="book.html" data-book>Book</a>
+    </div>
+  </nav>
+
+  <div class="search" aria-hidden="true" role="dialog" aria-label="Search pieces" id="search">
+    <div class="search__top">
+      <label class="sr-only" for="q">Search</label>
+      <input class="search__input" id="q" type="search" placeholder="Search pieces" autocomplete="off">
+      <button class="search__close" type="button">Close</button>
+    </div>
+    <p class="search__meta"></p>
+    <div class="grid search__results"></div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

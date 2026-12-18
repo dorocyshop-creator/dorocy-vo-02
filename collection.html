@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Collection — DOROCY</title>
+  <meta name="description" content="DOROCY lines — Weave, Yooyoung and Impasto. Contemporary fine jewelry from Seoul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="collection">
+
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html" aria-label="DOROCY home"><img src="assets/logo.svg" alt="DOROCY" width="242" height="30"></a>
+  </header>
+
+  <main>
+    <section class="c-hero" data-c-hero>
+      <div class="c-hero__stage">
+        <div class="c-hero__photo"><img data-c-photo src="assets/img/collection-hero.jpg" alt="" width="1740" height="1800" decoding="async"></div>
+        <div class="c-hero__copy">
+          <p class="c-hero__tagline reveal" data-c-tagline></p>
+          <p class="c-hero__body reveal" data-c-body></p>
+          <h1 class="c-hero__name" data-c-name></h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog" aria-label="Pieces">
+      <div class="catalog__bar">
+        <p class="count"><span class="count__label">pieces</span><span class="count__rule" aria-hidden="true"></span><span class="count__num" data-c-count></span></p>
+        <div class="filters" role="group" aria-label="Filter by type">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="rings" aria-pressed="false">Rings</button>
+          <button type="button" data-filter="earrings" aria-pressed="false">Earrings</button>
+          <button type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button>
+          <button type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+        </div>
+      </div>
+      <div class="grid" data-grid></div>
+      <p class="empty" data-empty hidden>No pieces of this type in the line yet.</p>
+    </section>
+
+    <section class="house" aria-labelledby="house-title">
+      <div class="house__grid">
+        <div class="house__media">
+          <img class="house__arch reveal" src="assets/img/house-arch.jpg" alt="DOROCY house, stained-glass arch entrance" loading="lazy" decoding="async" width="1060" height="1160">
+          <img class="house__necklace reveal" src="assets/img/about-necklace.jpg" alt="Pearl necklace on display" loading="lazy" decoding="async" width="520" height="520">
+        </div>
+        <div class="house__copy reveal">
+          <p class="eyebrow">House</p>
+          <h2 class="about__title" id="house-title">Seoul, since 2003.</h2>
+          <p class="about__text">Every piece goes from drawing to finished jewel under one roof, from research and design to quality control.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lines lines--other" aria-labelledby="other-title">
+      <p class="lines__eyebrow reveal">From our design drawings.</p>
+      <h2 class="lines__title reveal" id="other-title">Other Lines</h2>
+      <div class="lines__rule"></div>
+      <div class="lines__grid reveal" data-other-lines></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div>
+        <a class="footer__logo" href="index.html"><img src="assets/logo.svg" alt="DOROCY" width="242" height="30"></a>
+        <dl class="footer__contact">
+          <dt>Email</dt><dd><a href="mailto:dorocyshop@gmail.com">dorocyshop@gmail.com</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/821084022520" target="_blank" rel="noopener">+82 10 8402 2520</a></dd>
+        </dl>
+      </div>
+      <div class="footer__cta">
+        <a class="arrow" href="book.html" data-book>Book a meeting&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+        <a class="arrow" href="#" data-mail="Line sheet request">Request line sheet&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Contact</p>
+  </footer>
+
+  <nav class="fnav" data-open="false" aria-label="Quick navigation">
+    <ul class="fnav__menu" id="fnav-menu">
+      <li><a class="fnav__item glass" data-line="weave" href="collection.html?line=weave">Weave</a></li>
+      <li><a class="fnav__item glass" data-line="yooyoung" href="collection.html?line=yooyoung">Yooyoung</a></li>
+      <li><a class="fnav__item glass" data-line="impasto" href="collection.html?line=impasto">Impasto</a></li>
+    </ul>
+    <div class="fnav__bar glass">
+      <a class="fnav__link" href="wishlist.html">Wish</a>
+      <button class="fnav__toggle" type="button" aria-expanded="false" aria-controls="fnav-menu" aria-label="Open lines menu">
+        <svg class="fnav__star" viewBox="0 0 50 75" aria-hidden="true"><path d="M25 0l3.55 28.45a5.9 5.9 0 0 0 4.59 5.1L50 37.5l-16.92 4.12a5.9 5.9 0 0 0-4.53 5.08L25 75l-3.55-28.3a5.9 5.9 0 0 0-4.53-5.08L0 37.5l16.87-3.95a5.9 5.9 0 0 0 4.58-5.1Z"/></svg>
+        <svg class="fnav__x" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+      </button>
+      <a class="fnav__link" href="book.html" data-book>Book</a>
+    </div>
+  </nav>
+
+  <div class="search" aria-hidden="true" role="dialog" aria-label="Search pieces" id="search">
+    <div class="search__top">
+      <label class="sr-only" for="q">Search</label>
+      <input class="search__input" id="q" type="search" placeholder="Search pieces" autocomplete="off">
+      <button class="search__close" type="button">Close</button>
+    </div>
+    <p class="search__meta"></p>
+    <div class="grid search__results"></div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

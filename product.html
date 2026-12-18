@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DOROCY</title>
+  <meta name="description" content="DOROCY lines — Weave, Yooyoung and Impasto. Contemporary fine jewelry from Seoul.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="product">
+
+  <header class="site-header">
+    <a class="site-header__back back-link" data-pd-back href="collection.html"><span aria-hidden="true">←</span> <span class="u">Back</span></a>
+  </header>
+
+  <main>
+    <section class="pd">
+      <div class="pd__photo"><img data-pd-img src="assets/img/cards/placeholder.jpg" alt="" width="925" height="1000" decoding="async"></div>
+      <div class="pd__copy">
+        <p class="pd__line" data-pd-line></p>
+        <h1 class="pd__name" data-pd-name></h1>
+        <p class="pd__lead" data-pd-lead></p>
+        <p class="pd__body" data-pd-body></p>
+        <p class="pd__meta"><span data-pd-desc></span><span data-pd-mat></span></p>
+        <div class="pd__actions">
+          <button class="pd__wish u" type="button" data-pd-wish aria-pressed="false">Add to Wish</button>        </div>
+      </div>
+    </section>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="related__side">
+        <h2 class="related__title" id="related-title"><a data-rel-link href="collection.html"></a></h2>
+        <span class="related__rule" aria-hidden="true"></span>
+        <p class="related__cap" data-rel-cap></p>
+      </div>
+      <div class="rail related__rail" data-rel-rail></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="footer__top">
+      <div>
+        <a class="footer__logo" href="index.html"><img src="assets/logo.svg" alt="DOROCY" width="242" height="30"></a>
+        <dl class="footer__contact">
+          <dt>Email</dt><dd><a href="mailto:dorocyshop@gmail.com">dorocyshop@gmail.com</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/821084022520" target="_blank" rel="noopener">+82 10 8402 2520</a></dd>
+        </dl>
+      </div>
+      <div class="footer__cta">
+        <a class="arrow" href="book.html" data-book>Book a meeting&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+        <a class="arrow" href="#" data-mail="Line sheet request">Request line sheet&nbsp;<span class="arw" aria-hidden="true">&gt;</span></a>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Contact</p>
+  </footer>
+
+  <nav class="fnav" data-open="false" aria-label="Quick navigation">
+    <ul class="fnav__menu" id="fnav-menu">
+      <li><a class="fnav__item glass" data-line="weave" href="collection.html?line=weave">Weave</a></li>
+      <li><a class="fnav__item glass" data-line="yooyoung" href="collection.html?line=yooyoung">Yooyoung</a></li>
+      <li><a class="fnav__item glass" data-line="impasto" href="collection.html?line=impasto">Impasto</a></li>
+    </ul>
+    <div class="fnav__bar glass">
+      <a class="fnav__link" href="wishlist.html">Wish</a>
+      <button class="fnav__toggle" type="button" aria-expanded="false" aria-controls="fnav-menu" aria-label="Open lines menu">
+        <svg class="fnav__star" viewBox="0 0 50 75" aria-hidden="true"><path d="M25 0l3.55 28.45a5.9 5.9 0 0 0 4.59 5.1L50 37.5l-16.92 4.12a5.9 5.9 0 0 0-4.53 5.08L25 75l-3.55-28.3a5.9 5.9 0 0 0-4.53-5.08L0 37.5l16.87-3.95a5.9 5.9 0 0 0 4.58-5.1Z"/></svg>
+        <svg class="fnav__x" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13"/></svg>
+      </button>
+      <a class="fnav__link" href="book.html" data-book>Book</a>
+    </div>
+  </nav>
+
+  <div class="search" aria-hidden="true" role="dialog" aria-label="Search pieces" id="search">
+    <div class="search__top">
+      <label class="sr-only" for="q">Search</label>
+      <input class="search__input" id="q" type="search" placeholder="Search pieces" autocomplete="off">
+      <button class="search__close" type="button">Close</button>
+    </div>
+    <p class="search__meta"></p>
+    <div class="grid search__results"></div>
+  </div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Wishlist inquiry — DOROCY</title>
+  <meta name="description" content="Ask DOROCY about your selected pieces or arrange a visit.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,300..500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="inquiry">
+  <main class="inq">
+    <section class="inq__pieces" aria-labelledby="inq-pieces-title">
+      <h2 class="inq__h" id="inq-pieces-title">Selected pieces</h2>
+      <p class="inq__sub">Review your selected pieces before sending your inquiry.</p>
+      <ul class="inq__list" data-inq-list></ul>
+      <p class="inq__none" data-inq-none hidden>No pieces selected. <a class="u" href="wishlist.html">Back to wishlist</a></p>
+    </section>
+
+    <section class="inq__panel" aria-labelledby="inq-title">
+      <div class="inq__head">
+        <a class="inq__back back-link" href="wishlist.html" data-inq-back><span aria-hidden="true">←</span> <span class="u">Back</span></a>
+        <h1 class="inq__title" id="inq-title">Wishlist inquiry</h1>
+        <p class="inq__lead">Ask us about your selected pieces or arrange a visit.</p>
+      </div>
+      <form class="inq__form" novalidate data-inq-form>
+        <div class="field">
+          <label for="i-name">Name</label>
+          <input id="i-name" name="name" type="text" autocomplete="name" placeholder="Enter your name" required>
+        </div>
+        <div class="field">
+          <label for="i-email">Reply email</label>
+          <input id="i-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+        </div>
+        <div class="field field--wide">
+          <label for="i-msg">Message</label>
+          <textarea id="i-msg" name="message" rows="3" placeholder="What would you like to know about these pieces?"></textarea>
+        </div>
+        <p class="book__error" data-error role="alert" hidden></p>
+        <div class="book__actions">
+          <button class="book__send" type="submit">Send&nbsp;<span class="arw" aria-hidden="true">&gt;</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
