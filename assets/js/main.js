@@ -237,7 +237,7 @@
       if (!id || id + ratio === current) return;
       current = id + ratio;
       const f = document.createElement('iframe');
-      f.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1`;
+      f.src = `https://player.vimeo.com/video/${id}?background=1&autoplay=1&loop=1&muted=1&autopause=0&playsinline=1&dnt=1&quality=1080p`;
       f.allow = 'autoplay; fullscreen; picture-in-picture';
       f.referrerPolicy = 'strict-origin-when-cross-origin';
       f.title = 'DOROCY brand film';
