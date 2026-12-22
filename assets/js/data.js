@@ -1,5 +1,5 @@
 /* DOROCY — content data
-   Copy and product list: 비첸자 2027 디자인팀 전달자료 v01 (2026-12-22).
+   Copy: 비첸자 2027 디자인팀 전달자료 v01. Pieces: 261222 제품정보 회신, numbers 1–31 (shaded = on display; 31 under Yooyoung).
    English is public, US spelling, no prices. Product names are provisional. */
 const IMG = 'assets/img/';
 const CARD = IMG + 'cards/';
@@ -60,39 +60,41 @@ window.DOROCY = {
   /* [name, short line, metal, stones, image key in cards/ (or 'placeholder'), main piece] */
   pieces: {
     weave: [
-      ['Weave Turquoise Ring', 'A turquoise cabochon framed in woven gold.', K18, TURQ, 'weave-17', true],
-      ['Weave Turquoise Earrings', 'Turquoise and diamonds set in woven gold.', K18, TURQ, 'placeholder', true],
-      ['Weave Turquoise Pendant', 'A turquoise pendant in matching weave.', K18, TURQ, 'placeholder', true],
-      ['Weave Turquoise Bracelet', 'The turquoise motif, carried to the wrist.', K18, TURQ, 'weave-19', true],
-      ['Weave Marquise Ring, Large', 'A marquise stone set on woven gold.', K14, LAB, 'weave-15'],
-      ['Weave Marquise Ring, Small', 'The same rhythm in a finer scale.', K14, LAB, 'weave-16'],
-      ['Weave Marquise Halo Ring', 'Woven gold cradles a marquise halo.', K18, LAB, 'weave-08'],
-      ['Weave Marquise Halo Necklace', 'A marquise halo suspended on a fine chain.', K18, LAB, 'weave-09'],
-      ['Weave Huggie Earrings', 'Two lines of light cross a woven hoop.', K14, LAB, 'weave-14'],
-      ['Weave Line Necklace', 'A woven line, worn alone or layered.', K14, LAB, 'weave-12'],
-      ['Weave Bracelet', 'Woven links punctuated with diamonds.', K14, LAB, 'weave-13']
+      ['Weave Turquoise Ring', 'An oval turquoise set on gold textured like drawn, interlaced thread. Diamond bands on either side bring light into the rhythm of the gold.', K18, TURQ, 'weave-17', true],
+      ['Weave Turquoise Earrings', 'Earrings that pair the woven gold of the Weave line with oval turquoise and diamonds.', K18, TURQ, 'placeholder', true],
+      ['Weave Turquoise Pendant', 'A pendant of oval turquoise and diamonds, set in the woven gold of the Weave line.', K18, TURQ, 'placeholder', true],
+      ['Weave Turquoise Bracelet', 'The rhythm of crossing gold threads follows the wrist, with oval turquoise and diamonds set along the way.', K18, TURQ, 'weave-19', true],
+      ['Weave Marquise Ring, Large', 'A ring with a marquise-shaped diamond motif on gold textured like woven thread.', K14, LAB, 'weave-15'],
+      ['Weave Marquise Ring, Small', 'The smaller Weave Marquise Ring, with the same marquise-shaped diamond motif on woven gold.', K14, LAB, 'weave-16'],
+      ['Weave Marquise Halo Ring', 'A marquise-cut diamond rises above the woven gold of the band, surrounded by smaller diamonds.', K18, LAB, 'weave-08'],
+      ['Weave Marquise Halo Necklace', 'A marquise-cut diamond surrounded by smaller diamonds, on a gold chain.', K18, LAB, 'weave-09'],
+      ['Weave Huggie Earrings, Small', 'Bands of diamonds cross the woven gold of these earrings, gathering light where the rhythm pauses.', K14, LAB, 'weave-14'],
+      ['Weave Huggie Earrings, Medium', 'The larger size of the Weave Huggie Earrings, combining woven gold with bands of diamonds.', K14, LAB, 'weave-14'],
+      ['Weave Line Necklace', 'The rhythm of a single gold thread, woven along the neckline, with bands of diamonds bringing light to the front.', K14, LAB, 'weave-12'],
+      ['Weave Line Bracelet', 'The bracelet version of the Weave Line Necklace, with bands of diamonds set between the woven gold.', K14, LAB, 'weave-13']
     ],
     impasto: [
-      ['Impasto Bold Necklace', 'Entwined links drawn at a bold scale.', K18, NAT, 'impasto-08', true],
-      ['Impasto Bold Pendant', 'A sculpted link hung on a fine chain.', K18, NAT, 'impasto-09', true],
-      ['Impasto Bold Bracelet', 'Bold links that wrap the wrist.', K18, NAT, 'impasto-10', true],
-      ['Impasto Bold Earrings', 'A sculptural drop finished in pavé.', K18, NAT, 'impasto-11', true],
-      ['Impasto Half-Tennis Bracelet, 3.5 mm', 'Textured links flow into a diamond line.', K14, LAB, 'impasto-06'],
-      ['Impasto Half-Tennis Bracelet, 2.7 mm', 'The same pairing in a finer line.', K14, LAB, 'impasto-07']
+      ['Impasto Bold Necklace', 'The thick, layered brushstroke of impasto, translated into a bold gold chain. Two loops interlock at the center, joined by pavé diamonds.', K18, NAT, 'impasto-08', true],
+      ['Impasto Bold Pendant', 'A pendant that holds the brushstroke of impasto in a single loop of gold, accented with diamonds.', K18, NAT, 'impasto-09', true],
+      ['Impasto Bold Bracelet', 'The bracelet version of the Impasto Bold Necklace. Two loops interlock at the center, changing with the direction of light.', K18, NAT, 'impasto-10', true],
+      ['Impasto Bold Earrings', 'Earrings in the same design as the Impasto Bold Pendant: gold that flows like a brushstroke, accented with diamonds.', K18, NAT, 'impasto-11', true],
+      ['Impasto Half-Tennis Bracelet, 3.5 mm', 'An Impasto chain, textured like a brushstroke, joined with a diamond tennis chain in one bracelet.', K14, LAB, 'impasto-06'],
+      ['Impasto Half-Tennis Bracelet, 2.7 mm', 'The slimmer version of the bracelet that joins an Impasto chain with a diamond tennis chain.', K14, LAB, 'impasto-07']
     ],
     yooyoung: [
-      ['Yooyoung Diamond Ring', 'Small diamonds gather into a field of light.', K18, NAT, 'yooyoung-11', true],
-      ['Yooyoung Diamond Earrings', 'Two clusters falling one below the other.', K18, NAT, 'yooyoung-12', true],
-      ['Yooyoung Diamond Necklace', 'A cluster hung from a pavé bar.', K18, NAT, 'yooyoung-13', true],
-      ['Yooyoung Opal & Pink Sapphire Ring', 'An opal resting on a field of pink sapphire.', K18, 'Opal, pink sapphire, natural diamond (lab-grown diamond)', 'yooyoung-07'],
-      ['Yooyoung Opal & Pink Sapphire Earrings', 'The ring’s pairing, drawn into drops.', K18, 'Opal, pink sapphire, natural diamond (lab-grown diamond)', 'yooyoung-08'],
-      ['Yooyoung Pearl & Blue Sapphire Ring', 'A pearl set on blue sapphire pavé.', K18, 'Pearl, blue sapphire, natural diamond (lab-grown diamond)', 'yooyoung-09'],
-      ['Yooyoung Fancy-Cut Ring', 'Mixed cuts and colors in one flowing line.', K18, '', 'yooyoung-10'],
-      ['Yooyoung Ruby Line Bracelet', 'An unbroken line of rubies.', K18, 'Natural ruby, natural diamond (lab-grown diamond)', 'yooyoung-05'],
-      ['Yooyoung Sapphire Line Bracelet', 'The same line, told in sapphire.', K18, 'Natural sapphire, natural diamond (lab-grown diamond)', 'placeholder'],
-      ['Yooyoung Sapphire Ring', 'Sapphires set in a gentle row.', K18, 'Sapphire, natural diamond (lab-grown diamond)', 'yooyoung-14'],
-      ['Yooyoung Ruby Ring', 'The same row, set in ruby.', K18, 'Ruby, natural diamond (lab-grown diamond)', 'placeholder'],
-      ['Yooyoung Lab-Grown Diamond Ring', 'The same row, in lab-grown diamond.', K18, LAB, 'placeholder']
+      ['Yooyoung Diamond Ring', 'Yooyoung means to swim freely, a movement drawn here in the wave of the band. Diamonds gather into a round at the center.', K18, NAT, 'yooyoung-11', true],
+      ['Yooyoung Diamond Earrings', 'Earrings in the same motif as the Yooyoung Diamond Ring. The round of diamonds recalls light resting on water.', K18, NAT, 'yooyoung-12', true],
+      ['Yooyoung Diamond Necklace', 'A necklace in the same motif as the Yooyoung Diamond Ring. Its round diamond pendant carries the free movement of the line.', K18, NAT, 'yooyoung-13', true],
+      ['Yooyoung Opal & Pink Sapphire Ring', 'Colors meet without fixed places, as if swimming freely. Beside an opal, pink sapphires and diamonds form a field of color.', K18, 'Opal, pink sapphire, natural diamond (lab-grown diamond)', 'yooyoung-07'],
+      ['Yooyoung Opal & Pink Sapphire Earrings', 'Earrings in the same motif as the Opal & Pink Sapphire Ring. Pink sapphires and diamonds flow toward an opal.', K18, 'Opal, pink sapphire, natural diamond (lab-grown diamond)', 'yooyoung-08'],
+      ['Yooyoung Pearl & Blue Sapphire Ring', 'Blue sapphires and diamonds move freely beside a gray pearl, their small stones forming a field of color like water.', K18, 'Pearl, blue sapphire, natural diamond (lab-grown diamond)', 'yooyoung-09'],
+      ['Yooyoung Fancy-Cut Ring', 'Stones of different cuts and colors meet without fixed places, true to the meaning of Yooyoung.', K18, '', 'yooyoung-10'],
+      ['Oval Ruby Tennis Bracelet', 'A tennis bracelet of alternating oval rubies and diamonds, a continuous flow of red and light around the wrist.', K18, 'Natural ruby, natural diamond (lab-grown diamond)', 'yooyoung-05'],
+      ['Oval Sapphire Tennis Bracelet', 'A tennis bracelet of alternating oval sapphires and diamonds, a continuous flow of blue and light around the wrist.', K18, 'Natural sapphire, natural diamond (lab-grown diamond)', 'placeholder'],
+      ['Oval Sapphire Ring', 'A ring with alternating oval sapphires and diamonds, blue and light following one another.', K18, 'Sapphire, natural diamond (lab-grown diamond)', 'yooyoung-14'],
+      ['Oval Ruby Ring', 'A ring with alternating oval rubies and diamonds, red and light following one another.', K18, 'Ruby, natural diamond (lab-grown diamond)', 'placeholder'],
+      ['Oval Lab-Grown Diamond Ring', 'The same design as the Oval Sapphire Ring and Oval Ruby Ring, made with oval lab-grown diamonds.', K18, LAB, 'placeholder'],
+      ['Oval Diamond Tennis Bracelet', 'A tennis bracelet led by oval diamonds. The clasp is also set with diamonds, carrying the line of light through.', K18, LAB, 'yooyoung-17']
     ]
   }
 };
