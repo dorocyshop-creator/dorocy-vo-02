@@ -427,10 +427,11 @@
       }
     });
     $('[data-pd-name]').textContent = p.name;
-    $('[data-pd-lead]').innerHTML = L.tagline.replace(/<br>/g, ' ');
-    $('[data-pd-body]').textContent = L.body;
+    // Copy from the product sheet: English name, short description, metal, stones
     $('[data-pd-desc]').textContent = p.desc;
-    $('[data-pd-mat]').textContent = p.material;
+    $('[data-pd-metal]').textContent = p.metal;
+    $('[data-pd-stones]').textContent = p.stones;
+    $('[data-pd-stones-row]').hidden = !p.stones;
     $$('[data-book]').forEach((a) => { a.href = `book.html?line=${p.line}`; });
     $$('.fnav__item').forEach((a) => {
       if (a.dataset.line === p.line) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

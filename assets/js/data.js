@@ -122,6 +122,8 @@ window.DOROCY = {
         name: p[0],
         desc: p[1],
         material: p[3] ? p[2] + ' · ' + p[3] : p[2],
+        metal: p[2],
+        stones: p[3],
         img: CARD + (p[4] === 'placeholder' ? 'placeholder' : p[4]) + '.jpg',
         main: !!p[5],
         cats: cats(p[0])
