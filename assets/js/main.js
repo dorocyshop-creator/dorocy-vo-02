@@ -261,21 +261,52 @@
     };
     fillRail('weave');
 
-    // Small box beside the line photo: the piece paired with the photo on screen, changing with it
-    const pairs = (key) => D.lines[key].pair.map((n) => D.pieces[key].find((p) => p.name === n)).filter(Boolean);
-    function fillRing(key) {
-      const box = $('[data-f-ring]');
-      if (!box) return;
-      box.innerHTML = pairs(key).map((p, i) => `<img${i ? '' : ' class="is-on"'} src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('');
+    // Feature motion, per set cut:
+    //   1. big photo = line key visual, small box = the set cut
+    //   2. the set cut moves to the big photo and stays; the small box rolls the pieces in it
+    // then the next set cut, and round again.
+    const setsOf = (key) => D.lines[key].sets.map(([img, names]) => ({
+      img: 'assets/img/' + img,
+      pieces: names.map((n) => D.pieces[key].find((p) => p.name === n)).filter((p) => p && !/placeholder/.test(p.img))
+    }));
+    const photoBox = $('.feature__photo');
+    const ringBox = $('[data-f-ring]');
+    const seq = { steps: [], i: 0, timer: 0, visible: false };
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function buildFeature(key) {
+      const L = D.lines[key], sets = setsOf(key);
+      if (photoBox) photoBox.innerHTML = [L.hero, ...sets.map((s) => s.img)].map((src, n) =>
+        `<img${n ? '' : ' class="is-on"'} src="${src}" alt="${L.name} — ${n ? 'set' : 'campaign'}" decoding="async">`).join('');
+      if (ringBox) ringBox.innerHTML = sets.map((s, si) =>
+        `<img data-k="s${si}"${si ? '' : ' class="is-on"'} src="${s.img}" alt="" decoding="async">` +
+        s.pieces.map((p, pi) => `<img data-k="s${si}p${pi}" src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('')).join('');
+      seq.steps = [];
+      sets.forEach((s, si) => {
+        seq.steps.push({ big: 0, small: `s${si}`, hold: 4200 });
+        s.pieces.forEach((p, pi) => seq.steps.push({ big: si + 1, small: `s${si}p${pi}`, hold: 2600, lag: pi ? 0 : 450 }));
+      });
+      seq.i = 0;
     }
-    fillRing('weave');
-    const photoBox = $('.feature__photo[data-slides]');
-    if (photoBox) photoBox.addEventListener('slides:change', (e) => {
-      const imgs = $$('[data-f-ring] img');
-      if (!imgs.length) return;
-      // a beat after the photo, so the two read as one move
-      setTimeout(() => imgs.forEach((im, n) => im.classList.toggle('is-on', n === e.detail % imgs.length)), 350);
-    });
+    function applyStep(st) {
+      if (photoBox) $$('img', photoBox).forEach((im, n) => im.classList.toggle('is-on', n === st.big));
+      // the small box answers a beat after the big photo, so the two read as one move
+      setTimeout(() => { if (ringBox) $$('img', ringBox).forEach((im) => im.classList.toggle('is-on', im.dataset.k === st.small)); }, st.lag || 0);
+    }
+    function tick() {
+      seq.timer = setTimeout(() => {
+        seq.i = (seq.i + 1) % seq.steps.length;
+        applyStep(seq.steps[seq.i]);
+        tick();
+      }, seq.steps[seq.i].hold);
+    }
+    const seqStop = () => { clearTimeout(seq.timer); seq.timer = 0; };
+    const seqStart = () => { if (!seq.timer && seq.visible && !document.hidden && !reduceMotion && seq.steps.length > 1) tick(); };
+    const seqReset = () => { seqStop(); seq.i = 0; if (seq.steps.length) applyStep(seq.steps[0]); seqStart(); };
+    buildFeature('weave');
+    if (photoBox) {
+      new IntersectionObserver(([e]) => { seq.visible = e.isIntersecting; seq.visible ? seqStart() : seqStop(); }, { threshold: 0.2 }).observe(photoBox);
+      document.addEventListener('visibilitychange', () => (document.hidden ? seqStop() : seqStart()));
+    }
 
     // Line tiles switch the feature + pieces below instead of leaving the page
     const feat = $('[data-feature]');
@@ -293,7 +324,7 @@
         if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       });
       // preload so the fade-in never shows a blank frame
-      const pre = [...L.feature, ...pairs(key).map((p) => p.img)].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+      const pre = setsOf(key).flatMap((s) => [s.img, ...s.pieces.map((p) => p.img)]).concat(L.hero).map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
       swapOut.forEach((el) => el.classList.add('f-fade', 'is-swapping'));
       Promise.all([...pre, new Promise((r) => setTimeout(r, 380))]).then(() => {
         const link = $('[data-f-link]', feat);
@@ -301,10 +332,8 @@
         link.href = `collection.html?line=${key}`;
         $('[data-f-lead]', feat).textContent = L.lead;
         $('[data-f-sub]', feat).textContent = L.sub;
-        fillRing(key);
-        const photo = $('.feature__photo', feat);
-        photo.innerHTML = L.feature.map((src, i) => `<img${i ? '' : ' class="is-on"'} src="${src}" alt="${L.name} — campaign" decoding="async" width="1400" height="1575">`).join('');
-        photo.dispatchEvent(new Event('slides:reset'));
+        buildFeature(key);
+        seqReset();
         const all = $('[data-f-all]');
         if (all) all.href = `collection.html?line=${key}`;
         fillRail(key);
@@ -359,28 +388,6 @@
   }
 
   /* ---------- Rolling photos (crossfade), runs only while on screen ---------- */
-  function initSlides() {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    $$('[data-slides]').forEach((box) => {
-      // Images are read on every tick, so the set can be swapped (home line switch)
-      let timer = 0, visible = false;
-      const next = () => {
-        const imgs = $$('img', box);
-        if (imgs.length < 2) return;
-        let i = imgs.findIndex((im) => im.classList.contains('is-on'));
-        if (i >= 0) imgs[i].classList.remove('is-on');
-        i = (i + 1) % imgs.length;
-        imgs[i].classList.add('is-on');
-        box.dispatchEvent(new CustomEvent('slides:change', { detail: i }));
-      };
-      box.addEventListener('slides:reset', () => { stop(); start(); });
-      const start = () => { if (!timer && visible && !document.hidden && !reduce) timer = setInterval(next, 4500); };
-      const stop = () => { clearInterval(timer); timer = 0; };
-      new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.2 }).observe(box);
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
-    });
-  }
-
   /* ---------- Collection hero: photo full-bleed, copy pushes in on scroll ---------- */
   function initHeroPush() {
     const hero = $('[data-c-hero]');
@@ -682,7 +689,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initSlides(); }
+    if (page === 'home') { home(); initFilm(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
