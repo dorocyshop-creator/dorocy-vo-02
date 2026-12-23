@@ -67,7 +67,8 @@ ul { list-style: none; }
 .site-header.is-hidden { transform: translateY(-100%); }
 .site-header__logo { pointer-events: auto; transition: opacity .3s; }
 .site-header__logo:hover { opacity: .6; }
-.site-header__logo img { width: clamp(132px, 12.6vw, 242px); height: auto; }
+.site-header__logo img { width: clamp(132px, 12.6vw, 242px); height: auto; transition: filter .3s; }
+.site-header.is-on-photo .site-header__logo img { filter: brightness(0) invert(1); }
 body:not([data-page="home"]) main { padding-top: var(--header-h); }
 
 /* Hero (home) ------------------------------------------------------------ */

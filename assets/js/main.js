@@ -216,8 +216,22 @@
       else if (d > 4) h.classList.add('is-hidden');
       else if (d < -4) h.classList.remove('is-hidden');
       if (Math.abs(d) > 4 || y <= h.offsetHeight) last = y;
+      tone();
       ticking = false;
     }
+    // White logo while it sits over a dark photo (line page hero)
+    const darks = $$('.c-hero__photo');
+    const logo = $('.site-header__logo', h);
+    function tone() {
+      if (!logo || !darks.length) return;
+      // measured at the header's resting place, so a slid-away header doesn't count
+      const r = logo.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top - h.getBoundingClientRect().top + r.height / 2;
+      const on = darks.some((el) => { const b = el.getBoundingClientRect(); return cx > b.left && cx < b.right && cy > b.top && cy < b.bottom; });
+      h.classList.toggle('is-on-photo', on);
+    }
+    tone();
+    window.addEventListener('resize', tone);
+    window.addEventListener('load', tone);
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
