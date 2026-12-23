@@ -30,8 +30,7 @@ window.DOROCY = {
       // Home feature: each set cut and the pieces it shows, in the order they roll in the small box
       sets: [
         ['set-weave-1.jpg', ['Weave Marquise Halo Ring', 'Weave Marquise Ring, Large', 'Weave Huggie Earrings, Small', 'Weave Line Necklace', 'Weave Line Bracelet']],
-        ['set-weave-3.jpg', ['Weave Turquoise Bracelet', 'Weave Turquoise Pendant', 'Weave Turquoise Earrings', 'Weave Turquoise Ring']],
-        ['set-weave-2.jpg', ['Weave Turquoise Bracelet', 'Weave Turquoise Ring', 'Weave Turquoise Earrings']]
+        ['set-weave-3.jpg', ['Weave Turquoise Bracelet', 'Weave Turquoise Pendant', 'Weave Turquoise Earrings', 'Weave Turquoise Ring']]
       ],
       hero: IMG + 'hero-weave.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
