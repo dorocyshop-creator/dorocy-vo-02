@@ -29,7 +29,7 @@ window.DOROCY = {
       sub: 'A single thread of gold is woven into rhythm, and rhythm becomes structure.',
       feature: ['weave-feature-2.jpg', 'weave-feature-0.jpg', 'weave-feature-1.jpg'].map((f) => IMG + f),
       ring: IMG + 'weave-ring.jpg',
-      hero: IMG + 'collection-hero.jpg',
+      hero: IMG + 'hero-weave.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
       body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.'
     },
@@ -40,7 +40,7 @@ window.DOROCY = {
       sub: 'Colors meet and drift freely, never settling in one place.',
       feature: [IMG + 'yooyoung-feature.jpg'],
       ring: CARD + 'yooyoung-05.jpg',
-      hero: IMG + 'collection-hero.jpg',
+      hero: IMG + 'hero-yooyoung.jpg',
       tagline: 'Colors meet and drift freely,<br>never settling in one place.',
       body: 'Yooyoung means to swim freely. Colors meet and carry on without a fixed place, creating a free-flowing movement within each piece. Set close together, small stones form a field of color around the center stone.'
     },
@@ -51,7 +51,7 @@ window.DOROCY = {
       sub: 'The brushwork of Van Gogh’s The Starry Night becomes layered texture in gold.',
       feature: [IMG + 'impasto-feature.jpg'],
       ring: CARD + 'impasto-06.jpg',
-      hero: IMG + 'collection-hero.jpg',
+      hero: IMG + 'hero-impasto.jpg',
       tagline: 'The brushwork of Van Gogh’s The Starry Night<br>becomes layered texture in gold.',
       body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.'
     }
