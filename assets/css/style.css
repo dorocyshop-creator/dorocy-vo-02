@@ -196,7 +196,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .rail > * { scroll-snap-align: start; }
 .rail .card__img { aspect-ratio: 560 / 620; }
 .rail .card__name { font-size: clamp(14px, 1.67vw, 32px); padding-left: 10px; }
-.rail .card__desc, .rail .card__mat { display: none; }
+.rail .card__mat { display: none; }
 
 /* Cards ------------------------------------------------------------------ */
 .card { position: relative; }
@@ -205,7 +205,6 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .card:hover .card__img img { transform: scale(1.035); }
 .card__body { padding: clamp(10px, .9vw, 18px) clamp(4px, .5vw, 10px) 0; }
 .card__name { font-weight: 500; font-size: clamp(13px, 1.25vw, 24px); line-height: 1.3; }
-.card__desc { margin-top: clamp(2px, .3vw, 6px); font-size: clamp(11px, .94vw, 18px); color: var(--ink-2); }
 .card__mat { margin-top: clamp(2px, .3vw, 6px); font-size: clamp(9px, .73vw, 14px); color: var(--ink-4); }
 .heart {
   position: absolute;

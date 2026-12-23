@@ -43,7 +43,6 @@
       <div class="card__img${heart ? ' has-heart' : ''}">${heart}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="925" height="1000"></div>
       <div class="card__body">
         <h3 class="card__name"><a class="card__link" href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
-        <p class="card__desc">${esc(p.desc)}</p>
         <p class="card__mat">${esc(p.material)}</p>
         ${remove}
       </div>
