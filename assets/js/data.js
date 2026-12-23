@@ -27,7 +27,7 @@ window.DOROCY = {
       lead: 'The Rhythm of Gold',
       thumb: IMG + 'line-weave.jpg',
       sub: 'A single thread of gold is woven into rhythm, and rhythm becomes structure.',
-      feature: ['weave-feature-2.jpg', 'weave-feature-0.jpg', 'weave-feature-1.jpg'].map((f) => IMG + f),
+      feature: ['hero-weave.jpg', 'set-weave-1.jpg', 'set-weave-3.jpg', 'set-weave-2.jpg'].map((f) => IMG + f),
       ring: IMG + 'weave-ring.jpg',
       hero: IMG + 'hero-weave.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
@@ -38,7 +38,7 @@ window.DOROCY = {
       lead: 'Color in Motion',
       thumb: IMG + 'line-yooyoung.jpg',
       sub: 'Colors meet and drift freely, never settling in one place.',
-      feature: [IMG + 'yooyoung-feature.jpg'],
+      feature: ['hero-yooyoung.jpg', 'set-yooyoung-2.jpg', 'set-yooyoung-1.jpg'].map((f) => IMG + f),
       ring: CARD + 'yooyoung-05.jpg',
       hero: IMG + 'hero-yooyoung.jpg',
       tagline: 'Colors meet and drift freely,<br>never settling in one place.',
@@ -49,14 +49,14 @@ window.DOROCY = {
       lead: 'Brushstrokes in Gold',
       thumb: IMG + 'line-impasto.jpg',
       sub: 'The brushwork of Van Gogh’s The Starry Night becomes layered texture in gold.',
-      feature: [IMG + 'impasto-feature.jpg'],
+      feature: ['hero-impasto.jpg', 'set-impasto-1.jpg'].map((f) => IMG + f),
       ring: CARD + 'impasto-06.jpg',
       hero: IMG + 'hero-impasto.jpg',
       tagline: 'The brushwork of Van Gogh’s The Starry Night<br>becomes layered texture in gold.',
       body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.'
     }
   },
-  order: ['weave', 'yooyoung', 'impasto'],
+  order: ['weave', 'impasto', 'yooyoung'],
   /* [name, short line, metal, stones, image key in cards/ (or 'placeholder'), main piece] */
   pieces: {
     weave: [

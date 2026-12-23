@@ -631,7 +631,7 @@
 
     function render() {
       const all = items();
-      // Grouped by line (Weave → Yooyoung → Impasto), saved order kept within each line
+      // Grouped by line (Weave → Impasto → Yooyoung), saved order kept within each line
       wrap.innerHTML = D.order.map((key) => {
         const list = all.filter((p) => p.line === key);
         if (!list.length) return '';
