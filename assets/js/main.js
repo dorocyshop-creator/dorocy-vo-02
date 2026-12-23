@@ -429,9 +429,7 @@
     $('[data-pd-name]').textContent = p.name;
     // Copy from the product sheet: English name, short description, metal, stones
     $('[data-pd-desc]').textContent = p.desc;
-    $('[data-pd-metal]').textContent = p.metal;
-    $('[data-pd-stones]').textContent = p.stones;
-    $('[data-pd-stones-row]').hidden = !p.stones;
+    $('[data-pd-mat]').textContent = p.material; // e.g. 18K gold · Turquoise, natural diamond (lab-grown diamond)
     $$('[data-book]').forEach((a) => { a.href = `book.html?line=${p.line}`; });
     $$('.fnav__item').forEach((a) => {
       if (a.dataset.line === p.line) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
