@@ -261,6 +261,17 @@
     };
     fillRail('weave');
 
+    // Small box beside the line photo: the line's main pieces, rolling
+    const mains = (key) => D.pieces[key].filter((p) => p.main && !p.img.endsWith('placeholder.jpg')).map((p) => p.img);
+    function fillRing(key) {
+      const box = $('[data-f-ring]');
+      if (!box) return;
+      box.innerHTML = D.pieces[key].filter((p) => p.main && !p.img.endsWith('placeholder.jpg'))
+        .map((p, i) => `<img${i ? '' : ' class="is-on"'} src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('');
+      box.dispatchEvent(new Event('slides:reset'));
+    }
+    fillRing('weave');
+
     // Line tiles switch the feature + pieces below instead of leaving the page
     const feat = $('[data-feature]');
     if (!grid || !feat) return;
@@ -277,7 +288,7 @@
         if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       });
       // preload so the fade-in never shows a blank frame
-      const pre = [...L.feature, L.ring].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+      const pre = [...L.feature, ...mains(key)].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
       swapOut.forEach((el) => el.classList.add('f-fade', 'is-swapping'));
       Promise.all([...pre, new Promise((r) => setTimeout(r, 380))]).then(() => {
         const link = $('[data-f-link]', feat);
@@ -285,9 +296,7 @@
         link.href = `collection.html?line=${key}`;
         $('[data-f-lead]', feat).textContent = L.lead;
         $('[data-f-sub]', feat).textContent = L.sub;
-        const ring = $('[data-f-ring]', feat);
-        ring.src = L.ring;
-        ring.alt = `${L.name} piece`;
+        fillRing(key);
         const photo = $('.feature__photo', feat);
         photo.innerHTML = L.feature.map((src, i) => `<img${i ? '' : ' class="is-on"'} src="${src}" alt="${L.name} — campaign" decoding="async" width="1400" height="1575">`).join('');
         photo.dispatchEvent(new Event('slides:reset'));
@@ -359,8 +368,12 @@
         imgs[i].classList.add('is-on');
       };
       box.addEventListener('slides:reset', () => { stop(); start(); });
-      const start = () => { if (!timer && visible && !document.hidden && !reduce) timer = setInterval(next, 4500); };
-      const stop = () => { clearInterval(timer); timer = 0; };
+      const offset = parseInt(box.dataset.slidesOffset, 10) || 0;
+      const start = () => {
+        if (timer || !visible || document.hidden || reduce) return;
+        timer = setTimeout(() => { next(); timer = setInterval(next, 4500); }, 4500 + offset);
+      };
+      const stop = () => { clearTimeout(timer); clearInterval(timer); timer = 0; };
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.2 }).observe(box);
       document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     });
