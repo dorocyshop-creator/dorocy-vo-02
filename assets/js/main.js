@@ -261,16 +261,21 @@
     };
     fillRail('weave');
 
-    // Small box beside the line photo: the line's main pieces, rolling
-    const mains = (key) => D.pieces[key].filter((p) => p.main && !p.img.endsWith('placeholder.jpg')).map((p) => p.img);
+    // Small box beside the line photo: the piece paired with the photo on screen, changing with it
+    const pairs = (key) => D.lines[key].pair.map((n) => D.pieces[key].find((p) => p.name === n)).filter(Boolean);
     function fillRing(key) {
       const box = $('[data-f-ring]');
       if (!box) return;
-      box.innerHTML = D.pieces[key].filter((p) => p.main && !p.img.endsWith('placeholder.jpg'))
-        .map((p, i) => `<img${i ? '' : ' class="is-on"'} src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('');
-      box.dispatchEvent(new Event('slides:reset'));
+      box.innerHTML = pairs(key).map((p, i) => `<img${i ? '' : ' class="is-on"'} src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('');
     }
     fillRing('weave');
+    const photoBox = $('.feature__photo[data-slides]');
+    if (photoBox) photoBox.addEventListener('slides:change', (e) => {
+      const imgs = $$('[data-f-ring] img');
+      if (!imgs.length) return;
+      // a beat after the photo, so the two read as one move
+      setTimeout(() => imgs.forEach((im, n) => im.classList.toggle('is-on', n === e.detail % imgs.length)), 350);
+    });
 
     // Line tiles switch the feature + pieces below instead of leaving the page
     const feat = $('[data-feature]');
@@ -288,7 +293,7 @@
         if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
       });
       // preload so the fade-in never shows a blank frame
-      const pre = [...L.feature, ...mains(key)].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
+      const pre = [...L.feature, ...pairs(key).map((p) => p.img)].map((src) => new Promise((r) => { const im = new Image(); im.onload = im.onerror = r; im.src = src; }));
       swapOut.forEach((el) => el.classList.add('f-fade', 'is-swapping'));
       Promise.all([...pre, new Promise((r) => setTimeout(r, 380))]).then(() => {
         const link = $('[data-f-link]', feat);
@@ -366,14 +371,11 @@
         if (i >= 0) imgs[i].classList.remove('is-on');
         i = (i + 1) % imgs.length;
         imgs[i].classList.add('is-on');
+        box.dispatchEvent(new CustomEvent('slides:change', { detail: i }));
       };
       box.addEventListener('slides:reset', () => { stop(); start(); });
-      const offset = parseInt(box.dataset.slidesOffset, 10) || 0;
-      const start = () => {
-        if (timer || !visible || document.hidden || reduce) return;
-        timer = setTimeout(() => { next(); timer = setInterval(next, 4500); }, 4500 + offset);
-      };
-      const stop = () => { clearTimeout(timer); clearInterval(timer); timer = 0; };
+      const start = () => { if (!timer && visible && !document.hidden && !reduce) timer = setInterval(next, 4500); };
+      const stop = () => { clearInterval(timer); timer = 0; };
       new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.2 }).observe(box);
       document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     });

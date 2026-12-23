@@ -28,6 +28,8 @@ window.DOROCY = {
       thumb: IMG + 'line-weave.jpg',
       sub: 'A single thread of gold is woven into rhythm, and rhythm becomes structure.',
       feature: ['hero-weave.jpg', 'set-weave-1.jpg', 'set-weave-3.jpg', 'set-weave-2.jpg'].map((f) => IMG + f),
+      // the piece shown in the small box while each photo above is on screen
+      pair: ['Weave Turquoise Ring', 'Weave Line Necklace', 'Weave Turquoise Bracelet', 'Weave Turquoise Earrings'],
       hero: IMG + 'hero-weave.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
       body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.'
@@ -38,6 +40,7 @@ window.DOROCY = {
       thumb: IMG + 'line-yooyoung.jpg',
       sub: 'Colors meet and drift freely, never settling in one place.',
       feature: ['hero-yooyoung.jpg', 'set-yooyoung-2.jpg', 'set-yooyoung-1.jpg'].map((f) => IMG + f),
+      pair: ['Yooyoung Diamond Ring', 'Yooyoung Diamond Necklace', 'Yooyoung Opal & Pink Sapphire Ring'],
       hero: IMG + 'hero-yooyoung.jpg',
       tagline: 'Colors meet and drift freely,<br>never settling in one place.',
       body: 'Yooyoung means to swim freely. Colors meet and carry on without a fixed place, creating a free-flowing movement within each piece. Set close together, small stones form a field of color around the center stone.'
@@ -48,6 +51,7 @@ window.DOROCY = {
       thumb: IMG + 'line-impasto.jpg',
       sub: 'The brushwork of Van Gogh’s The Starry Night becomes layered texture in gold.',
       feature: ['hero-impasto.jpg', 'set-impasto-1.jpg'].map((f) => IMG + f),
+      pair: ['Impasto Bold Necklace', 'Impasto Bold Bracelet'],
       hero: IMG + 'hero-impasto.jpg',
       tagline: 'The brushwork of Van Gogh’s The Starry Night<br>becomes layered texture in gold.',
       body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.'
