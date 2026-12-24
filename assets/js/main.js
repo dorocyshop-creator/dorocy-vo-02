@@ -176,16 +176,19 @@
     function extend() { if (!wrap.style.height) wrap.style.height = window.innerHeight * 4 + 'px'; }
     function lock(ms) { extend(); later(ms, unlock); }
     function unlock() {
-      if (!wrap.style.height) return;
-      const vh = window.innerHeight, used = Math.max(0, -wrap.getBoundingClientRect().top);
-      // about one more notch if they kept scrolling, the usual ~3 if they waited
-      wrap.style.height = Math.round(Math.max(vh * 1.3, used + vh + vh * 0.1)) + 'px';
+      // the copy is in: drop the pin altogether, keeping the frame exactly where the reader sees it
+      if (!wrap.classList.contains('is-pin')) return;
+      const secTop = sec.getBoundingClientRect().top;
+      wrap.classList.remove('is-pin');
+      wrap.style.height = '';
+      const dy = sec.getBoundingClientRect().top - secTop;
+      if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' });
     }
     function play() {
       state = 'playing';
       lock(1950);                                                  // until the copy is fully in (1s + .15s delay + .8s fade)
       [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light starts as the copy appears
-      later(1000 + 4200, () => { state = 'done'; releaseWhenIdle(); });   // the light may keep going after the pin lets go
+      later(1950, () => { state = 'done'; });                      // the light keeps going after the pin is gone
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
