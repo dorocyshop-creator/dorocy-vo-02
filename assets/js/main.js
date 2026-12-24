@@ -171,23 +171,19 @@
     const layout = () => {};                                   // one screen tall, pinned at the top (CSS)
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
-    // while star, rule and copy come in, the scroll may move freely inside the pinned range (the view doesn't change there)
-    // but can't pass its end; wheel notches given meanwhile still count, so the reader leaves as soon as the copy is in
-    let maxY = Infinity;
-    const clampScroll = () => { if (window.scrollY > maxY) window.scrollTo({ top: maxY, behavior: 'instant' }); };
-    function lock(ms) {
-      maxY = wrap.getBoundingClientRect().top + window.scrollY + (wrap.offsetHeight - sec.offsetHeight) - 1;
-      clampScroll();                                              // a fast flick that overshot comes back to the pinned frame
-      window.addEventListener('scroll', clampScroll, { passive: true });
-      later(ms, unlock);
-    }
+    // While star, rule and copy come in, the pin is simply made long enough that it can't be scrolled past;
+    // nothing fights the scroll. Once the copy is in, the pin is trimmed to just past where the reader is.
+    function extend() { if (!wrap.style.height) wrap.style.height = window.innerHeight * 4 + 'px'; }
+    function lock(ms) { extend(); later(ms, unlock); }
     function unlock() {
-      maxY = Infinity;
-      window.removeEventListener('scroll', clampScroll);
+      if (!wrap.style.height) return;
+      const vh = window.innerHeight, used = Math.max(0, -wrap.getBoundingClientRect().top);
+      // about one more notch if they kept scrolling, the usual ~3 if they waited
+      wrap.style.height = Math.round(Math.max(vh * 1.3, used + vh + vh * 0.1)) + 'px';
     }
     function play() {
       state = 'playing';
-      lock(1950);                                                  // held only until the copy is fully in (1s + .15s delay + .8s fade)
+      lock(1950);                                                  // until the copy is fully in (1s + .15s delay + .8s fade)
       [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light starts as the copy appears
       later(1000 + 4200, () => { state = 'done'; releaseWhenIdle(); });   // the light may keep going after the pin lets go
     }
@@ -206,6 +202,7 @@
       // measure what follows: some browsers already anchor the scroll, others don't
       const next = wrap.nextElementSibling, y0 = next ? next.getBoundingClientRect().top : 0;
       wrap.classList.remove('is-pin');
+      wrap.style.height = '';
       const dy = next ? next.getBoundingClientRect().top - y0 : 0;
       if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' });
     }
@@ -216,7 +213,8 @@
       if (state === 'done') { if (wrap.classList.contains('is-pin')) releaseWhenIdle(); return; }
       const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < vh * 0.5) { finish(); return; }              // left before it ended: show it finished
-      if (state === 'idle' && r.top <= Math.max(top, 0) + vh * 0.08) play();
+      if (state === 'idle' && r.top < vh) extend();             // lengthen the pin as it comes into view, before anyone can overshoot
+      if (state === 'idle' && r.top <= vh * 0.08) play();
     }
     layout();
     window.addEventListener('resize', () => { layout(); check(); });
