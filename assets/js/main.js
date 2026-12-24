@@ -174,13 +174,13 @@
     function play() {
       state = 'playing';
       [0, 500, 1400, 1400].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
-      later(1400 + 6000, () => { state = 'done'; release(); });
+      later(1400 + 6000, () => { state = 'done'; releaseWhenIdle(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
       state = 'done';
       sec.classList.add('is-star', 'is-line', 'is-text', 'is-done');
-      release();
+      releaseWhenIdle();
     }
     // drop the hold once the section is behind the reader, keeping their place on the page
     function release() {
@@ -190,10 +190,14 @@
       // measure what follows: some browsers already anchor the scroll, others don't
       const next = wrap.nextElementSibling, y0 = next ? next.getBoundingClientRect().top : 0;
       wrap.classList.remove('is-pin');
-      if (next) window.scrollBy({ top: next.getBoundingClientRect().top - y0, behavior: 'instant' });
+      const dy = next ? next.getBoundingClientRect().top - y0 : 0;
+      if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' });
     }
+    // only while the page is at rest: correcting the scroll mid-gesture kills its momentum (felt as a catch)
+    let idle = 0;
+    function releaseWhenIdle() { clearTimeout(idle); idle = setTimeout(release, 700); }
     function check() {
-      if (state === 'done') { release(); return; }
+      if (state === 'done') { if (wrap.classList.contains('is-pin')) releaseWhenIdle(); return; }
       const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
       if (r.bottom < vh * 0.5) { finish(); return; }              // left before it ended: show it finished
       if (state === 'idle' && r.top <= Math.max(top, 0) + vh * 0.08) play();
