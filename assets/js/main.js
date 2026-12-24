@@ -179,8 +179,8 @@
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
     function play() {
       state = 'playing';
-      [0, 900, 1900, 2300].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
-      later(2300 + 3600, () => { state = 'done'; release(); });
+      [0, 1100, 2700, 3300].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
+      later(3300 + 6600, () => { state = 'done'; release(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
