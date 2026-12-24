@@ -241,12 +241,23 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__arch { width: 57.5%; }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
-/* photos simply rise into place as they come into view */
+/* About photos move up by one shared distance (--rise, from JS): the necklace climbs until its top meets "Founded";
+   the two photos above start that far below their place and come up quickly. No fade. */
 .pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.js .pic[data-pic] { opacity: 0; transform: translateY(90px); transition: opacity 1.2s cubic-bezier(.22, 1, .36, 1), transform 1.6s cubic-bezier(.22, 1, .36, 1); }
-.js .pic[data-pic].is-in { opacity: 1; transform: none; }
-.js .about__store.pic { transition-delay: .15s; }
-@media (prefers-reduced-motion: reduce) { .js .pic[data-pic] { opacity: 1; transform: none; transition: none; } }
+.about__media { --rise: 90px; }
+.js .pic[data-pic] { transform: translateY(var(--rise)); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); }
+.js .pic[data-pic].is-in { transform: none; }
+.js .about__store.pic { transition-delay: .08s; }
+.js .about__necklace.pic[data-pic] { transform: none; transition: transform 1.4s cubic-bezier(.22, 1, .36, 1); }
+.js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
+@media (max-width: 768px) {   /* stacked layout: nothing to align, all three rise the same short way */
+  .js .about__necklace.pic[data-pic] { transform: translateY(var(--rise)); }
+  .js .about__necklace.pic[data-pic].is-in { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pic[data-pic], .js .pic[data-pic].is-in { transition: none; transform: none; }
+  .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
+}
 .about__copy { position: relative; text-align: center; }
 /* rules follow the scroll: the vertical tip travels down with the page, the horizontal runs out (--vy / --hx from JS) */
 .about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line);

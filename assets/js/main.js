@@ -247,6 +247,26 @@
     update();
   }
 
+  /* ---------- About photos: the necklace rises until its top lines up with "Founded" beside it;
+     that distance is shared with the photos above, which come up from as far below ---------- */
+  function initAboutRise() {
+    const media = $('.about__media'), neck = $('.about__necklace'), dt = $('.facts dt');
+    if (!media || !neck || !dt) return;
+    const mq = window.matchMedia('(max-width: 768px)');
+    function measure() {
+      if (mq.matches) { media.style.removeProperty('--rise'); return; }
+      // on-screen tops with each element's own lift taken out (the necklace moves, the facts block has its reveal shift)
+      const ty = (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
+      const facts = dt.closest('.facts');
+      const d = Math.round((neck.getBoundingClientRect().top - ty(neck)) - (dt.getBoundingClientRect().top - ty(facts)));
+      media.style.setProperty('--rise', Math.max(0, d) + 'px');
+    }
+    measure();
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    if (document.fonts) document.fonts.ready.then(measure);
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -790,7 +810,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
