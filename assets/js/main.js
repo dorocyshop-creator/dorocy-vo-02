@@ -152,7 +152,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
-    const els = $$('.reveal, [data-pic], [data-enter]');
+    const els = $$('.reveal, [data-pic]');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -286,6 +286,24 @@
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
     if (intro) new MutationObserver(queue).observe(intro, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* ---------- Feature photo: one photo-width to the right while the section is below,
+     brought into place by the scroll; home once the section reaches the top ---------- */
+  function initFeatureSlide() {
+    const sec = $('[data-enter]');
+    if (!sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight, top = sec.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (vh - top) / vh));
+      sec.style.setProperty('--fx', (1 - p).toFixed(4));
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
   }
 
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
@@ -831,7 +849,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initLinesDrop(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initLinesDrop(); initFeatureSlide(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
