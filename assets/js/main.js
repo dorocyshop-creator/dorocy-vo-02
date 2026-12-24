@@ -152,7 +152,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
-    const els = $$('.reveal, [data-pic]');
+    const els = $$('.reveal, [data-pic], [data-enter]');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
