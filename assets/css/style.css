@@ -782,7 +782,7 @@ body[data-page="inquiry"] main { padding-top: 0; }
 
 /* Home intro: the star fades in, the rule drops, the copy surfaces, then one slow pass of gold light
    over star, title and paragraph. Pinned while it plays, the first time only. */
-.intro-hold.is-pin { height: 140svh; }   /* motion runs while scrolling is held; a short beat after */
+.intro-hold.is-pin { height: 130svh; }   /* after the copy is in, about three wheel notches and it moves on */
 .intro-hold.is-pin > .intro { position: sticky; top: 0; }
 /* exactly one screen: content centred, the rule takes whatever height is left (up to its design length) */
 .intro.is-armed {
@@ -819,9 +819,9 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .intro.is-armed .intro__text { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .intro.is-armed .intro__title { display: inline-block; }      /* the sweep spans the words, not the column */
   .intro.is-armed .intro__text { --base: var(--ink-2); }
-  .intro.is-armed.is-shine .intro__star  { animation: shine 1.6s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__title { animation: shine 1.9s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__text  { animation: shine 1.85s var(--soft) .15s both; }
+  .intro.is-armed.is-shine .intro__star  { animation: shine 3s var(--soft) both; }
+  .intro.is-armed.is-shine .intro__title { animation: shine 3.6s var(--soft) both; }
+  .intro.is-armed.is-shine .intro__text  { animation: shine 4s var(--soft) .15s both; }
   .intro.is-armed.is-done .intro__star,
   .intro.is-armed.is-done .intro__title,
   .intro.is-armed.is-done .intro__text { background-position: 0 0; }

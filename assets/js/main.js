@@ -190,9 +190,9 @@
     }
     function play() {
       state = 'playing';
-      lock(3000);                                                  // the whole motion fits in 3s: star 0, rule .3s, copy + light 1s → done by 3s
-      [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
-      later(3000, () => { state = 'done'; releaseWhenIdle(); });
+      lock(1950);                                                  // held only until the copy is fully in (1s + .15s delay + .8s fade)
+      [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light starts as the copy appears
+      later(1000 + 4200, () => { state = 'done'; releaseWhenIdle(); });   // the light may keep going after the pin lets go
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
