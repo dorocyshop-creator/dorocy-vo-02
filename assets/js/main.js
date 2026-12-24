@@ -159,6 +159,68 @@
     els.forEach((e) => io.observe(e));
   }
 
+  /* ---------- Home intro: star glints, rule draws down, copy types out — pinned while it plays ---------- */
+  function initIntro() {
+    const sec = $('[data-intro]');
+    const wrap = sec && sec.parentElement;
+    if (!sec || !wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // split copy into characters; screen readers keep the plain sentence
+    const lines = $$('[data-type]', sec).map((el) => {
+      const text = el.textContent;
+      el.innerHTML = `<span class="sr-only">${esc(text)}</span><span aria-hidden="true">` +
+        [...text].map((c) => (c === ' ' ? ' ' : `<span class="ch">${esc(c)}</span>`)).join('') + '</span>';
+      return $$('.ch', el);
+    });
+    sec.classList.add('is-armed');
+    wrap.classList.add('is-pin');
+    let top = 0, state = 'idle', timers = [];
+    function layout() {
+      const vh = window.innerHeight, h = sec.offsetHeight;
+      top = h <= vh ? Math.round((vh - h) / 2) : vh - h;   // centred, or bottom-aligned if taller than the screen
+      sec.style.top = top + 'px';
+      wrap.style.setProperty('--ih', h + 'px');
+    }
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const clearCur = () => $$('.is-cur', sec).forEach((c) => c.classList.remove('is-cur'));
+    function type(chars, speed, done) {
+      let i = 0;
+      (function step() {
+        if (i >= chars.length) { done(); return; }
+        if (i) chars[i - 1].classList.remove('is-cur');
+        chars[i].classList.add('on', 'is-cur');
+        i++;
+        later(speed, step);
+      })();
+    }
+    function play() {
+      state = 'playing';
+      sec.classList.add('is-star');
+      later(650, () => sec.classList.add('is-line'));
+      later(1650, () => type(lines[0] || [], 38, () => later(260, () => {
+        clearCur();
+        type(lines[1] || [], 11, () => { state = 'done'; later(1400, clearCur); });
+      })));
+    }
+    function finish() {
+      timers.forEach(clearTimeout); timers = [];
+      state = 'done';
+      sec.classList.add('is-star', 'is-line');
+      lines.flat().forEach((c) => c.classList.add('on'));
+      clearCur();
+    }
+    function check() {
+      if (state === 'done') return;
+      const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < vh * 0.5) { finish(); return; }            // already past: show it finished
+      if (state === 'idle' && r.top <= Math.max(top, 0) + vh * 0.08) play();   // pinned (or a breath away): start
+    }
+    layout();
+    window.addEventListener('resize', () => { layout(); check(); });
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('load', () => { layout(); check(); });
+    check();
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -702,7 +764,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();

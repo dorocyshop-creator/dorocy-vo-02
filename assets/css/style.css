@@ -771,3 +771,27 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .hold--wide { height: auto; }               /* mobile feature isn't full-screen */
   .hold--wide > section { position: relative; }
 }
+
+/* Home intro: star glint, rule draws down, typed copy; pinned while it plays */
+.intro-hold.is-pin { height: calc(var(--ih, 100svh) + 100svh); }
+.intro-hold.is-pin > .intro { position: sticky; }
+.intro.is-armed .intro__star { opacity: 0; }
+.intro.is-armed.is-star .intro__star { animation: star-glint 1.1s var(--ease) both; }
+@keyframes star-glint {
+  0%   { opacity: 0; transform: scale(.2) rotate(-35deg); }
+  45%  { opacity: 1; transform: scale(1.22) rotate(4deg); }
+  62%  { transform: scale(.9) rotate(0); }
+  78%  { transform: scale(1.06); }
+  100% { opacity: 1; transform: none; }
+}
+.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform 1s cubic-bezier(.7, 0, .2, 1); }
+.intro.is-armed.is-line .intro__rule { transform: none; }
+.intro.is-armed .ch { opacity: 0; }
+.intro.is-armed .ch.on { opacity: 1; }
+.ch { position: relative; }
+.ch.is-cur::after {
+  content: ''; position: absolute; right: -.12em; top: .14em; bottom: .1em; width: 1px;
+  background: currentColor; animation: caret .9s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .intro-hold.is-pin { height: auto; } }
