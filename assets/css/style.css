@@ -168,11 +168,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .feature__lead { margin-top: clamp(4px, .8vw, 16px); font-weight: 600; font-size: clamp(18px, 1.77vw, 34px); }
 .feature__sub { margin-top: clamp(4px, .6vw, 12px); font-weight: 500; font-size: clamp(13px, 1.04vw, 20px); }
 .feature__photo { position: relative; overflow: hidden; }
-/* on entering, the photo slides in from the right by its own width */
-.feature { overflow-x: clip; }
-.js .feature[data-enter] .feature__photo { transform: translateX(100%); transition: transform 1.6s cubic-bezier(.22, 1, .36, 1); }
-.js .feature[data-enter].is-in .feature__photo { transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo { transform: none; transition: none; } }
+/* on entering, the photo is uncovered left to right: a page-coloured panel slides off to the right while the picture stays still */
+.js .feature[data-enter] .feature__photo::after { content: ''; position: absolute; inset: 0; z-index: 3; background: #fff;
+  transform: translateX(0); transition: transform 1.5s cubic-bezier(.65, 0, .35, 1); }
+.js .feature[data-enter].is-in .feature__photo::after { transform: translateX(101%); }
+@media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo::after { display: none; } }
 .feature__photo img { width: 100%; height: 100%; object-fit: cover; }
 .feature__ring {
   position: absolute;
