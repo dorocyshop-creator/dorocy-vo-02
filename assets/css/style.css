@@ -134,13 +134,13 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 /* the rule was removed; the title takes its place so the tiles stay where they were */
 .lines__title { margin-top: calc(clamp(48px, 5.2vw, 100px) + clamp(20px, 2.6vw, 50px)); margin-bottom: clamp(20px, 2.6vw, 50px); }
 .lines--other .lines__title { margin-top: 0; }
-/* home: a rule falls from the intro copy to the Lines title, drawn by the scroll (its tip rides at mid-screen, --dy from JS) */
+/* home: a rule falls from the intro copy to the Lines title, drawn by the scroll (its tip rides at mid-screen, --fall from JS) */
 .lines__drop { width: 1px; height: min(max(120px, 15.6vw), 25svh, 300px); margin: 0 auto clamp(30px, 3.1vw, 60px); background: var(--ink); opacity: .35;
-  transform: scaleY(var(--dy, 1)); transform-origin: top center; will-change: transform; }
+  transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .lines__drop + .lines__title { margin-top: 0; }
 .intro.is-armed ~ * .lines__drop, .intro-hold + .lines .lines__drop { margin-top: calc(clamp(24px, 4svh, 44px) - clamp(104px, 15svh, 160px)); }   /* start just under the intro copy, not after its bottom padding */
 /* line pages keep the rule between the title and the tiles */
-.lines__rule { width: 1px; height: clamp(48px, 5.2vw, 100px); margin: clamp(20px, 2.6vw, 50px) auto; background: var(--ink); opacity: .35; }
+.lines__rule { width: 1px; height: clamp(48px, 5.2vw, 100px); margin: clamp(20px, 2.6vw, 50px) auto; background: var(--ink); opacity: .35; transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .lines--other .lines__title { margin-bottom: 0; }
 .lines__grid { display: flex; justify-content: center; gap: clamp(12px, 4.17vw, 80px); }
 .line-tile { width: clamp(96px, 9.1vw, 175px); display: block; }
@@ -276,9 +276,9 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .js .about__text { --base: var(--ink-3); }
 }
 .about__copy { position: relative; text-align: center; }
-/* rules follow the scroll: the vertical tip travels down with the page, the horizontal runs out (--vy / --hx from JS) */
+/* rules follow the scroll: every upright rule falls the same way, its tip riding at mid-screen (--fall); the horizontal runs out (--hx) */
 .about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line);
-  transform: scaleY(var(--vy, 1)); transform-origin: top center; will-change: transform; }
+  transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .about__intro { position: relative; padding: clamp(80px, 8vw, 154px) clamp(24px, 7vw, 140px) clamp(80px, 8vw, 154px); }
 .about__intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line);
   transform: scaleX(var(--hx, 1)); transform-origin: left center; will-change: transform; }
@@ -447,7 +447,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .house__media { display: flex; align-items: flex-end; gap: clamp(16px, 2.6vw, 50px); padding-left: var(--gutter); }
 .house__arch { width: 58%; }
 .house__necklace { width: 28.6%; }
-.house__copy { border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; text-align: center; padding: clamp(60px, 9vw, 178px) clamp(24px, 7vw, 140px); }
+.house__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
+.house__copy { position: relative; display: flex; flex-direction: column; justify-content: center; text-align: center; padding: clamp(60px, 9vw, 178px) clamp(24px, 7vw, 140px); }
 
 /* Wishlist page ---------------------------------------------------------- */
 .page-head { padding: clamp(60px, 7vw, 140px) var(--gutter) clamp(30px, 3.1vw, 60px); text-align: center; }
@@ -550,7 +551,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .about__store, .about__necklace { position: static; width: 100%; margin: 0; aspect-ratio: 1; }
   .about__copy::before { display: none; }
   .about__intro { padding: 70px var(--gutter) calc(44px + 72px); }
-  .about__intro::after { left: 50%; right: auto; width: 1px; height: 72px; transform: scaleY(var(--hx, 1)); transform-origin: top center; }
+  .about__intro::after { left: 50%; right: auto; width: 1px; height: 72px; transform: scaleY(var(--fall-m, 1)); transform-origin: top center; }
   .facts { padding-top: 44px; }
 
   .c-hero { grid-template-columns: 1fr; margin-top: 0; }
@@ -568,7 +569,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .grid { grid-template-columns: repeat(2, 1fr); column-gap: 6px; }
 
   .house__media { padding: 0 var(--gutter); }
-  .house__copy { border-left: 0; padding: 70px var(--gutter) 30px; }
+  .house__copy { padding: 70px var(--gutter) 30px; }
+  .house__copy::before { display: none; }
 
   .footer__top { flex-direction: column; align-items: stretch; }
   .footer__cta { margin-top: 30px; }
@@ -663,7 +665,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .related { display: grid; grid-template-columns: clamp(140px, 17.5vw, 335px) 1fr; padding: clamp(80px, 9.4vw, 180px) 0 clamp(100px, 10vw, 200px); }
 .related__side { display: flex; flex-direction: column; padding-left: clamp(20px, 3.125vw, 60px); }
 .related__title { font-family: var(--display); font-size: clamp(40px, 4.17vw, 80px); line-height: 1.3; }
-.related__rule { width: 1px; flex: 1; min-height: 80px; margin: clamp(16px, 1.56vw, 30px) 0 clamp(16px, 1.56vw, 30px) 20px; background: #111; }
+.related__rule { width: 1px; flex: 1; min-height: 80px; margin: clamp(16px, 1.56vw, 30px) 0 clamp(16px, 1.56vw, 30px) 20px; background: #111; transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .related__cap { font-family: var(--display); font-size: clamp(18px, 1.56vw, 30px); line-height: 1.3; letter-spacing: -0.02em; }
 .related__rail { grid-auto-columns: clamp(170px, 26vw, 500px); gap: clamp(20px, 2.1vw, 40px); padding-left: 0; scroll-padding-left: 0; }
 .related__rail .card__img { aspect-ratio: 500 / 438; }

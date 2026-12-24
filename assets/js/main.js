@@ -236,8 +236,6 @@
     function update() {
       ticking = false;
       const vh = window.innerHeight, c = copy.getBoundingClientRect(), i = intro.getBoundingClientRect();
-      // vertical: the tip rides at 78% of the screen, so it visibly travels down as you scroll
-      copy.style.setProperty('--vy', clamp((vh * 0.78 - c.top) / c.height).toFixed(4));
       // horizontal: runs left to right while its own line crosses the lower part of the screen
       intro.style.setProperty('--hx', clamp((vh * 0.92 - i.bottom) / (vh * 0.35)).toFixed(4));
     }
@@ -295,24 +293,38 @@
     if (document.fonts) document.fonts.ready.then(() => { measure(); queue(); });
   }
 
-  /* ---------- Rule from the intro down to Lines: once the intro copy is in, it is drawn by the scroll,
-     starting when its top reaches the middle of the screen; the tip stays at mid-screen ---------- */
-  function initLinesDrop() {
-    const rule = $('[data-drop]'), intro = $('[data-intro]');
-    if (!rule) return;
+  /* ---------- Upright rules: every one falls the same way. It is drawn by the scroll from its top down,
+     starting when its top reaches the middle of the screen, so its tip stays at mid-screen.
+     The home rule under the intro waits until the intro copy is in. ---------- */
+  function initFall() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const intro = $('[data-intro]');
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    // [element that carries the value, name of the value, where the rule sits inside it]
+    const rules = [
+      ...$$('.lines__drop, .lines__rule, .about__copy, .house__copy, .related__rule').map((el) => [el, '--fall', null]),
+      ...$$('.about__intro').map((el) => [el, '--fall-m', 72]),     // phone: the short rule at the foot of the About copy
+    ];
+    if (!rules.length) return;
     let queued = false;
     function update() {
       queued = false;
+      const vh = window.innerHeight, doc = document.documentElement;
+      const atEnd = window.scrollY + vh >= doc.scrollHeight - 2;   // a rule near the foot of a page still finishes
       const ready = !intro || !intro.classList.contains('is-armed') || intro.classList.contains('is-text');
-      const r = rule.getBoundingClientRect(), h = rule.offsetHeight || 1;
-      const p = ready ? Math.min(1, Math.max(0, (window.innerHeight * 0.5 - r.top) / h)) : 0;
-      rule.style.setProperty('--dy', p.toFixed(4));
+      rules.forEach(([el, name, foot]) => {
+        const r = el.getBoundingClientRect();
+        const top = foot ? r.bottom - foot : r.top, h = (foot || r.height) || 1;
+        let p = atEnd ? 1 : clamp((vh * 0.5 - top) / h);
+        if (el.matches('.lines__drop') && !ready) p = 0;
+        el.style.setProperty(name, p.toFixed(4));
+      });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     update();
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
     if (intro) new MutationObserver(queue).observe(intro, { attributes: true, attributeFilter: ['class'] });
   }
 
@@ -876,7 +888,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initLinesDrop(); initFeatureSlide(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initFeatureSlide(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
@@ -888,6 +900,7 @@
     initSearch();
     initContact();
     initRails();
+    initFall();
     syncHearts();
     initReveal();
   });
