@@ -771,3 +771,20 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .hold--wide { height: auto; }               /* mobile feature isn't full-screen */
   .hold--wide > section { position: relative; }
 }
+
+/* Intro title: shiny text, a band of warm gold sweeps across the letters every 2.4s */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .intro__title {
+      --shine: #b8955a;
+      display: inline-block;   /* the sweep spans the words, not the whole column */
+      background: linear-gradient(100deg, var(--ink) 0 42%, var(--shine) 50%, var(--ink) 58% 100%) 100% 0 / 300% 100% no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: shine 2.4s linear infinite;
+    }
+  }
+}
+@keyframes shine { to { background-position: 0 0; } }
