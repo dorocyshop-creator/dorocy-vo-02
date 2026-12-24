@@ -246,8 +246,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__arch { width: 57.5%; }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
-/* About photos play their move each time they enter the band between 20% from the top and 20% from the bottom
-   of the screen, and play it back when they leave it (class is-in from JS); one shared distance (--rise):
+/* About photos only move up: they play their rise each time they enter the band between 20% from the top and 20% from
+   the bottom of the screen, and are reset out of sight below the screen (class is-in from JS); one shared distance (--rise):
    the necklace climbs until its top meets "Founded"; the two photos above come up from that far below. No fade. */
 .pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about__media { --rise: 90px; }
