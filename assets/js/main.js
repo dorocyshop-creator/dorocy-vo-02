@@ -190,9 +190,9 @@
     }
     function play() {
       state = 'playing';
-      lock(2900);                                                  // star 0s, rule .5s, copy 1.4s → fully in by ~2.6s
-      [0, 500, 1400, 1400].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
-      later(1400 + 6000, () => { state = 'done'; releaseWhenIdle(); });
+      lock(3000);                                                  // the whole motion fits in 3s: star 0, rule .3s, copy + light 1s → done by 3s
+      [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
+      later(3000, () => { state = 'done'; releaseWhenIdle(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];

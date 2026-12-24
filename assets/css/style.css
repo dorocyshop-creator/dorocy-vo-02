@@ -782,7 +782,7 @@ body[data-page="inquiry"] main { padding-top: 0; }
 
 /* Home intro: the star fades in, the rule drops, the copy surfaces, then one slow pass of gold light
    over star, title and paragraph. Pinned while it plays, the first time only. */
-.intro-hold.is-pin { height: 200svh; }
+.intro-hold.is-pin { height: 140svh; }   /* motion runs while scrolling is held; a short beat after */
 .intro-hold.is-pin > .intro { position: sticky; top: 0; }
 /* exactly one screen: content centred, the rule takes whatever height is left (up to its design length) */
 .intro.is-armed {
@@ -795,13 +795,13 @@ body[data-page="inquiry"] main { padding-top: 0; }
 .intro.is-armed .intro__title { flex: none; }
 .intro.is-armed .intro__text { flex: none; width: 100%; }
 .intro { --soft: cubic-bezier(.45, 0, .2, 1); }
-.intro.is-armed .intro__star { opacity: 0; filter: blur(6px); transition: opacity .9s var(--soft), filter .9s var(--soft); }
+.intro.is-armed .intro__star { opacity: 0; filter: blur(6px); transition: opacity .6s var(--soft), filter .6s var(--soft); }
 .intro.is-armed.is-star .intro__star { opacity: 1; filter: none; }
-.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform 1s var(--soft); }
+.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform .8s var(--soft); }
 .intro.is-armed.is-line .intro__rule { transform: none; }
 .intro.is-armed .intro__title,
-.intro.is-armed .intro__text { opacity: 0; filter: blur(4px); transition: opacity 1s var(--soft), filter 1s var(--soft); }
-.intro.is-armed .intro__text { transition-delay: .2s; }
+.intro.is-armed .intro__text { opacity: 0; filter: blur(4px); transition: opacity .8s var(--soft), filter .8s var(--soft); }
+.intro.is-armed .intro__text { transition-delay: .15s; }
 .intro.is-armed.is-text .intro__title,
 .intro.is-armed.is-text .intro__text { opacity: 1; filter: none; }
 
@@ -819,9 +819,9 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .intro.is-armed .intro__text { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
   .intro.is-armed .intro__title { display: inline-block; }      /* the sweep spans the words, not the column */
   .intro.is-armed .intro__text { --base: var(--ink-2); }
-  .intro.is-armed.is-shine .intro__star  { animation: shine 4.6s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__title { animation: shine 5.2s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__text  { animation: shine 5.6s var(--soft) .2s both; }
+  .intro.is-armed.is-shine .intro__star  { animation: shine 1.6s var(--soft) both; }
+  .intro.is-armed.is-shine .intro__title { animation: shine 1.9s var(--soft) both; }
+  .intro.is-armed.is-shine .intro__text  { animation: shine 1.85s var(--soft) .15s both; }
   .intro.is-armed.is-done .intro__star,
   .intro.is-armed.is-done .intro__title,
   .intro.is-armed.is-done .intro__text { background-position: 0 0; }
