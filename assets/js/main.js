@@ -209,6 +209,26 @@
     check();
   }
 
+  /* ---------- About: the vertical rule drops and the horizontal one runs out as the page scrolls ---------- */
+  function initAboutRules() {
+    const copy = $('.about__copy'), intro = $('.about__intro');
+    if (!copy || !intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight;
+      const c = copy.getBoundingClientRect(), i = intro.getBoundingClientRect();
+      // fast: fully drawn within about half a screen of scrolling
+      copy.style.setProperty('--vy', clamp((vh * 0.9 - c.top) / (vh * 0.55)).toFixed(4));
+      intro.style.setProperty('--hx', clamp((vh * 0.95 - i.bottom) / (vh * 0.3)).toFixed(4));
+    }
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -752,7 +772,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
