@@ -209,24 +209,24 @@
     check();
   }
 
-  /* ---------- About: the vertical rule drops and the horizontal one runs out as the section comes in ---------- */
+  /* ---------- About: rules follow the scroll ---------- */
   function initAboutRules() {
-    const items = [[$('.about__copy'), 0.85], [$('.about__intro'), 0.92]].filter(([el]) => el);
-    if (!items.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    items.forEach(([el]) => el.classList.add('is-armed'));
-    function check() {
-      const vh = window.innerHeight;
-      items.forEach(([el, at]) => {
-        if (el.classList.contains('is-drawn')) return;
-        const r = el.getBoundingClientRect();
-        // vertical: once the top is in view; horizontal: once the rule itself (bottom edge) is in view
-        const y = el.matches('.about__intro') ? r.bottom : r.top;
-        if (y < vh * at) el.classList.add('is-drawn');
-      });
+    const copy = $('.about__copy'), intro = $('.about__intro');
+    if (!copy || !intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const vh = window.innerHeight, c = copy.getBoundingClientRect(), i = intro.getBoundingClientRect();
+      // vertical: the tip rides at 78% of the screen, so it visibly travels down as you scroll
+      copy.style.setProperty('--vy', clamp((vh * 0.78 - c.top) / c.height).toFixed(4));
+      // horizontal: runs left to right while its own line crosses the lower part of the screen
+      intro.style.setProperty('--hx', clamp((vh * 0.92 - i.bottom) / (vh * 0.35)).toFixed(4));
     }
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('resize', check);
-    check();
+    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    update();
   }
 
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
