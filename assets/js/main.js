@@ -171,13 +171,32 @@
     const layout = () => {};                                   // one screen tall, pinned at the top (CSS)
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
+    // hold the page still while star, rule and copy come in, so the pin can't be scrolled past mid-reveal
+    const keys = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
+    const stop = (e) => e.preventDefault();
+    const stopKey = (e) => { if (keys.has(e.key) && !e.target.closest('input, textarea, select, [contenteditable]')) e.preventDefault(); };
+    function lock(ms) {
+      const y = wrap.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: y, behavior: 'instant' });          // settle exactly on the pinned frame
+      window.addEventListener('wheel', stop, { passive: false });
+      window.addEventListener('touchmove', stop, { passive: false });
+      window.addEventListener('keydown', stopKey);
+      later(ms, unlock);
+    }
+    function unlock() {
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('keydown', stopKey);
+    }
     function play() {
       state = 'playing';
+      lock(2900);                                                  // star 0s, rule .5s, copy 1.4s → fully in by ~2.6s
       [0, 500, 1400, 1400].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
       later(1400 + 6000, () => { state = 'done'; releaseWhenIdle(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
+      unlock();
       state = 'done';
       sec.classList.add('is-star', 'is-line', 'is-text', 'is-done');
       releaseWhenIdle();
