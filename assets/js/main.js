@@ -271,8 +271,9 @@
       const vh = window.innerHeight;
       pics.forEach((el) => {
         const lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
-        const top = el.getBoundingClientRect().top - lift;          // where it sits in the layout
-        el.style.setProperty('--pp', reduced ? '1' : clamp((vh * 1.05 - top) / (vh * 0.65)).toFixed(4));
+        const r = el.getBoundingClientRect(), top = r.top - lift, bottom = r.bottom - lift;   // where it sits in the layout
+        // in play while any part of it is inside the band 20%–80% of the screen; replays on every entry
+        el.classList.toggle('is-in', reduced || (top < vh * 0.8 && bottom > vh * 0.2));
       });
       if (copy) {
         const r = copy.getBoundingClientRect();
