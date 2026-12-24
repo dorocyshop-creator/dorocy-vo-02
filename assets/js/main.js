@@ -168,19 +168,13 @@
     sec.classList.add('is-armed');
     wrap.classList.add('is-pin');
     let top = 0, state = 'idle', timers = [];
-    function layout() {
-      if (!wrap.classList.contains('is-pin')) return;
-      const vh = window.innerHeight, h = sec.offsetHeight;
-      top = h <= vh ? Math.round((vh - h) / 2) : vh - h;   // centred, or bottom-aligned if taller than the screen
-      sec.style.top = top + 'px';
-      wrap.style.setProperty('--ih', h + 'px');
-    }
+    const layout = () => {};                                   // one screen tall, pinned at the top (CSS)
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
     function play() {
       state = 'playing';
-      [0, 1100, 2700, 3300].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
-      later(3300 + 6600, () => { state = 'done'; release(); });
+      [0, 500, 1400, 2000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
+      later(2000 + 6600, () => { state = 'done'; release(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];
@@ -196,7 +190,6 @@
       // measure what follows: some browsers already anchor the scroll, others don't
       const next = wrap.nextElementSibling, y0 = next ? next.getBoundingClientRect().top : 0;
       wrap.classList.remove('is-pin');
-      sec.style.top = '';
       if (next) window.scrollBy({ top: next.getBoundingClientRect().top - y0, behavior: 'instant' });
     }
     function check() {

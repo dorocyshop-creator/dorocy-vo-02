@@ -776,16 +776,26 @@ body[data-page="inquiry"] main { padding-top: 0; }
 
 /* Home intro: the star fades in, the rule drops, the copy surfaces, then one slow pass of gold light
    over star, title and paragraph. Pinned while it plays, the first time only. */
-.intro-hold.is-pin { height: calc(var(--ih, 100svh) + 100svh); }
-.intro-hold.is-pin > .intro { position: sticky; }
+.intro-hold.is-pin { height: 200svh; }
+.intro-hold.is-pin > .intro { position: sticky; top: 0; }
+/* exactly one screen: content centred, the rule takes whatever height is left (up to its design length) */
+.intro.is-armed {
+  height: 100vh; height: 100svh;
+  padding-top: clamp(56px, 9svh, 120px); padding-bottom: clamp(104px, 15svh, 160px);   /* bottom keeps clear of the floating Wish / Book bar */
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.intro.is-armed .intro__star { flex: none; }
+.intro.is-armed .intro__rule { flex: 0 1 min(max(120px, 15.6vw), 25svh, 300px);   /* length follows the screen height */ height: auto; min-height: 32px; margin-top: clamp(14px, 3svh, 60px); margin-bottom: clamp(18px, 3.5svh, 60px); }
+.intro.is-armed .intro__title { flex: none; }
+.intro.is-armed .intro__text { flex: none; width: 100%; }
 .intro { --soft: cubic-bezier(.45, 0, .2, 1); }
-.intro.is-armed .intro__star { opacity: 0; filter: blur(6px); transition: opacity 1.8s var(--soft), filter 1.8s var(--soft); }
+.intro.is-armed .intro__star { opacity: 0; filter: blur(6px); transition: opacity .9s var(--soft), filter .9s var(--soft); }
 .intro.is-armed.is-star .intro__star { opacity: 1; filter: none; }
-.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform 2s var(--soft); }
+.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform 1s var(--soft); }
 .intro.is-armed.is-line .intro__rule { transform: none; }
 .intro.is-armed .intro__title,
-.intro.is-armed .intro__text { opacity: 0; filter: blur(4px); transition: opacity 1.8s var(--soft), filter 1.8s var(--soft); }
-.intro.is-armed .intro__text { transition-delay: .35s; }
+.intro.is-armed .intro__text { opacity: 0; filter: blur(4px); transition: opacity 1s var(--soft), filter 1s var(--soft); }
+.intro.is-armed .intro__text { transition-delay: .2s; }
 .intro.is-armed.is-text .intro__title,
 .intro.is-armed.is-text .intro__text { opacity: 1; filter: none; }
 
