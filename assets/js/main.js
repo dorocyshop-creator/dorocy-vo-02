@@ -267,6 +267,27 @@
     if (document.fonts) document.fonts.ready.then(measure);
   }
 
+  /* ---------- Rule from the intro down to Lines: once the intro copy is in, it is drawn by the scroll,
+     starting when its top reaches the middle of the screen; the tip stays at mid-screen ---------- */
+  function initLinesDrop() {
+    const rule = $('[data-drop]'), intro = $('[data-intro]');
+    if (!rule) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const ready = !intro || !intro.classList.contains('is-armed') || intro.classList.contains('is-text');
+      const r = rule.getBoundingClientRect(), h = rule.offsetHeight || 1;
+      const p = ready ? Math.min(1, Math.max(0, (window.innerHeight * 0.5 - r.top) / h)) : 0;
+      rule.style.setProperty('--dy', p.toFixed(4));
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    if (intro) new MutationObserver(queue).observe(intro, { attributes: true, attributeFilter: ['class'] });
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -810,7 +831,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initLinesDrop(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
