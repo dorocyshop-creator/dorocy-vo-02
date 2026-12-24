@@ -39,9 +39,8 @@
     const heart = opts.heart === false ? '' :
       `<button class="heart" type="button" data-heart="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${HEART}</button>`;
     const remove = opts.remove ? `<button class="remove" type="button" data-remove="${p.id}">Remove</button>` : '';
-    const mask = opts.mask ? ` mask" style="--d:${opts.d || 0}s` : '';
     return `<article class="card" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
-      <div class="card__img${heart ? ' has-heart' : ''}${mask}">${heart}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="925" height="1000"></div>
+      <div class="card__img${heart ? ' has-heart' : ''}">${heart}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="925" height="1000"></div>
       <div class="card__body">
         <h3 class="card__name"><a class="card__link" href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
         <p class="card__mat">${esc(p.material)}</p>
@@ -151,67 +150,13 @@
   }
 
   /* ---------- Reveal on scroll ---------- */
-  let revealIO = null;
-  // Masks are checked by position: a fully clipped element never counts as intersecting
-  const masks = new Set();
-  let maskTick = false, maskBound = false;
-  function checkMasks() {
-    maskTick = false;
-    const vh = window.innerHeight;
-    masks.forEach((m) => {
-      if (m.hidden || !m.isConnected) { if (!m.isConnected) masks.delete(m); return; }
-      const r = m.getBoundingClientRect();
-      if (r.width && r.top < vh * 0.92 && r.bottom > 0) { m.classList.add('is-in'); masks.delete(m); }
-    });
-  }
-  const queueMasks = () => { if (!maskTick) { maskTick = true; requestAnimationFrame(checkMasks); } };
-  function reveal(root = document) {
-    $$('.mask:not(.is-in)', root).forEach((m) => masks.add(m));
-    if (!maskBound) { maskBound = true; window.addEventListener('scroll', queueMasks, { passive: true }); window.addEventListener('resize', queueMasks); window.addEventListener('load', queueMasks); }
-    checkMasks();
-    const els = $$('.reveal:not(.is-in)', root);
+  function initReveal() {
+    const els = $$('.reveal');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
-    revealIO = revealIO || new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealIO.unobserve(en.target); } });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    els.forEach((e) => revealIO.observe(e));
-  }
-  const initReveal = () => reveal();
-
-  /* ---------- Home hero: title rises in; film eases back and dims as the page leaves ---------- */
-  function initHero() {
-    const hero = $('.hero');
-    if (!hero) return;
-    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-in')));
-    const still = window.matchMedia('(prefers-reduced-motion: reduce), (max-width: 768px)');
-    let ticking = false;
-    function update() {
-      ticking = false;
-      if (still.matches) { hero.style.removeProperty('--p'); return; }
-      const p = Math.min(1, Math.max(0, window.scrollY / window.innerHeight));
-      hero.style.setProperty('--p', p.toFixed(4));
-    }
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
-
-  /* ---------- Page transition: a short fade to paper between pages ---------- */
-  function initPageFade() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href]');
-      if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (a.target && a.target !== '_self' || a.hasAttribute('download')) return;
-      const url = new URL(a.href, location.href);
-      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) return;
-      if (url.pathname === location.pathname && url.search === location.search) return; // same page / hash
-      e.preventDefault();
-      document.documentElement.classList.add('is-leaving');
-      setTimeout(() => { location.href = url.href; }, 360);
-    });
-    // back/forward cache: arrive visible again
-    window.addEventListener('pageshow', (e) => { if (e.persisted) document.documentElement.classList.remove('is-leaving'); });
+    els.forEach((e) => io.observe(e));
   }
 
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
@@ -250,11 +195,11 @@
 
   /* ---------- Line tiles ---------- */
   function lineTiles(lines, current) {
-    return lines.map((k, i) => {
+    return lines.map((k) => {
       const l = D.lines[k];
-      return `<a class="line-tile" href="collection.html?line=${k}"${k === current ? ' aria-current="true"' : ''} style="--d:${(i * 0.12).toFixed(2)}s">
-        <div class="line-tile__img mask"><img src="${l.thumb}" alt="${l.name} line" loading="lazy" decoding="async"></div>
-        <p class="line-tile__name reveal">${l.name}</p>
+      return `<a class="line-tile" href="collection.html?line=${k}"${k === current ? ' aria-current="true"' : ''}>
+        <div class="line-tile__img"><img src="${l.thumb}" alt="${l.name} line" loading="lazy" decoding="async"></div>
+        <p class="line-tile__name">${l.name}</p>
       </a>`;
     }).join('');
   }
@@ -325,7 +270,7 @@
     if (grid) grid.innerHTML = lineTiles(D.order, 'weave');
     const rail = $('[data-rail]');
     const fillRail = (key) => {
-      if (rail) rail.innerHTML = D.pieces[key].filter((p) => !/placeholder/.test(p.img)).slice(0, 8).map((p, i) => card(p, { heart: false, mask: true, d: Math.min(i, 4) * 0.08 })).join('');
+      if (rail) rail.innerHTML = D.pieces[key].filter((p) => !/placeholder/.test(p.img)).slice(0, 8).map((p) => card(p, { heart: false })).join('');
     };
     fillRail('weave');
 
@@ -347,8 +292,7 @@
         `<img${n ? '' : ' class="is-on"'} src="${src}" alt="${L.name} — ${n ? 'set' : 'campaign'}" decoding="async">`).join('');
       if (ringBox) ringBox.innerHTML = sets.map((s, si) =>
         `<img data-k="s${si}"${si ? '' : ' class="is-on"'} src="${s.img}" alt="" decoding="async">` +
-        s.pieces.map((p, pi) => `<img data-k="s${si}p${pi}" src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('')).join('') +
-        '<span class="feature__progress" aria-hidden="true"><i></i></span>';
+        s.pieces.map((p, pi) => `<img data-k="s${si}p${pi}" src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('')).join('');
       seq.steps = [];
       sets.forEach((s, si) => {
         seq.steps.push({ big: 0, small: `s${si}`, hold: 4200 });
@@ -361,26 +305,14 @@
       // the small box answers a beat after the big photo, so the two read as one move
       setTimeout(() => { if (ringBox) $$('img', ringBox).forEach((im) => im.classList.toggle('is-on', im.dataset.k === st.small)); }, st.lag || 0);
     }
-    // hairline under the small box fills over each hold, so the rhythm reads as intended
-    function progress(ms) {
-      const bar = ringBox && $('.feature__progress i', ringBox);
-      if (!bar) return;
-      bar.style.transition = 'none';
-      bar.style.transform = 'scaleX(0)';
-      if (!ms) return;
-      void bar.offsetWidth;
-      bar.style.transition = `transform ${ms}ms linear`;
-      bar.style.transform = 'scaleX(1)';
-    }
     function tick() {
-      progress(seq.steps[seq.i].hold);
       seq.timer = setTimeout(() => {
         seq.i = (seq.i + 1) % seq.steps.length;
         applyStep(seq.steps[seq.i]);
         tick();
       }, seq.steps[seq.i].hold);
     }
-    const seqStop = () => { clearTimeout(seq.timer); seq.timer = 0; progress(0); };
+    const seqStop = () => { clearTimeout(seq.timer); seq.timer = 0; };
     const seqStart = () => { if (!seq.timer && seq.visible && !document.hidden && !reduceMotion && seq.steps.length > 1) tick(); };
     const seqReset = () => { seqStop(); seq.i = 0; if (seq.steps.length) applyStep(seq.steps[0]); seqStart(); };
     buildFeature('weave');
@@ -418,7 +350,7 @@
         const all = $('[data-f-all]');
         if (all) all.href = `collection.html?line=${key}`;
         fillRail(key);
-        if (rail) { rail.scrollLeft = 0; $$('.mask', rail).forEach((m) => m.classList.add('is-in')); }
+        if (rail) rail.scrollLeft = 0;
         syncHearts();
         void feat.offsetWidth; // commit the new content before fading back in
         setTimeout(() => swapOut.forEach((el) => el.classList.remove('is-swapping')), 30);
@@ -451,7 +383,7 @@
     if (L.name.length > 7) nm.setAttribute('data-long', ''); else nm.removeAttribute('data-long');
     $('[data-c-count]').textContent = list.length;
     const grid = $('[data-grid]');
-    grid.innerHTML = list.map((p, i) => card(p, { mask: true, d: (i % 4) * 0.08 })).join('');
+    grid.innerHTML = list.map((p) => card(p)).join('');
     const empty = $('[data-empty]');
     $$('.filters button').forEach((b) => b.addEventListener('click', () => {
       $$('.filters button').forEach((x) => x.setAttribute('aria-pressed', x === b));
@@ -464,7 +396,6 @@
       });
       $('[data-c-count]').textContent = shown;
       empty.hidden = shown !== 0;
-      queueMasks();
     }));
     $('[data-other-lines]').innerHTML = lineTiles(D.order.filter((k) => k !== key));
   }
@@ -543,7 +474,7 @@
     $('[data-rel-cap]').textContent = L.lead;
     $('[data-rel-rail]').innerHTML = D.pieces[p.line]
       .filter((x) => x.id !== p.id && !/placeholder/.test(x.img))
-      .map((x, i) => card(x, { heart: false, mask: true, d: Math.min(i, 4) * 0.08 })).join('');
+      .map((x) => card(x, { heart: false })).join('');
   }
 
   function inquiry() {
@@ -771,7 +702,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initHero(); }
+    if (page === 'home') { home(); initFilm(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
@@ -785,6 +716,5 @@
     initRails();
     syncHearts();
     initReveal();
-    initPageFade();
   });
 })();
