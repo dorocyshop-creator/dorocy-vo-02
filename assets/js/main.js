@@ -152,7 +152,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
-    const els = $$('.reveal, [data-pic]');
+    const els = $$('.reveal');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
@@ -261,10 +261,30 @@
       const d = Math.round((neck.getBoundingClientRect().top - ty(neck)) - (dt.getBoundingClientRect().top - ty(facts)));
       media.style.setProperty('--rise', Math.max(0, d) + 'px');
     }
-    measure();
-    window.addEventListener('resize', measure);
-    window.addEventListener('load', measure);
-    if (document.fonts) document.fonts.ready.then(measure);
+    // scroll progress: each photo moves while it crosses the lower part of the screen; the copy's light crosses it as it passes
+    const pics = $$('[data-pic]'), copy = $('.about__intro');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight;
+      pics.forEach((el) => {
+        const lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
+        const top = el.getBoundingClientRect().top - lift;          // where it sits in the layout
+        el.style.setProperty('--pp', reduced ? '1' : clamp((vh * 1.05 - top) / (vh * 0.65)).toFixed(4));
+      });
+      if (copy) {
+        const r = copy.getBoundingClientRect();
+        copy.style.setProperty('--sx', reduced ? '1' : clamp((vh * 0.9 - r.top) / (vh * 0.9)).toFixed(4));
+      }
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    measure(); update();
+    window.addEventListener('resize', () => { measure(); queue(); });
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('load', () => { measure(); queue(); });
+    if (document.fonts) document.fonts.ready.then(() => { measure(); queue(); });
   }
 
   /* ---------- Rule from the intro down to Lines: once the intro copy is in, it is drawn by the scroll,
