@@ -233,6 +233,14 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__arch { width: 57.5%; }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
+/* photos rise into place: the frame opens from the bottom while the picture inside lifts and settles from a slight zoom */
+.pic { overflow: hidden; }
+.pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.js .pic[data-pic] > img { clip-path: inset(100% 0 0 0); transform: translateY(14%) scale(1.22); transform-origin: 50% 100%;
+  transition: clip-path 1.5s cubic-bezier(.77, 0, .18, 1), transform 2.6s cubic-bezier(.16, 1, .3, 1); will-change: clip-path, transform; }
+.js .pic[data-pic].is-in > img { clip-path: inset(0 0 0 0); transform: none; }
+.js .about__store.pic > img { transition-delay: .18s; }
+@media (prefers-reduced-motion: reduce) { .js .pic[data-pic] > img { clip-path: none; transform: none; transition: none; } }
 .about__copy { position: relative; text-align: center; }
 /* rules follow the scroll: the vertical tip travels down with the page, the horizontal runs out (--vy / --hx from JS) */
 .about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line);
@@ -502,8 +510,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 
   .about__grid, .house__grid { grid-template-columns: 1fr; }
   .about__media { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: auto auto; gap: 14px; padding: 0 var(--gutter); }
-  .about__arch { width: 100%; grid-row: 1 / 3; height: 100%; object-fit: cover; }
-  .about__store, .about__necklace { position: static; width: 100%; margin: 0; aspect-ratio: 1; object-fit: cover; }
+  .about__arch { width: 100%; grid-row: 1 / 3; height: 100%; }
+  .about__store, .about__necklace { position: static; width: 100%; margin: 0; aspect-ratio: 1; }
   .about__copy::before { display: none; }
   .about__intro { padding: 70px var(--gutter); }
 

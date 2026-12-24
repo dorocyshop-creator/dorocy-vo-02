@@ -1,5 +1,6 @@
 /* DOROCY — shared behaviour */
 (function () {
+  document.documentElement.classList.add('js');   // motion styles apply only when the script runs
   const D = window.DOROCY;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -151,7 +152,7 @@
 
   /* ---------- Reveal on scroll ---------- */
   function initReveal() {
-    const els = $$('.reveal');
+    const els = $$('.reveal, [data-pic]');
     if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-in')); return; }
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
