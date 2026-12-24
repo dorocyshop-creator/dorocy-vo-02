@@ -233,12 +233,14 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
 .about__copy { position: relative; text-align: center; }
-/* rules drawn as the page scrolls (--vy / --hx set by JS; 1 = fully drawn) */
-.about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line);
-  transform: scaleY(var(--vy, 1)); transform-origin: top center; transition: transform .25s linear; }
+/* rules drop / run out quickly as the section comes into view (classes set by JS) */
+.about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line); transform-origin: top center; }
+.about__copy.is-armed::before { transform: scaleY(0); transition: transform 1.3s cubic-bezier(.6, 0, .2, 1); }
+.about__copy.is-armed.is-drawn::before { transform: none; }
 .about__intro { position: relative; padding: clamp(80px, 8vw, 154px) clamp(24px, 7vw, 140px) clamp(80px, 8vw, 154px); }
-.about__intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line);
-  transform: scaleX(var(--hx, 1)); transform-origin: left center; transition: transform .25s linear; }
+.about__intro::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: left center; }
+.about__intro.is-armed::after { transform: scaleX(0); transition: transform 1s cubic-bezier(.6, 0, .2, 1) .3s; }
+.about__intro.is-armed.is-drawn::after { transform: none; }
 .eyebrow { font-weight: 500; font-size: clamp(11px, .83vw, 16px); }
 .about__title { margin-top: clamp(14px, 1.6vw, 30px); font-family: var(--display); font-weight: 500; font-size: clamp(34px, 3.75vw, 72px); line-height: 1.2; }
 .about__text { margin: clamp(20px, 2.6vw, 50px) auto 0; max-width: 578px; font-size: clamp(14px, 1.25vw, 24px); color: var(--ink-3); }

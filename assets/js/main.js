@@ -209,24 +209,24 @@
     check();
   }
 
-  /* ---------- About: the vertical rule drops and the horizontal one runs out as the page scrolls ---------- */
+  /* ---------- About: the vertical rule drops and the horizontal one runs out as the section comes in ---------- */
   function initAboutRules() {
-    const copy = $('.about__copy'), intro = $('.about__intro');
-    if (!copy || !intro || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const clamp = (v) => Math.min(1, Math.max(0, v));
-    let ticking = false;
-    function update() {
-      ticking = false;
+    const items = [[$('.about__copy'), 0.85], [$('.about__intro'), 0.92]].filter(([el]) => el);
+    if (!items.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    items.forEach(([el]) => el.classList.add('is-armed'));
+    function check() {
       const vh = window.innerHeight;
-      const c = copy.getBoundingClientRect(), i = intro.getBoundingClientRect();
-      // fast: fully drawn within about half a screen of scrolling
-      copy.style.setProperty('--vy', clamp((vh * 0.9 - c.top) / (vh * 0.55)).toFixed(4));
-      intro.style.setProperty('--hx', clamp((vh * 0.95 - i.bottom) / (vh * 0.3)).toFixed(4));
+      items.forEach(([el, at]) => {
+        if (el.classList.contains('is-drawn')) return;
+        const r = el.getBoundingClientRect();
+        // vertical: once the top is in view; horizontal: once the rule itself (bottom edge) is in view
+        const y = el.matches('.about__intro') ? r.bottom : r.top;
+        if (y < vh * at) el.classList.add('is-drawn');
+      });
     }
-    const queue = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    update();
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    check();
   }
 
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
