@@ -259,6 +259,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .js .about__store.pic { transition-delay: .08s; }
 .js .about__necklace.pic[data-pic] { transform: none; transition-duration: 1.3s; }
 .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
+/* the lifted necklace leaves no hole under it, so the section and its upright rule end where the photo and the facts end */
+@media (min-width: 769px) {
+  .js .about__necklace.pic[data-pic] { margin-bottom: calc(-1 * var(--rise)); }
+  .about__copy .facts { padding-bottom: 0; margin-bottom: 0; }
+}
 @media (max-width: 768px) {   /* phone: the photos sit still, no rise */
   .js .pic[data-pic], .js .pic[data-pic].is-in,
   .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: none; transition: none; will-change: auto; }
