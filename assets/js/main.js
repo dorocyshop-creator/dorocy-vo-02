@@ -173,8 +173,8 @@
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
     function play() {
       state = 'playing';
-      [0, 500, 1400, 2000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
-      later(2000 + 6600, () => { state = 'done'; release(); });
+      [0, 500, 1400, 1400].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light passes as the copy appears
+      later(1400 + 6000, () => { state = 'done'; release(); });
     }
     function finish() {
       timers.forEach(clearTimeout); timers = [];

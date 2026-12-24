@@ -814,8 +814,8 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .intro.is-armed .intro__title { display: inline-block; }      /* the sweep spans the words, not the column */
   .intro.is-armed .intro__text { --base: var(--ink-2); }
   .intro.is-armed.is-shine .intro__star  { animation: shine 4.6s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__title { animation: shine 5.2s var(--soft) .4s both; }
-  .intro.is-armed.is-shine .intro__text  { animation: shine 5.6s var(--soft) 1s both; }
+  .intro.is-armed.is-shine .intro__title { animation: shine 5.2s var(--soft) both; }
+  .intro.is-armed.is-shine .intro__text  { animation: shine 5.6s var(--soft) .2s both; }
   .intro.is-armed.is-done .intro__star,
   .intro.is-armed.is-done .intro__title,
   .intro.is-armed.is-done .intro__text { background-position: 0 0; }
