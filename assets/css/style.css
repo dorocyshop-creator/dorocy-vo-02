@@ -622,6 +622,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 }
 .field textarea { min-height: 118px; resize: vertical; }
 .field input::placeholder, .field textarea::placeholder { color: #5c5c5c; opacity: 1; }
+.field textarea:focus::placeholder { color: transparent; }   /* the suggested message clears as soon as the cursor is in the box */
 .field input:focus, .field textarea:focus { border-color: var(--ink); }
 .field input[type="date"]:invalid, .field input[type="time"]:invalid { color: #5c5c5c; }
 .field.is-error input { border-color: #b3261e; }

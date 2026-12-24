@@ -706,7 +706,7 @@
     const line = D.lines[params.get('line')] ? D.lines[params.get('line')].name : '';
     const msg = form.elements.message;
     const preset = line ? `I’d like to book a meeting about the ${line} collection.` : '';
-    if (preset && !msg.value) msg.value = preset;
+    if (preset) msg.placeholder = preset;                        // a suggestion that clears as soon as they type, not text to delete
 
     // Date / time: show the designed placeholder, switch to the native picker on focus
     $$('[data-type]', form).forEach((i) => {
@@ -742,7 +742,7 @@
       const lines = [
         'Hello DOROCY BM team,',
         '',
-        f.message.value.trim() || 'I’d like to book a meeting.',
+        f.message.value.trim() || preset || 'I’d like to book a meeting.',
         '',
         `Name: ${name}`,
         `Reply email: ${f.email.value.trim()}`,
