@@ -171,22 +171,19 @@
     const layout = () => {};                                   // one screen tall, pinned at the top (CSS)
     const later = (ms, fn) => timers.push(setTimeout(fn, ms));
     const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
-    // hold the page still while star, rule and copy come in, so the pin can't be scrolled past mid-reveal
-    const keys = new Set([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End']);
-    const stop = (e) => e.preventDefault();
-    const stopKey = (e) => { if (keys.has(e.key) && !e.target.closest('input, textarea, select, [contenteditable]')) e.preventDefault(); };
+    // while star, rule and copy come in, the scroll may move freely inside the pinned range (the view doesn't change there)
+    // but can't pass its end; wheel notches given meanwhile still count, so the reader leaves as soon as the copy is in
+    let maxY = Infinity;
+    const clampScroll = () => { if (window.scrollY > maxY) window.scrollTo({ top: maxY, behavior: 'instant' }); };
     function lock(ms) {
-      const y = wrap.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top: y, behavior: 'instant' });          // settle exactly on the pinned frame
-      window.addEventListener('wheel', stop, { passive: false });
-      window.addEventListener('touchmove', stop, { passive: false });
-      window.addEventListener('keydown', stopKey);
+      maxY = wrap.getBoundingClientRect().top + window.scrollY + (wrap.offsetHeight - sec.offsetHeight) - 1;
+      clampScroll();                                              // a fast flick that overshot comes back to the pinned frame
+      window.addEventListener('scroll', clampScroll, { passive: true });
       later(ms, unlock);
     }
     function unlock() {
-      window.removeEventListener('wheel', stop);
-      window.removeEventListener('touchmove', stop);
-      window.removeEventListener('keydown', stopKey);
+      maxY = Infinity;
+      window.removeEventListener('scroll', clampScroll);
     }
     function play() {
       state = 'playing';
