@@ -159,6 +159,59 @@
     els.forEach((e) => io.observe(e));
   }
 
+  /* ---------- Home intro: star glints, rule draws down, copy appears with one shimmer.
+     Pinned only while it plays, the first time; afterwards the section scrolls like any other. ---------- */
+  function initIntro() {
+    const sec = $('[data-intro]');
+    const wrap = sec && sec.parentElement;
+    if (!sec || !wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sec.classList.add('is-armed');
+    wrap.classList.add('is-pin');
+    let top = 0, state = 'idle', timers = [];
+    function layout() {
+      if (!wrap.classList.contains('is-pin')) return;
+      const vh = window.innerHeight, h = sec.offsetHeight;
+      top = h <= vh ? Math.round((vh - h) / 2) : vh - h;   // centred, or bottom-aligned if taller than the screen
+      sec.style.top = top + 'px';
+      wrap.style.setProperty('--ih', h + 'px');
+    }
+    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
+    function play() {
+      state = 'playing';
+      [0, 900, 1900, 2300].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));
+      later(2300 + 3600, () => { state = 'done'; release(); });
+    }
+    function finish() {
+      timers.forEach(clearTimeout); timers = [];
+      state = 'done';
+      sec.classList.add('is-star', 'is-line', 'is-text', 'is-done');
+      release();
+    }
+    // drop the hold once the section is behind the reader, keeping their place on the page
+    function release() {
+      if (!wrap.classList.contains('is-pin')) return;
+      const r = wrap.getBoundingClientRect();
+      if (r.bottom > 0) return;                                   // still in view: wait until it has passed
+      // measure what follows: some browsers already anchor the scroll, others don't
+      const next = wrap.nextElementSibling, y0 = next ? next.getBoundingClientRect().top : 0;
+      wrap.classList.remove('is-pin');
+      sec.style.top = '';
+      if (next) window.scrollBy({ top: next.getBoundingClientRect().top - y0, behavior: 'instant' });
+    }
+    function check() {
+      if (state === 'done') { release(); return; }
+      const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < vh * 0.5) { finish(); return; }              // left before it ended: show it finished
+      if (state === 'idle' && r.top <= Math.max(top, 0) + vh * 0.08) play();
+    }
+    layout();
+    window.addEventListener('resize', () => { layout(); check(); });
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('load', () => { layout(); check(); });
+    check();
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -702,7 +755,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
