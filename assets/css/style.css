@@ -561,6 +561,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 
   .catalog__bar { flex-direction: column; align-items: flex-start; }
   .filters { width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .filters button { min-height: 44px; }   /* a finger-sized target in height; type and spacing stay the same */
+  .card__mat { font-size: 11px; }                                           /* was 9px: readable on a phone */
   .grid { grid-template-columns: repeat(2, 1fr); column-gap: 6px; }
 
   .house__media { padding: 0 var(--gutter); }
