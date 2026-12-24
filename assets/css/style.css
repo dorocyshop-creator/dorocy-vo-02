@@ -173,8 +173,10 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .feature__lead { margin-top: clamp(4px, .8vw, 16px); font-weight: 600; font-size: clamp(18px, 1.77vw, 34px); }
 .feature__sub { margin-top: clamp(4px, .6vw, 12px); font-weight: 500; font-size: clamp(13px, 1.04vw, 20px); }
 .feature__photo { position: relative; overflow: hidden; }
-/* the photo waits one photo-width to the right and is brought home by the scroll as the section comes up (--fx from JS) */
-.js .feature[data-enter] .feature__photo { transform: translateX(calc(var(--fx, 0) * 100%)); will-change: transform; }
+/* the photo waits one photo-width to the right and sweeps in at once when the section's top passes 30% above the bottom
+   of the screen; it sweeps back out when the section goes back down past that line (class is-in from JS) */
+.js .feature[data-enter] .feature__photo { transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); will-change: transform; }
+.js .feature[data-enter].is-in .feature__photo { transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo { transform: none; } }
 .feature__photo img { width: 100%; height: 100%; object-fit: cover; }
 .feature__ring {

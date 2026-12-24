@@ -309,17 +309,16 @@
     if (intro) new MutationObserver(queue).observe(intro, { attributes: true, attributeFilter: ['class'] });
   }
 
-  /* ---------- Feature photo: one photo-width to the right while the section is below,
-     brought into place by the scroll; home once the section reaches the top ---------- */
+  /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
+     and back out when it drops below that line again ---------- */
   function initFeatureSlide() {
     const sec = $('[data-enter]');
     if (!sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let queued = false;
     function update() {
       queued = false;
-      const vh = window.innerHeight, top = sec.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, (vh - top) / vh));
-      sec.style.setProperty('--fx', (1 - p).toFixed(4));
+      const vh = window.innerHeight, r = sec.getBoundingClientRect();
+      sec.classList.toggle('is-in', r.top < vh * 0.7 && r.bottom > vh * 0.3);
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     update();
