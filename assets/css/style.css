@@ -177,6 +177,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .feature__photo { position: relative; overflow: hidden; }
 /* the photo waits one photo-width to the right and sweeps in at once when the section's top passes 30% above the bottom
    of the screen; it sweeps back out when the section goes back down past that line (class is-in from JS) */
+.feature { overflow-x: clip; }   /* the waiting photo sits off the right edge: never let it widen the page */
 .js .feature[data-enter] .feature__photo { transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); will-change: transform; }
 .js .feature[data-enter].is-in .feature__photo { transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo { transform: none; } }
