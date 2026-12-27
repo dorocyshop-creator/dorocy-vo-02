@@ -426,7 +426,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   font-weight: 400;
   font-size: clamp(72px, 15.6vw, 300px);
   line-height: 1;
-  text-align: right;
+  text-align: center;
   letter-spacing: -0.02em;
   white-space: nowrap;
 }
