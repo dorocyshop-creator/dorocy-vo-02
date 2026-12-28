@@ -111,15 +111,14 @@
       window.addEventListener('scroll', away, { passive: true });
     }
     btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
-    // Desktop: open on hover, close shortly after the pointer leaves the bar and menu
-    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-      let t;
-      const zones = [$('.fnav__bar', nav), $('.fnav__menu', nav)];
-      zones.forEach((z) => {
-        z.addEventListener('pointerenter', () => { clearTimeout(t); set(true); });
-        z.addEventListener('pointerleave', () => { clearTimeout(t); t = setTimeout(() => set(false), 280); });
-      });
-    }
+    // the lines sit inside the bar; it closes a moment after a mouse leaves it
+    const bar = $('.fnav__bar', nav), menu = $('.fnav__menu', nav);
+    bar.appendChild(menu);
+    $$('.fnav__item', menu).forEach((a) => a.classList.remove('glass'));
+    let away;
+    bar.addEventListener('pointerenter', () => clearTimeout(away));
+    bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => set(false), 600); });
+    initThread(nav, menu);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
     const current = document.body.dataset.line;
@@ -127,6 +126,57 @@
       const a = $(`.fnav__item[data-line="${current}"]`, nav);
       if (a) a.setAttribute('aria-current', 'page');
     }
+  }
+
+  /* The thread under the line names: it rests bent at the current line and follows the pointer or focus */
+  function initThread(nav, menu) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
+    svg.setAttribute('class', 'fnav__thread');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.appendChild(path);
+    menu.appendChild(svg);
+    const items = $$('.fnav__item', menu);
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let x = 0, h = 0, tx = 0, th = 0, raf = 0, near = null;
+    function draw() {
+      const w = menu.clientWidth, y = 16, r = 38;
+      path.setAttribute('d', `M0 ${y}H${x - r}C${x - r * .45} ${y} ${x - r * .35} ${y - h} ${x} ${y - h}S${x + r * .45} ${y} ${x + r} ${y}H${w}`);
+    }
+    function step() {
+      x += (tx - x) * (still ? 1 : .18);
+      h += (th - h) * (still ? 1 : .18);
+      draw();
+      raf = Math.abs(tx - x) + Math.abs(th - h) > .2 ? requestAnimationFrame(step) : 0;
+    }
+    function point(a, jump) {
+      near = a;
+      items.forEach((i) => i.classList.toggle('is-near', i === a));
+      th = a ? 9 : 0;
+      // offsetLeft ignores the little entrance slide, so the bend lands where the name will be
+      if (a) tx = a.offsetLeft + a.parentElement.offsetLeft + a.offsetWidth / 2;
+      if (jump) { x = tx || menu.clientWidth / 2; h = 0; }
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+    const rest = () => point($('.fnav__item[aria-current="page"]', menu));
+    items.forEach((a) => {
+      a.addEventListener('pointerenter', () => point(a));
+      a.addEventListener('focus', () => point(a));
+      a.addEventListener('blur', rest);
+      // touch has no hover: let the thread reach the name before leaving the page
+      let touch = false;
+      a.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
+      a.addEventListener('click', (e) => {
+        if (!touch || still) return;
+        e.preventDefault();
+        point(a);
+        setTimeout(() => { location.href = a.href; }, 260);
+      });
+    });
+    menu.addEventListener('pointerleave', rest);
+    // measured once the bar has finished widening
+    new ResizeObserver(() => { if (nav.dataset.open === 'true') { if (near) point(near); else draw(); } }).observe(menu);
+    new MutationObserver(() => { if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true); }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 
   /* ---------- Search ---------- */
