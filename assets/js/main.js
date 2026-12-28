@@ -111,13 +111,21 @@
       window.addEventListener('scroll', away, { passive: true });
     }
     btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
-    // the lines sit inside the bar; it closes a moment after a mouse leaves it
+    // the square and the three lines share one black panel
     const bar = $('.fnav__bar', nav), menu = $('.fnav__menu', nav);
-    bar.appendChild(menu);
+    const core = document.createElement('span');
+    core.className = 'fnav__core';
+    btn.replaceWith(core);
+    core.append(btn, menu);
     $$('.fnav__item', menu).forEach((a) => a.classList.remove('glass'));
+    const size = () => core.style.setProperty('--core-w', menu.offsetWidth + 'px');
+    size();
+    new ResizeObserver(size).observe(menu);
+    // a mouse opens it by reaching the square (not Wish or Book, which move as it widens) and closes it by leaving the bar
     let away;
+    core.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
     bar.addEventListener('pointerenter', () => clearTimeout(away));
-    bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => set(false), 600); });
+    bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => set(false), 350); });
     initThread(nav, menu);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
@@ -128,7 +136,7 @@
     }
   }
 
-  /* The thread under the line names: it rests bent at the current line and follows the pointer or focus */
+  /* The thread on the panel's top edge: a short length that sags over one name and slides to the next */
   function initThread(nav, menu) {
     const NS = 'http://www.w3.org/2000/svg';
     const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
@@ -138,24 +146,24 @@
     menu.appendChild(svg);
     const items = $$('.fnav__item', menu);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, h = 0, tx = 0, th = 0, raf = 0, near = null;
+    let x = 0, h = 0, tx = 0, th = 0, raf = 0;
     function draw() {
-      const w = menu.clientWidth, y = 16, r = 38;
-      path.setAttribute('d', `M0 ${y}H${x - r}C${x - r * .45} ${y} ${x - r * .35} ${y - h} ${x} ${y - h}S${x + r * .45} ${y} ${x + r} ${y}H${w}`);
+      const y = 1;   // the panel's top edge
+      path.setAttribute('d', `M${x - 46} ${y}C${x - 34} ${y} ${x - 28} ${y} ${x - 25} ${y + h * .4}S${x - 18} ${y + h} ${x - 8} ${y + h}H${x + 10}C${x + 20} ${y + h} ${x + 24} ${y} ${x + 46} ${y}`);
     }
     function step() {
-      x += (tx - x) * (still ? 1 : .18);
-      h += (th - h) * (still ? 1 : .18);
+      x += (tx - x) * (still ? 1 : .2);
+      h += (th - h) * (still ? 1 : .16);
       draw();
       raf = Math.abs(tx - x) + Math.abs(th - h) > .2 ? requestAnimationFrame(step) : 0;
     }
     function point(a, jump) {
-      near = a;
+      const fresh = !svg.classList.contains('is-on');
       items.forEach((i) => i.classList.toggle('is-near', i === a));
+      svg.classList.toggle('is-on', !!a);
       th = a ? 9 : 0;
-      // offsetLeft ignores the little entrance slide, so the bend lands where the name will be
-      if (a) tx = a.offsetLeft + a.parentElement.offsetLeft + a.offsetWidth / 2;
-      if (jump) { x = tx || menu.clientWidth / 2; h = 0; }
+      if (a) tx = a.parentElement.offsetLeft + a.offsetLeft + a.offsetWidth / 2;
+      if (a && (jump || fresh)) { x = tx; h = 0; }
       if (!raf) raf = requestAnimationFrame(step);
     }
     const rest = () => point($('.fnav__item[aria-current="page"]', menu));
@@ -174,8 +182,6 @@
       });
     });
     menu.addEventListener('pointerleave', rest);
-    // measured once the bar has finished widening
-    new ResizeObserver(() => { if (nav.dataset.open === 'true') { if (near) point(near); else draw(); } }).observe(menu);
     new MutationObserver(() => { if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true); }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 
