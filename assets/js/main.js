@@ -172,22 +172,29 @@
   /* One box per letter (words stay whole), the plain sentence kept for screen readers. Returns the letters in order. */
   function splitLetters(el) {
     if (!el) return [];
-    const text = el.textContent.trim(), shown = document.createElement('span'), read = document.createElement('span'), letters = [];
+    const shown = document.createElement('span'), read = document.createElement('span'), letters = [];
     shown.setAttribute('aria-hidden', 'true');
     read.className = 'sr-only';
-    read.textContent = text;
-    text.split(/\s+/).forEach((w) => {
-      const word = document.createElement('span');
-      word.style.whiteSpace = 'nowrap';
-      [...w].forEach((c) => {
-        const ch = document.createElement('span');
-        ch.className = 'ch';
-        ch.textContent = c;
-        word.append(ch);
-        letters.push(ch);
+    let plain = '';
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeName === 'BR') { shown.append(document.createElement('br')); plain += ' '; return; }
+      plain += node.textContent;
+      node.textContent.split(/(\s+)/).forEach((w) => {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { shown.append(' '); return; }
+        const word = document.createElement('span');
+        word.style.whiteSpace = 'nowrap';
+        [...w].forEach((c) => {
+          const ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.textContent = c;
+          word.append(ch);
+          letters.push(ch);
+        });
+        shown.append(word);
       });
-      shown.append(word, ' ');
     });
+    read.textContent = plain.replace(/\s+/g, ' ').trim();
     el.replaceChildren(shown, read);
     return letters;
   }
@@ -218,6 +225,28 @@
       writeLetters(title, clamp((p - 0.4) / 0.2));
       writeLetters(text, clamp((p - 0.6) / 0.4));
       sec.classList.toggle('is-text', p >= 0.999);     // the rule below waits for this
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+  }
+
+  /* ---------- About words: every block is written letter by letter once its top passes 80% of the screen,
+     and taken away again when it drops back below ---------- */
+  function initAboutType() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const blocks = $$('.about__intro .eyebrow, .about__title, .about__text, .facts dt, .facts dd, .about__close')
+      .map((el) => [el, splitLetters(el)]);
+    if (!blocks.length) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight, atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - 2;
+      blocks.forEach(([el, letters]) => {
+        writeLetters(letters, atEnd ? 1 : Math.min(1, Math.max(0, (vh * 0.8 - el.getBoundingClientRect().top) / (vh * 0.12))));
+      });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     update();
@@ -262,8 +291,8 @@
       if (rise > d) neck.style.marginTop = (parseFloat(getComputedStyle(neck).marginTop) + rise - d) + 'px';
       media.style.setProperty('--rise', rise + 'px');
     }
-    // scroll progress: each photo moves while it crosses the lower part of the screen; the copy's light crosses it as it passes
-    const pics = $$('[data-pic]'), copy = $('.about__intro');
+    // scroll progress: each photo moves while it crosses the lower part of the screen
+    const pics = $$('[data-pic]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const clamp = (v) => Math.min(1, Math.max(0, v));
     let queued = false;
@@ -283,10 +312,6 @@
           el.style.transition = '';
         }
       });
-      if (copy) {
-        const r = copy.getBoundingClientRect();
-        copy.style.setProperty('--sx', reduced ? '1' : clamp((vh * 0.9 - r.top) / (vh * 0.9)).toFixed(4));
-      }
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     measure(); update();
@@ -309,8 +334,6 @@
       ...$$('.about__intro').map((el) => [el, '--fall-m', 72]),     // phone: the short rule at the foot of the About copy
     ];
     if (!rules.length) return;
-    // the closing line under the About rule: one box per letter (words stay whole), the plain sentence kept for screen readers
-    const letters = splitLetters($('[data-typed]'));
     let queued = false;
     function update() {
       queued = false;
@@ -320,13 +343,9 @@
       rules.forEach(([el, name, foot]) => {
         const r = el.getBoundingClientRect();
         const top = foot ? r.bottom - foot : r.top, h = (foot || r.height) || 1;
-        let p = atEnd ? 1 : clamp((vh * 0.5 - top) / h);
+        let p = atEnd ? 1 : clamp(el.matches('.about__copy') ? (vh * 0.8 - top) * 1.25 / h : (vh * 0.5 - top) / h);
         if (el.matches('.lines__drop') && !ready) p = 0;
         el.style.setProperty(name, p.toFixed(4));
-        // letters: none until the rule is complete, all of them after a further fifth of a screen
-        if (letters.length && el.matches('.about__copy')) {
-          writeLetters(letters, atEnd ? 1 : clamp((vh * 0.5 - r.bottom) / (vh * 0.2)));
-        }
       });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
@@ -921,7 +940,7 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initFeatureSlide();
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initAboutType(); initFeatureSlide();
     initFeaturePush(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();

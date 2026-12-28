@@ -296,25 +296,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .js .pic[data-pic] { transition: none; opacity: 1; transform: none; }
   .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
 }
-/* About words and facts only fade in where they stand */
-.about .reveal { transform: none; }
-/* the closing line: once the upright rule is fully drawn, the scroll writes it letter by letter, line after line,
-   and takes it away again on the way back up (JS: initFall) */
-.about__close .ch { opacity: 0; transition: opacity .12s linear; }
-.about__close .ch.is-on { opacity: 1; }
-/* About copy: a band of gold light crosses the words as the reader scrolls past (--sx 0→1 from JS) */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .js .about__intro .eyebrow, .js .about__title, .js .about__text {
-    --base: var(--ink);
-    background: linear-gradient(105deg, var(--base) 0 28%, #9c7f4c 40%, #e9d6ac 50%, #9c7f4c 60%, var(--base) 72% 100%)
-      calc(100% - var(--sx, 0) * 100%) 0 / 400% 100% no-repeat;
-    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-    transition: background-position .7s cubic-bezier(.22, 1, .36, 1);
-  }
-  .js .about__text { --base: var(--ink-3); }
-  /* the light is clipped to each box, so the boxes reach down far enough to hold the letter tails */
-  .js .about__intro .eyebrow, .js .about__title, .js .about__text { padding-bottom: .18em; margin-bottom: -.18em; }
-}
+/* About words are written letter by letter (JS: initAboutType), arriving in gold like the home intro */
 .about__copy { position: relative; text-align: center; }
 /* rules follow the scroll: every upright rule falls the same way, its tip riding at mid-screen (--fall); the horizontal runs out (--hx) */
 .about__copy::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--line);
@@ -923,8 +905,8 @@ body[data-page="inquiry"] main { padding-top: 0; }
 .intro.is-armed.is-star .intro__star { opacity: 1; }
 .intro.is-armed .intro__rule { transform: scaleY(var(--line, 0)); transform-origin: top center; }
 /* each letter arrives in gold and settles into ink, so a warm light runs along the line as it is written */
-.intro .ch { opacity: 0; color: #b8955a; transition: opacity .12s linear, color .9s var(--soft); }
-.intro .ch.is-on { opacity: 1; color: inherit; }
+.intro .ch, .about .ch { opacity: 0; color: #b8955a; transition: opacity .12s linear, color .9s cubic-bezier(.45, 0, .2, 1); }
+.intro .ch.is-on, .about .ch.is-on { opacity: 1; color: inherit; }
 
 /* the star takes one slow pass of gold light as it appears */
 .intro.is-armed .intro__star { background: linear-gradient(105deg, #111 0 28%, #7a6036 42%, #b8955a 50%, #7a6036 58%, #111 72% 100%) 100% 0 / 400% 100% no-repeat; }
