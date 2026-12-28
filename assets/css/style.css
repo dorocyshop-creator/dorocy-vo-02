@@ -942,3 +942,17 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
     background: linear-gradient(180deg, transparent 57.7%, rgba(0, 0, 0, .4) 89.7%, rgba(0, 0, 0, .46)); }
 }
+
+/* Phone side margins, every page: 32px up to 768px wide, 20px up to 430px. Photos that bleed stay full width. */
+@media (max-width: 768px) {
+  :root { --edge: 32px; --gutter: var(--edge); --gutter-l: var(--edge); }
+  .site-header, .site-footer, .catalog, .wishlist, .search, .wl-head, .book, .inq__pieces, .inq__head, .inq__form, .pd__copy { padding-left: var(--edge); padding-right: var(--edge); }
+  .about__intro, .about__copy .facts, .about__close, .house__copy { padding-left: var(--edge); padding-right: var(--edge); }
+  .book { --side: var(--edge); }   /* the dividers keep undoing exactly the page's side padding */
+  .footer__word { transform: none; }   /* the big word keeps the same margin as the text above it */
+  .related__side { padding-left: var(--edge); padding-right: var(--edge); }
+  .related__rail { padding-left: var(--edge); scroll-padding-left: var(--edge); }
+}
+@media (max-width: 430px) {
+  :root { --edge: 20px; }
+}
