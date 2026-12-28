@@ -292,27 +292,24 @@
       if (rise > d) neck.style.marginTop = (parseFloat(getComputedStyle(neck).marginTop) + rise - d) + 'px';
       media.style.setProperty('--rise', rise + 'px');
     }
-    // scroll progress: each photo moves while it crosses the lower part of the screen
+    // the three photos come in as one, timed by the photo column as a whole
     const pics = $$('[data-pic]');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const clamp = (v) => Math.min(1, Math.max(0, v));
     let queued = false;
     function update() {
       queued = false;
-      const vh = window.innerHeight;
-      pics.forEach((el) => {
-        const lift = new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
-        const r = el.getBoundingClientRect(), top = r.top - lift, bottom = r.bottom - lift;   // where it sits in the layout
-        // only ever moves up: plays when it enters the band 20%–80% of the screen; once it is wholly below the screen
-        // again it is reset there, out of sight and without motion, so coming back down replays it
-        if (reduced || (top < vh * 0.8 && bottom > vh * 0.2)) el.classList.add('is-in');
-        else if (Math.min(top, r.top) > vh && el.classList.contains('is-in')) {   // wholly below the screen where it sits and where it shows
+      const vh = window.innerHeight, box = media.getBoundingClientRect();
+      // plays when the column enters the band 20%-80% of the screen; once it is wholly below the screen again the photos
+      // are reset there, out of sight and without motion, so coming back down replays it
+      if (reduced || (box.top < vh * 0.8 && box.bottom > vh * 0.2)) pics.forEach((el) => el.classList.add('is-in'));
+      else if (box.top > vh) {
+        pics.filter((el) => el.classList.contains('is-in')).forEach((el) => {
           el.style.transition = 'none';
           el.classList.remove('is-in');
           void el.offsetWidth;                                      // commit the reset before transitions return
           el.style.transition = '';
-        }
-      });
+        });
+      }
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     measure(); update();

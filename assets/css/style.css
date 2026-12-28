@@ -278,7 +278,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__arch { width: 57.5%; }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
-/* About photos come in from the left, one after another: they play each time they enter the band between 20% from the top
+/* About photos come in from the left, all three together: they play each time they enter the band between 20% from the top
    and 20% from the bottom of the screen, and are reset out of sight below the screen (class is-in from JS).
    --rise is only the necklace's resting lift now (its top meets "Founded" beside it); it does not animate. */
 .pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -286,8 +286,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .js .pic[data-pic] { transform: translateX(calc(-1 * var(--slide))); opacity: 0;
   transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), opacity .9s var(--ease); will-change: transform, opacity; }
 .js .pic[data-pic].is-in { transform: none; opacity: 1; }
-.js .about__store.pic { transition-delay: .12s; }
-.js .about__necklace.pic[data-pic] { transform: translate(calc(-1 * var(--slide)), calc(-1 * var(--rise))); transition-delay: .24s; }
+.js .about__necklace.pic[data-pic] { transform: translate(calc(-1 * var(--slide)), calc(-1 * var(--rise))); }
 .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
 /* the lifted necklace leaves no hole under it, so the section and its upright rule end where the photo and the facts end */
 @media (min-width: 769px) {
