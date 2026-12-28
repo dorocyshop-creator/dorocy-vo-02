@@ -98,12 +98,13 @@
       btn.setAttribute('aria-expanded', open);
       btn.setAttribute('aria-label', open ? 'Close lines menu' : 'Open lines menu');
     };
-    // Home: hidden while the hero film fills the screen; shows once the page scrolls
+    // Home: the menu and the logo are hidden while the hero film fills the screen; both show once the page scrolls
     const hero = document.body.dataset.page === 'home' && $('.hero');
     if (hero) {
       const away = () => {
         const off = window.scrollY < 8;
         nav.classList.toggle('is-away', off);
+        $('.site-header__logo')?.classList.toggle('is-away', off);
         if (off) nav.setAttribute('inert', ''); else nav.removeAttribute('inert');
         if (off && nav.dataset.open === 'true') set(false);
       };
