@@ -956,9 +956,6 @@ body[data-page="inquiry"] main { padding-top: 0; }
   :root { --edge: 20px; }
 }
 
-/* Footer shooting up from below (see initFooterRise). The boxes stay put so they can be watched; their contents move. */
-.is-rise .footer__top > * { translate: 0 220px; opacity: 0; }
-.is-rise .footer__word span { display: inline-block; translate: 0 calc(100% + 160px); }
-.is-rise .footer__top.is-up > * { translate: 0 0; opacity: 1; transition: translate 1s cubic-bezier(.16, 1, .3, 1), opacity .5s ease-out; }
-.is-rise .footer__top.is-up > .footer__cta { transition-delay: .1s; }
-.is-rise .footer__word.is-up span { translate: 0 0; transition: translate 1.1s cubic-bezier(.16, 1, .3, 1); }
+/* Footer shooting up from below, all of it together (see initFooterRise). The footer box stays put so it can be watched. */
+.is-rise > * { translate: 0 220px; opacity: 0; }
+.is-rise.is-up > * { translate: 0 0; opacity: 1; transition: translate 1.1s cubic-bezier(.16, 1, .3, 1), opacity .5s ease-out; }

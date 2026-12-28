@@ -357,21 +357,16 @@
 
   /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
      and back out when it drops below that line again ---------- */
-  // Footer: shoots up from below the moment it comes into view (the big word in one piece),
+  // Footer: everything in it shoots up from below as one, the moment the footer comes into view,
   // and resets once it is back under the screen, so it plays again on the next visit.
   function initFooterRise() {
     const foot = $('.site-footer');
     if (!foot || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const top = $('.footer__top', foot), word = $('.footer__word', foot);
-    if (word) {
-      word.innerHTML = `<span>${word.textContent.trim()}</span>`;   // the box stays for the observer, the span moves
-    }
     foot.classList.add('is-rise');
-    const io = new IntersectionObserver((list) => list.forEach((e) => {
-      if (e.isIntersecting && e.intersectionRatio >= 0.2) e.target.classList.add('is-up');
-      else if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('is-up');
-    }), { threshold: [0, 0.2] });
-    [top, word].forEach((el) => el && io.observe(el));
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.2) foot.classList.add('is-up');
+      else if (!e.isIntersecting && e.boundingClientRect.top > 0) foot.classList.remove('is-up');
+    }, { threshold: [0, 0.2] }).observe(foot);
   }
 
   function initFeatureSlide() {
