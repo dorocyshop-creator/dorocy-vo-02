@@ -234,6 +234,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   cursor: grab;
 }
 .rail::-webkit-scrollbar { display: none; }
+/* with a mouse or trackpad the row moves only when dragged, so it never catches the page's vertical scroll (touch keeps its swipe) */
+@media (hover: hover) and (pointer: fine) { .rail { overflow: hidden; padding-bottom: 4px; } }   /* 4px: room for the letter tails */
 .rail > * { scroll-snap-align: start; }
 .rail .card__img { aspect-ratio: 560 / 620; }
 .rail .card__name { font-size: clamp(14px, 1.67vw, 32px); padding-left: 10px; }
