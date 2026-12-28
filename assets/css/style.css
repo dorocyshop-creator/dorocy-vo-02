@@ -619,8 +619,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .card__mat { font-size: 11px; }                                           /* was 9px: readable on a phone */
   .grid { grid-template-columns: repeat(2, 1fr); column-gap: 6px; }
 
-  .house__media { padding: 0 var(--gutter); }
-  .house__copy { padding: 70px var(--gutter) 30px; }
+  /* Figma "Mobile 430": arch 251x275 and necklace 127x127 fill the width, on one baseline */
+  .house__media { padding: 0 var(--gutter); gap: 3.08%; }
+  .house__arch { width: 64.36%; }
+  .house__necklace { width: 32.56%; }
+  .house__copy { padding: 54px var(--gutter) 30px; }
   .house__copy::before { display: none; }
 
   .footer__top { flex-direction: column; align-items: stretch; }
