@@ -434,7 +434,15 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .fnav[data-open="true"] .fnav__star { opacity: 0; transform: rotate(45deg); }
 .fnav[data-open="true"] .fnav__x { opacity: 1; transform: none; }
 
-/* Menu names: on hover the same gold light as the home intro crosses the word once */
+/* Menu names: on hover a dot grows in, the word steps aside for it, and the home intro's gold light crosses the letters */
+.fnav__word { display: inline-block; position: relative; transition: translate .4s cubic-bezier(.22, 1, .36, 1); }
+.fnav__word::before { content: ''; position: absolute; left: -12px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #9c7f4c;
+  scale: 0; transition: scale .35s cubic-bezier(.22, 1, .36, 1); }
+.fnav a:hover .fnav__word, .fnav a:focus-visible .fnav__word { translate: 7px 0; }
+.fnav a:hover .fnav__word::before, .fnav a:focus-visible .fnav__word::before { scale: 1; }
+/* the current line already carries its red dot */
+.fnav a[aria-current="page"] .fnav__word { translate: none; }
+.fnav a[aria-current="page"] .fnav__word::before { content: none; }
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .fnav a:hover .fnav__word, .fnav a:focus-visible .fnav__word {
     background: linear-gradient(105deg, var(--ink) 0 28%, #9c7f4c 40%, #e9d6ac 50%, #9c7f4c 60%, var(--ink) 72% 100%) 100% 0 / 400% 100% no-repeat;
