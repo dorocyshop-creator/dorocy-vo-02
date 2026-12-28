@@ -319,6 +319,28 @@
       ...$$('.about__intro').map((el) => [el, '--fall-m', 72]),     // phone: the short rule at the foot of the About copy
     ];
     if (!rules.length) return;
+    // the closing line under the About rule: one box per letter (words stay whole), the plain sentence kept for screen readers
+    const typed = $('[data-typed]');
+    if (typed) {
+      const text = typed.textContent.trim(), shown = document.createElement('span'), read = document.createElement('span');
+      let i = 0;
+      shown.setAttribute('aria-hidden', 'true');
+      read.className = 'sr-only';
+      read.textContent = text;
+      text.split(/\s+/).forEach((w) => {
+        const word = document.createElement('span');
+        word.style.whiteSpace = 'nowrap';
+        [...w].forEach((c) => {
+          const ch = document.createElement('span');
+          ch.className = 'ch';
+          ch.style.setProperty('--i', i++);
+          ch.textContent = c;
+          word.append(ch);
+        });
+        shown.append(word, ' ');
+      });
+      typed.replaceChildren(shown, read);
+    }
     let queued = false;
     function update() {
       queued = false;
@@ -331,6 +353,7 @@
         let p = atEnd ? 1 : clamp((vh * 0.5 - top) / h);
         if (el.matches('.lines__drop') && !ready) p = 0;
         el.style.setProperty(name, p.toFixed(4));
+        if (typed && p > 0.999 && el.matches('.about__copy')) typed.classList.add('is-typed');
       });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };

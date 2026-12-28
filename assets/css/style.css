@@ -296,10 +296,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .js .pic[data-pic] { transition: none; opacity: 1; transform: none; }
   .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
 }
-/* About words and facts come in from the left too */
-.about .reveal { transform: translateX(-40px); }
-.about .reveal.is-in { transform: none; }
-@media (prefers-reduced-motion: reduce) { .about .reveal { transform: none; } }
+/* About words and facts only fade in where they stand */
+.about .reveal { transform: none; }
+/* the closing line: once the upright rule is fully drawn it is written letter by letter, line after line (JS: initFall) */
+.about__close .ch { opacity: 0; transition: opacity .35s linear; transition-delay: calc(var(--i) * 18ms); }
+.about__close.is-typed .ch { opacity: 1; }
 /* About copy: a band of gold light crosses the words as the reader scrolls past (--sx 0→1 from JS) */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .js .about__intro .eyebrow, .js .about__title, .js .about__text {
@@ -310,6 +311,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
     transition: background-position .7s cubic-bezier(.22, 1, .36, 1);
   }
   .js .about__text { --base: var(--ink-3); }
+  /* the light is clipped to each box, so the boxes reach down far enough to hold the letter tails */
+  .js .about__intro .eyebrow, .js .about__title, .js .about__text { padding-bottom: .18em; margin-bottom: -.18em; }
 }
 .about__copy { position: relative; text-align: center; }
 /* rules follow the scroll: every upright rule falls the same way, its tip riding at mid-screen (--fall); the horizontal runs out (--hx) */
