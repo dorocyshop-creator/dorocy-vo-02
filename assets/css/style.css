@@ -689,7 +689,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 @media (max-width: 768px) {
   .book__grid { grid-template-columns: 1fr; }
   .book__form { order: -1; grid-template-columns: 1fr; padding: 32px 0 0; }
-  .book__draft { border-right: 0; border-top: 4px solid #acacac; margin-top: 48px; padding: 32px 0 0; }
+  .book__draft { border-right: 0; border-top: 4px solid #1a1a1a; margin-top: 48px; padding: 32px 0 0; }
 }
 
 /* Card → product link (whole card is clickable; heart / remove stay on top) */
@@ -841,7 +841,7 @@ body[data-page="wishlist"] .site-header { display: none; }
 @media (max-width: 768px) {
   .inq { grid-template-columns: 1fr; }
   .inq__panel { order: -1; border-left: 0; }
-  .inq__pieces { border-top: 4px solid #acacac; }
+  .inq__pieces { border-top: 4px solid #1a1a1a; }
   .inq__form { grid-template-columns: 1fr; }
 }
 body[data-page="inquiry"] main { padding-top: 0; }
