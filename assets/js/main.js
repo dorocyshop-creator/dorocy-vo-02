@@ -144,11 +144,11 @@
     let x = 0, h = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
     function draw() {
       if (nav.dataset.open !== 'true') { core.style.clipPath = ''; return; }
-      const W = core.offsetWidth, H = 48, r = H / 2;
+      const W = core.offsetWidth, H = 58, r = H / 2;
       const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the pill
-      const reach = half + 20;
+      const reach = half + 24;
       const cap = (px) => { const d = px < r ? r - px : px > W - r ? px - (W - r) : 0; return r - Math.sqrt(Math.max(0, r * r - d * d)); };
-      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 - u * u * u * u) ** 2 : 0; };   // flat floor, short shoulders with no corner
+      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 + Math.cos(Math.PI * u)) / 2 : 0; };   // one round bowl
       const top = [], under = [];
       for (let i = 0, n = Math.ceil(W / 2); i <= n; i++) {
         // closer samples at the two ends, where the curve turns fastest
@@ -169,7 +169,7 @@
     function point(a, jump) {
       const fresh = th === 0;
       items.forEach((i) => i.classList.toggle('is-near', i === a));
-      th = a ? 4 : 0;
+      th = a ? 10 : 0;
       if (a) { tx = a.offsetLeft + a.offsetWidth / 2; thalf = a.offsetWidth / 2; }
       if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; }
       if (!raf) raf = requestAnimationFrame(step);
