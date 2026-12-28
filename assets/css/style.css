@@ -904,9 +904,9 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .hold--wide > section { position: relative; }
 }
 
-/* Home intro: the star fades in, the rule drops, the copy surfaces, then one slow pass of gold light
-   over star, title and paragraph. Pinned while it plays, the first time only. */
-.intro-hold.is-pin { height: 130svh; }   /* after the copy is in, about three wheel notches and it moves on */
+/* Home intro: star, rule, then title and paragraph written letter by letter, all driven by the scroll (JS: initIntro).
+   The screen holds while the writing finishes. */
+.intro-hold.is-pin { height: 145svh; }
 .intro-hold.is-pin > .intro { position: sticky; top: 0; }
 /* exactly one screen: content centred, the rule takes whatever height is left (up to its design length) */
 .intro.is-armed {
@@ -921,33 +921,12 @@ body[data-page="inquiry"] main { padding-top: 0; }
 .intro { --soft: cubic-bezier(.45, 0, .2, 1); }
 .intro.is-armed .intro__star { opacity: 0; transition: opacity .6s var(--soft); }
 .intro.is-armed.is-star .intro__star { opacity: 1; }
-.intro.is-armed .intro__rule { transform: scaleY(0); transform-origin: top center; transition: transform .8s var(--soft); }
-.intro.is-armed.is-line .intro__rule { transform: none; }
-.intro.is-armed .intro__title,
-.intro.is-armed .intro__text { opacity: 0; transition: opacity .8s var(--soft); }
-.intro.is-armed .intro__text { transition-delay: .15s; }
-.intro.is-armed.is-text .intro__title,
-.intro.is-armed.is-text .intro__text { opacity: 1; }
+.intro.is-armed .intro__rule { transform: scaleY(var(--line, 0)); transform-origin: top center; }
+/* each letter arrives in gold and settles into ink, so a warm light runs along the line as it is written */
+.intro .ch { opacity: 0; color: #b8955a; transition: opacity .12s linear, color .9s var(--soft); }
+.intro .ch.is-on { opacity: 1; color: inherit; }
 
-/* the light: a wide, soft band with a pale gold core */
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .intro.is-armed .intro__star,
-  .intro.is-armed .intro__title,
-  .intro.is-armed .intro__text {
-    --base: var(--ink);
-    background: linear-gradient(105deg, var(--base) 0 28%, #9c7f4c 40%, #e9d6ac 50%, #9c7f4c 60%, var(--base) 72% 100%) 100% 0 / 400% 100% no-repeat;   /* 400%: the band sits fully off the element at both ends */
-  }
-  /* the star is small: a deeper gold keeps its shape readable while the light passes */
-  .intro.is-armed .intro__star { background: linear-gradient(105deg, #111 0 28%, #7a6036 42%, #b8955a 50%, #7a6036 58%, #111 72% 100%) 100% 0 / 400% 100% no-repeat; }
-  .intro.is-armed .intro__title,
-  .intro.is-armed .intro__text { -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-  .intro.is-armed .intro__title { display: inline-block; }      /* the sweep spans the words, not the column */
-  .intro.is-armed .intro__text { --base: var(--ink-2); }
-  .intro.is-armed.is-shine .intro__star  { animation: shine 3s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__title { animation: shine 3.6s var(--soft) both; }
-  .intro.is-armed.is-shine .intro__text  { animation: shine 4s var(--soft) .15s both; }
-  .intro.is-armed.is-done .intro__star,
-  .intro.is-armed.is-done .intro__title,
-  .intro.is-armed.is-done .intro__text { background-position: 0 0; }
-}
+/* the star takes one slow pass of gold light as it appears */
+.intro.is-armed .intro__star { background: linear-gradient(105deg, #111 0 28%, #7a6036 42%, #b8955a 50%, #7a6036 58%, #111 72% 100%) 100% 0 / 400% 100% no-repeat; }
+.intro.is-armed.is-star .intro__star { animation: shine 3s var(--soft) both; }
 @keyframes shine { to { background-position: 0 0; } }

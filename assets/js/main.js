@@ -169,71 +169,61 @@
     els.forEach((e) => io.observe(e));
   }
 
-  /* ---------- Home intro: star glints, rule draws down, copy appears with one shimmer.
-     Pinned only while it plays, the first time; afterwards the section scrolls like any other. ---------- */
+  /* One box per letter (words stay whole), the plain sentence kept for screen readers. Returns the letters in order. */
+  function splitLetters(el) {
+    if (!el) return [];
+    const text = el.textContent.trim(), shown = document.createElement('span'), read = document.createElement('span'), letters = [];
+    shown.setAttribute('aria-hidden', 'true');
+    read.className = 'sr-only';
+    read.textContent = text;
+    text.split(/\s+/).forEach((w) => {
+      const word = document.createElement('span');
+      word.style.whiteSpace = 'nowrap';
+      [...w].forEach((c) => {
+        const ch = document.createElement('span');
+        ch.className = 'ch';
+        ch.textContent = c;
+        word.append(ch);
+        letters.push(ch);
+      });
+      shown.append(word, ' ');
+    });
+    el.replaceChildren(shown, read);
+    return letters;
+  }
+  // p 0 → 1: how many of the letters are written
+  const writeLetters = (letters, p) => {
+    const n = Math.round(p * letters.length);
+    letters.forEach((ch, i) => ch.classList.toggle('is-on', i < n));
+  };
+
+  /* ---------- Home intro: the scroll drives it, both ways — star, rule, then the title and paragraph letter by letter.
+     The screen holds (plain CSS sticky) while the last lines are written; nothing locks or corrects the scroll. ---------- */
   function initIntro() {
     const sec = $('[data-intro]');
     const wrap = sec && sec.parentElement;
     if (!sec || !wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     sec.classList.add('is-armed');
     wrap.classList.add('is-pin');
-    let top = 0, state = 'idle', timers = [];
-    const layout = () => {};                                   // one screen tall, pinned at the top (CSS)
-    const later = (ms, fn) => timers.push(setTimeout(fn, ms));
-    const steps = ['is-star', 'is-line', 'is-text', 'is-shine'];
-    // While star, rule and copy come in, the pin is simply made long enough that it can't be scrolled past;
-    // nothing fights the scroll. Once the copy is in, the pin is trimmed to just past where the reader is.
-    function extend() { if (!wrap.style.height) wrap.style.height = window.innerHeight * 4 + 'px'; }
-    function lock(ms) { extend(); later(ms, unlock); }
-    function unlock() {
-      // the copy is in: drop the pin altogether, keeping the frame exactly where the reader sees it
-      if (!wrap.classList.contains('is-pin')) return;
-      const secTop = sec.getBoundingClientRect().top;
-      wrap.classList.remove('is-pin');
-      wrap.style.height = '';
-      const dy = sec.getBoundingClientRect().top - secTop;
-      if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' });
+    const title = splitLetters($('.intro__title', sec)), text = splitLetters($('.intro__text', sec));
+    const clamp = (v) => Math.min(1, Math.max(0, v));
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight;
+      // 0 as the section covers the lowest quarter of the screen, 1 after a third of a screen of holding
+      const p = clamp((vh * 0.75 - wrap.getBoundingClientRect().top) / (vh * 1.1));
+      sec.classList.toggle('is-star', p > 0.05);
+      sec.style.setProperty('--line', clamp((p - 0.1) / 0.3).toFixed(4));
+      writeLetters(title, clamp((p - 0.4) / 0.2));
+      writeLetters(text, clamp((p - 0.6) / 0.4));
+      sec.classList.toggle('is-text', p >= 0.999);     // the rule below waits for this
     }
-    function play() {
-      state = 'playing';
-      lock(1950);                                                  // until the copy is fully in (1s + .15s delay + .8s fade)
-      [0, 300, 1000, 1000].forEach((ms, i) => later(ms, () => sec.classList.add(steps[i])));   // light starts as the copy appears
-      later(1950, () => { state = 'done'; });                      // the light keeps going after the pin is gone
-    }
-    function finish() {
-      timers.forEach(clearTimeout); timers = [];
-      unlock();
-      state = 'done';
-      sec.classList.add('is-star', 'is-line', 'is-text', 'is-done');
-      releaseWhenIdle();
-    }
-    // drop the hold once the section is behind the reader, keeping their place on the page
-    function release() {
-      if (!wrap.classList.contains('is-pin')) return;
-      const r = wrap.getBoundingClientRect();
-      if (r.bottom > 0) return;                                   // still in view: wait until it has passed
-      // measure what follows: some browsers already anchor the scroll, others don't
-      const next = wrap.nextElementSibling, y0 = next ? next.getBoundingClientRect().top : 0;
-      wrap.classList.remove('is-pin');
-      wrap.style.height = '';
-      const dy = next ? next.getBoundingClientRect().top - y0 : 0;
-      if (Math.abs(dy) > 0.5) window.scrollBy({ top: dy, behavior: 'instant' });
-    }
-    // only while the page is at rest: correcting the scroll mid-gesture kills its momentum (felt as a catch)
-    let idle = 0;
-    function releaseWhenIdle() { clearTimeout(idle); idle = setTimeout(release, 700); }
-    function check() {
-      if (state === 'done') { if (wrap.classList.contains('is-pin')) releaseWhenIdle(); return; }
-      const r = wrap.getBoundingClientRect(), vh = window.innerHeight;
-      if (r.bottom < vh * 0.5) { finish(); return; }              // left before it ended: show it finished
-      if (state === 'idle' && r.top < vh) extend();             // lengthen the pin as it comes into view, before anyone can overshoot
-      if (state === 'idle' && r.top <= vh * 0.08) play();
-    }
-    layout();
-    window.addEventListener('resize', () => { layout(); check(); });
-    window.addEventListener('scroll', check, { passive: true });
-    window.addEventListener('load', () => { layout(); check(); });
-    check();
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
   }
 
   /* ---------- About: rules follow the scroll ---------- */
@@ -320,26 +310,7 @@
     ];
     if (!rules.length) return;
     // the closing line under the About rule: one box per letter (words stay whole), the plain sentence kept for screen readers
-    const typed = $('[data-typed]'), letters = [];
-    if (typed) {
-      const text = typed.textContent.trim(), shown = document.createElement('span'), read = document.createElement('span');
-      shown.setAttribute('aria-hidden', 'true');
-      read.className = 'sr-only';
-      read.textContent = text;
-      text.split(/\s+/).forEach((w) => {
-        const word = document.createElement('span');
-        word.style.whiteSpace = 'nowrap';
-        [...w].forEach((c) => {
-          const ch = document.createElement('span');
-          ch.className = 'ch';
-          ch.textContent = c;
-          word.append(ch);
-          letters.push(ch);
-        });
-        shown.append(word, ' ');
-      });
-      typed.replaceChildren(shown, read);
-    }
+    const letters = splitLetters($('[data-typed]'));
     let queued = false;
     function update() {
       queued = false;
@@ -354,8 +325,7 @@
         el.style.setProperty(name, p.toFixed(4));
         // letters: none until the rule is complete, all of them after a further fifth of a screen
         if (letters.length && el.matches('.about__copy')) {
-          const n = Math.round((atEnd ? 1 : clamp((vh * 0.5 - r.bottom) / (vh * 0.2))) * letters.length);
-          letters.forEach((ch, i) => ch.classList.toggle('is-on', i < n));
+          writeLetters(letters, atEnd ? 1 : clamp((vh * 0.5 - r.bottom) / (vh * 0.2)));
         }
       });
     }
