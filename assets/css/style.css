@@ -273,7 +273,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 /* the lifted necklace leaves no hole under it, so the section and its upright rule end where the photo and the facts end */
 @media (min-width: 769px) {
   .js .about__necklace.pic[data-pic] { margin-bottom: calc(-1 * var(--rise)); }
-  .about__copy .facts { padding-bottom: 0; margin-bottom: 0; }
+  .about__copy .facts { padding-bottom: clamp(60px, 6vw, 114px); margin-bottom: 0; }   /* the upright rule runs on past the last line, as drawn */
 }
 @media (max-width: 768px) {   /* phone: the photos sit still, no rise */
   .js .pic[data-pic], .js .pic[data-pic].is-in,
