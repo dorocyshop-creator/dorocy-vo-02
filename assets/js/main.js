@@ -248,7 +248,7 @@
   /* ---------- About photos: the necklace rises until its top lines up with "Founded" beside it;
      that distance is shared with the photos above, which come up from as far below ---------- */
   function initAboutRise() {
-    const media = $('.about__media'), neck = $('.about__necklace'), dt = $('.facts dt');
+    const media = $('.about__media'), neck = $('.about__necklace'), dt = $$('.facts dd').pop();
     if (!media || !neck || !dt) return;
     const mq = window.matchMedia('(max-width: 768px)');
     function measure() {
@@ -256,7 +256,7 @@
       // on-screen tops with each element's own lift taken out (the necklace moves, the facts block has its reveal shift)
       const ty = (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
       const facts = dt.closest('.facts');
-      const d = Math.round((neck.getBoundingClientRect().top - ty(neck)) - (dt.getBoundingClientRect().top - ty(facts)));
+      const d = Math.round((neck.getBoundingClientRect().bottom - ty(neck)) - (dt.getBoundingClientRect().bottom - ty(facts)));
       media.style.setProperty('--rise', Math.max(0, d) + 'px');
     }
     // scroll progress: each photo moves while it crosses the lower part of the screen; the copy's light crosses it as it passes
@@ -564,6 +564,7 @@
     $('[data-c-photo]').alt = `${L.name} — campaign`;
     $('[data-c-tagline]').innerHTML = L.tagline;
     $('[data-c-body]').textContent = L.body;
+    $('[data-c-more]').textContent = L.more;
     const nm = $('[data-c-name]');
     nm.textContent = L.name;
     if (L.name.length > 7) nm.setAttribute('data-long', ''); else nm.removeAttribute('data-long');

@@ -431,6 +431,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .c-hero__copy { display: flex; flex-direction: column; padding: clamp(60px, 23vw, 458px) var(--gutter) 0; text-align: center; }
 .c-hero__tagline { font-family: var(--serif); font-weight: 400; font-size: clamp(18px, 1.77vw, 34px); line-height: 1.3; }
 .c-hero__body { margin: clamp(16px, 2.2vw, 42px) auto 0; max-width: 560px; font-size: clamp(13px, 1.04vw, 20px); color: var(--ink-2); }
+.c-hero__body--more { margin-top: 1em; }
 .c-hero__name {
   margin-top: auto;
   font-family: var(--display);
@@ -721,11 +722,16 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
     position: absolute;
     inset: 0 0 0 auto;
     width: var(--copy);
-    padding-top: clamp(120px, 30svh, 458px);
+    padding-top: clamp(84px, 17svh, 260px);   /* two paragraphs and the name have to share one screen */
     padding-bottom: clamp(16px, 2svh, 30px);
     background: var(--paper);
     transform: translateX(calc((1 - var(--p)) * 100%));
   }
+  .c-hero.is-pin .c-hero__tagline { font-size: clamp(16px, min(1.77vw, 3.1svh), 34px); }
+  .c-hero.is-pin .c-hero__body { font-size: clamp(12px, min(1.04vw, 1.8svh), 20px); margin-top: clamp(12px, 2.4svh, 42px); }
+  .c-hero.is-pin .c-hero__body--more { margin-top: 1em; }
+  .c-hero.is-pin .c-hero__name { font-size: min(15.6vw, 25svh, 300px); }
+  .c-hero.is-pin .c-hero__name[data-long] { font-size: min(12.3vw, 22svh, 236px); }
 }
 body.has-pin main { padding-top: 0; }
 /* Line page: hero photo runs under the transparent header at every width */

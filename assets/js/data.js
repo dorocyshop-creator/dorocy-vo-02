@@ -34,7 +34,8 @@ window.DOROCY = {
       ],
       hero: IMG + 'hero-weave.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
-      body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.'
+      body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.',
+      more: 'The collection runs from rings and earrings to pendants, necklaces and bracelets. At its heart, the turquoise set places smooth turquoise cabochons on woven gold, setting textured metal against clear color. The marquise pieces take the same rhythm in a lighter hand with lab-grown diamonds. Each is designed to feel complete on its own or layered with others.'
     },
     yooyoung: {
       name: 'Yooyoung',
@@ -47,7 +48,8 @@ window.DOROCY = {
       ],
       hero: IMG + 'hero-yooyoung.jpg',
       tagline: 'Colors meet and drift freely,<br>never settling in one place.',
-      body: 'Yooyoung means to swim freely. Colors meet and carry on without a fixed place, creating a free-flowing movement within each piece. Set close together, small stones form a field of color around the center stone.'
+      body: 'Yooyoung means to swim freely. Colors meet and carry on without a fixed place, creating a free-flowing movement within each piece. Set close together, small stones form a field of color around the center stone.',
+      more: 'The main Yooyoung set captures the flow of light in diamond clusters. Pieces in opal and pink sapphire, pearl and blue sapphire, and ruby and sapphire carry the same movement through different pairings of color. Rings, earrings, necklaces and tennis bracelets come together in one story of color.'
     },
     impasto: {
       name: 'Impasto',
@@ -59,7 +61,8 @@ window.DOROCY = {
       ],
       hero: IMG + 'hero-impasto.jpg',
       tagline: 'The brushwork of Van Gogh’s The Starry Night<br>becomes layered texture in gold.',
-      body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.'
+      body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.',
+      more: 'At the center of Impasto is the Bold set. Necklace, pendant, bracelet and earrings spread the texture across generous proportions, so a single piece makes a clear presence. On the half-tennis bracelets, textured links run into a line of diamonds, made to be worn alongside the Bold set.'
     }
   },
   order: ['weave', 'impasto', 'yooyoung'],
