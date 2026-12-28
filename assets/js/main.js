@@ -360,14 +360,14 @@
 
   /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
      and back out when it drops below that line again ---------- */
-  // Footer: shoots up from below the moment it comes into view (the big word letter by letter),
+  // Footer: shoots up from below the moment it comes into view (the big word in one piece),
   // and resets once it is back under the screen, so it plays again on the next visit.
   function initFooterRise() {
     const foot = $('.site-footer');
     if (!foot || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const top = $('.footer__top', foot), word = $('.footer__word', foot);
     if (word) {
-      word.innerHTML = [...word.textContent.trim()].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
+      word.innerHTML = `<span>${word.textContent.trim()}</span>`;   // the box stays for the observer, the span moves
     }
     foot.classList.add('is-rise');
     const io = new IntersectionObserver((list) => list.forEach((e) => {
