@@ -354,10 +354,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 /* Floating nav ----------------------------------------------------------- */
 .glass {
   position: relative;
-  background: rgba(255, 255, 255, .26);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .55), 0 8px 24px rgba(0, 0, 0, .14);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .1) 42%, rgba(255, 255, 255, .06) 62%, rgba(255, 255, 255, .34) 100%), rgba(188, 192, 202, .26);
+  -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.12);
+  backdrop-filter: blur(12px) saturate(190%) brightness(1.12);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -1px 1px rgba(255, 255, 255, .7), inset 0 0 14px rgba(255, 255, 255, .4),
+    0 0 0 1px rgba(20, 20, 25, .07), 0 14px 34px rgba(0, 0, 0, .18), 0 3px 8px rgba(0, 0, 0, .08);
 }
 .glass::before {
   content: '';
@@ -409,7 +410,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   letter-spacing: 0;
   transition: background .25s;
 }
-.fnav__item:hover { background: rgba(255, 255, 255, .45); }
+.fnav__item:hover { background-color: rgba(255, 255, 255, .45); }
 .fnav__item[aria-current="page"]::after { content: ''; order: -1; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e5332b; }
 .fnav__bar {
   width: 224px;
@@ -982,7 +983,15 @@ body[data-page="inquiry"] main { padding-top: 0; }
   .pd__wish, .pd__book, .related__cap, .wl-bar__cancel, .wl-group__title, .inquire, .search__close, .inquire a { font-size: var(--t3); }
 }
 
-/* The floating menu is a fixed-size object: its names keep one size, so they always sit inside their 41px pills */
+/* The floating menu grows as one piece: --fn is the menu text size, and every box is measured in it (26px = the 1440 design) */
 @media (min-width: 769px) {
-  .fnav__item, .fnav__link { font-size: 26px; }
+  .fnav { --fn: max(24px, var(--t3)); gap: calc(var(--fn) * .77); }
+  .fnav__menu { gap: calc(var(--fn) * .31); }
+  .fnav__item, .fnav__link { font-size: var(--fn); }
+  .fnav__item { height: calc(var(--fn) * 1.58); padding: 0 calc(var(--fn) * 1.15); gap: calc(var(--fn) * .31); border-radius: calc(var(--fn) * .23); }
+  .fnav__bar { width: calc(var(--fn) * 8.6); height: calc(var(--fn) * 2.92); padding: calc(var(--fn) * .31) calc(var(--fn) * .92); gap: calc(var(--fn) * .38); border-radius: calc(var(--fn) * .38); }
+  .fnav__toggle { width: calc(var(--fn) * 1.54); height: calc(var(--fn) * 1.54); }
+  .fnav__toggle::before { border-radius: calc(var(--fn) * .23); }
+  .fnav__star { width: calc(var(--fn) * .51); height: calc(var(--fn) * .77); }
+  .fnav__toggle .fnav__x { width: calc(var(--fn) * .38); height: calc(var(--fn) * .38); }
 }
