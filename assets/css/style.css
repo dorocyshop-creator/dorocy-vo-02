@@ -192,6 +192,16 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .js .feature[data-enter] .feature__photo { transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); will-change: transform; }
 .js .feature[data-enter].is-in .feature__photo { transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo { transform: none; } }
+/* desktop: as on the line page, the photo starts across the whole screen and the scroll pushes it back to half
+   (--p 0 → 1, from JS): the copy panel comes in from the left, the small box riding with it */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  .js .hold.hold--wide { height: calc(100svh + 90svh); }
+  .js .feature[data-enter] { display: block; }
+  .js .feature[data-enter] .feature__photo,
+  .js .feature[data-enter].is-in .feature__photo { position: absolute; inset: 0 0 0 auto; width: calc(100% - 50% * var(--p, 0)); transform: none; transition: none; will-change: auto; }
+  .js .feature[data-enter] .feature__text { position: absolute; inset: 0 auto 0 0; width: 50%; z-index: 1; background: var(--paper); translate: calc((var(--p, 0) - 1) * 100%) 0; }
+  .js .feature[data-enter] .feature__ring { z-index: 2; translate: calc((var(--p, 0) - 1) * 62vw) 0; }
+}
 .feature__photo img { width: 100%; height: 100%; object-fit: cover; }
 .feature__ring {
   position: absolute;

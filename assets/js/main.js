@@ -349,6 +349,27 @@
     window.addEventListener('resize', queue);
   }
 
+  /* ---------- Home feature (desktop): full-width photo pushed back to half as the page scrolls ---------- */
+  function initFeaturePush() {
+    const sec = $('[data-enter]');
+    if (!sec) return;
+    const hold = sec.parentElement;
+    const mq = window.matchMedia('(min-width: 769px) and (prefers-reduced-motion: no-preference)');
+    let queued = false;
+    function update() {
+      queued = false;
+      if (!mq.matches) { sec.style.removeProperty('--p'); delete sec.dataset.full; return; }
+      const travel = hold.offsetHeight - sec.offsetHeight;
+      const t = Math.min(1, Math.max(0, -hold.getBoundingClientRect().top / (travel || 1)));
+      sec.style.setProperty('--p', (1 - Math.pow(1 - t, 3)).toFixed(4));
+      sec.dataset.full = t < 0.9 ? '1' : '';   // the set cuts are made for the half frame: hold the campaign shot until then
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+  }
+
   /* ---------- Drag-to-scroll rail (desktop) ---------- */
   function initRails() {
     $$('.rail').forEach((rail) => {
@@ -497,8 +518,10 @@
     }
     function tick() {
       seq.timer = setTimeout(() => {
-        seq.i = (seq.i + 1) % seq.steps.length;
-        applyStep(seq.steps[seq.i]);
+        if (!(seq.i === 0 && $('[data-enter]')?.dataset.full)) {
+          seq.i = (seq.i + 1) % seq.steps.length;
+          applyStep(seq.steps[seq.i]);
+        }
         tick();
       }, seq.steps[seq.i].hold);
     }
@@ -893,7 +916,8 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const page = document.body.dataset.page;
-    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initFeatureSlide(); }
+    if (page === 'home') { home(); initFilm(); initIntro(); initAboutRules(); initAboutRise(); initFeatureSlide();
+    initFeaturePush(); }
     if (page === 'collection') collection();
     if (page === 'wishlist') wishlist();
     if (page === 'book') book();
