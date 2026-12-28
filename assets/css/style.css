@@ -981,3 +981,8 @@ body[data-page="inquiry"] main { padding-top: 0; }
 @media (max-width: 768px) {   /* condensed-face links and small headings stay a step up from body */
   .pd__wish, .pd__book, .related__cap, .wl-bar__cancel, .wl-group__title, .inquire, .search__close, .inquire a { font-size: var(--t3); }
 }
+
+/* The floating menu is a fixed-size object: its names keep one size, so they always sit inside their 41px pills */
+@media (min-width: 769px) {
+  .fnav__item, .fnav__link { font-size: 26px; }
+}
