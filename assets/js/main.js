@@ -136,15 +136,16 @@
     }
   }
 
-  /* The pill gives like a key under the pointer: a small round dip fixed at the centre of its top edge */
+  /* The pill gives like a key under the pointer: a small round dip right over the middle of the name */
   function initPress(nav, menu) {
     const core = menu.parentElement;
     const items = $$('.fnav__item', menu);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let h = 0, th = 0, raf = 0;
+    let x = 0, h = 0, th = 0, raf = 0;
     function draw() {
       if (nav.dataset.open !== 'true') { core.style.clipPath = ''; return; }
-      const W = core.offsetWidth, H = 58, r = H / 2, cx = W / 2, reach = 30;
+      const W = core.offsetWidth, H = 58, r = H / 2, reach = 30;
+      const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the pill
       const cap = (px) => { const d = px < r ? r - px : px > W - r ? px - (W - r) : 0; return r - Math.sqrt(Math.max(0, r * r - d * d)); };
       const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 + Math.cos(Math.PI * u)) / 2 : 0; };   // one round bowl
       const top = [], under = [];
@@ -163,6 +164,11 @@
     }
     function point(a) {
       th = a ? 9 : 0;
+      if (a) {
+        // it never travels: at a new name it starts flat again and goes straight down there
+        const to = a.offsetLeft + a.offsetWidth / 2;
+        if (to !== x) { x = to; h = 0; }
+      }
       if (!raf) raf = requestAnimationFrame(step);
     }
     new ResizeObserver(draw).observe(core);   // follows the panel while it widens
