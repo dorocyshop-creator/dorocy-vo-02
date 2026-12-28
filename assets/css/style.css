@@ -594,9 +594,12 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .rail { grid-auto-columns: 58%; }
 
   .about__grid, .house__grid { grid-template-columns: 1fr; }
-  .about__media { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: auto auto; gap: 14px; padding: 0 var(--gutter); }
-  .about__arch { width: 100%; grid-row: 1 / 3; height: 100%; }
-  .about__store, .about__necklace { position: static; width: 100%; margin: 0; aspect-ratio: 1; }
+  /* Figma "Mobile 430": arch 251x312, store 127x154 at the top, necklace 127x127 on the baseline */
+  .about__media { display: grid; grid-template-columns: 251fr 127fr; grid-template-rows: auto auto; column-gap: 3.08%; align-content: start; padding: 0 var(--gutter); }
+  .about__arch { width: 100%; grid-row: 1 / 3; aspect-ratio: 251 / 312; }
+  .about__store, .about__necklace { position: static; width: 100%; margin: 0; }
+  .about__store { aspect-ratio: 127 / 154; align-self: start; }
+  .about__necklace { aspect-ratio: 1; align-self: end; }
   .about__copy::before { display: none; }
   .about__intro { padding: 70px var(--gutter) calc(44px + 72px); }
   .about__intro::after { left: 50%; right: auto; width: 1px; height: 72px; transform: scaleY(var(--fall-m, 1)); transform-origin: top center; }
