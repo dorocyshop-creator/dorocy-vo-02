@@ -111,12 +111,12 @@
       window.addEventListener('scroll', away, { passive: true });
     }
     btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
-    // the names get their own box so the hover colour can be clipped to the letters
+    // the names get their own box so the hover light can be clipped to the letters
     $$('.fnav__item, .fnav__link', nav).forEach((a) => {
       const word = [...a.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
       if (!word) return;
       const span = document.createElement('span');
-      span.className = 'fnav__mesh';
+      span.className = 'fnav__word';
       span.textContent = word.textContent.trim();
       word.replaceWith(span);
     });

@@ -398,7 +398,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   letter-spacing: 0;
   transition: background .25s;
 }
-.fnav__item:hover { background: rgba(255, 255, 255, .7); }
+.fnav__item:hover { background: rgba(255, 255, 255, .45); }
 .fnav__item[aria-current="page"]::after { content: ''; order: -1; flex: none; width: 6px; height: 6px; border-radius: 50%; background: #e5332b; }
 .fnav__bar {
   width: 224px;
@@ -434,30 +434,16 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .fnav[data-open="true"] .fnav__star { opacity: 0; transform: rotate(45deg); }
 .fnav[data-open="true"] .fnav__x { opacity: 1; transform: none; }
 
-/* Menu names: a slow mesh of colour flows inside the letters on hover */
-.fnav__mesh {
-  background:
-    radial-gradient(35% 75% at 20% 35%, #e09a1c, transparent 75%),
-    radial-gradient(35% 75% at 48% 70%, #d2365a, transparent 75%),
-    radial-gradient(35% 80% at 72% 30%, #7a3fc4, transparent 75%),
-    radial-gradient(40% 80% at 88% 75%, #128c9e, transparent 75%),
-    #2557c7;
-  background-size: 200% 200%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: color .35s;
-}
-.fnav a:hover .fnav__mesh, .fnav a:focus-visible .fnav__mesh { color: transparent; filter: drop-shadow(0 0 8px rgba(255, 255, 255, .7)); animation: fnav-mesh 2.4s ease-in-out infinite alternate; }
-/* Wish and Book get the same pale backing as the names, so the colour reads over dark photos */
-.fnav__link { border-radius: 6px; transition: background .25s, box-shadow .25s; }
-.fnav__link:hover, .fnav__link:focus-visible { background: rgba(255, 255, 255, .7); box-shadow: 0 0 0 8px rgba(255, 255, 255, .7); }
-@keyframes fnav-mesh {
-  from { background-position: 0% 20%; }
-  50% { background-position: 100% 40%; }
-  to { background-position: 40% 100%; }
+/* Menu names: on hover the same gold light as the home intro crosses the word once */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .fnav a:hover .fnav__word, .fnav a:focus-visible .fnav__word {
+    background: linear-gradient(105deg, var(--ink) 0 28%, #9c7f4c 40%, #e9d6ac 50%, #9c7f4c 60%, var(--ink) 72% 100%) 100% 0 / 400% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+    animation: shine 2s cubic-bezier(.45, 0, .2, 1) both;   /* the intro's easing */
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .fnav a:hover .fnav__mesh, .fnav a:focus-visible .fnav__mesh { animation: none; }
+  .fnav a:hover .fnav__word, .fnav a:focus-visible .fnav__word { animation: none; }
 }
 
 /* Collection page -------------------------------------------------------- */
