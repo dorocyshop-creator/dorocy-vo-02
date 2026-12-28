@@ -272,26 +272,34 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .about__arch { width: 57.5%; }
 .about__store { position: absolute; top: 0; left: calc(var(--gutter) + 59.7%); width: 29.2%; }
 .about__necklace { width: 28.3%; margin: clamp(80px, 30vw, 580px) 0 0 69.5%; }
-/* About photos only move up: they play their rise each time they enter the band between 20% from the top and 20% from
-   the bottom of the screen, and are reset out of sight below the screen (class is-in from JS); one shared distance (--rise):
-   the necklace climbs until its top meets "Founded"; the two photos above come up from that far below. No fade. */
+/* About photos come in from the left, one after another: they play each time they enter the band between 20% from the top
+   and 20% from the bottom of the screen, and are reset out of sight below the screen (class is-in from JS).
+   --rise is only the necklace's resting lift now (its top meets "Founded" beside it); it does not animate. */
 .pic > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.about__media { --rise: 90px; }
-.js .pic[data-pic] { transform: translateY(var(--rise)); transition: transform 1.1s cubic-bezier(.22, 1, .36, 1); will-change: transform; }
-.js .pic[data-pic].is-in { transform: none; }
-.js .about__store.pic { transition-delay: .08s; }
-.js .about__necklace.pic[data-pic] { transform: none; transition-duration: 1.3s; }
+.about__media { --rise: 90px; --slide: clamp(60px, 10vw, 200px); }
+.js .pic[data-pic] { transform: translateX(calc(-1 * var(--slide))); opacity: 0;
+  transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), opacity .9s var(--ease); will-change: transform, opacity; }
+.js .pic[data-pic].is-in { transform: none; opacity: 1; }
+.js .about__store.pic { transition-delay: .12s; }
+.js .about__necklace.pic[data-pic] { transform: translate(calc(-1 * var(--slide)), calc(-1 * var(--rise))); transition-delay: .24s; }
 .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
 /* the lifted necklace leaves no hole under it, so the section and its upright rule end where the photo and the facts end */
 @media (min-width: 769px) {
   .js .about__necklace.pic[data-pic] { margin-bottom: calc(-1 * var(--rise)); }
   .about__copy .facts { padding-bottom: clamp(60px, 6vw, 114px); margin-bottom: 0; }   /* the upright rule runs on past the last line, as drawn */
 }
-@media (max-width: 768px) {   /* phone: the photos sit still, no rise */
+@media (max-width: 768px) {   /* phone: the photos sit still */
   .js .pic[data-pic], .js .pic[data-pic].is-in,
-  .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: none; transition: none; will-change: auto; }
+  .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: none; opacity: 1; transition: none; will-change: auto; }
 }
-@media (prefers-reduced-motion: reduce) { .js .pic[data-pic] { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .pic[data-pic] { transition: none; opacity: 1; transform: none; }
+  .js .about__necklace.pic[data-pic], .js .about__necklace.pic[data-pic].is-in { transform: translateY(calc(-1 * var(--rise))); }
+}
+/* About words and facts come in from the left too */
+.about .reveal { transform: translateX(-40px); }
+.about .reveal.is-in { transform: none; }
+@media (prefers-reduced-motion: reduce) { .about .reveal { transform: none; } }
 /* About copy: a band of gold light crosses the words as the reader scrolls past (--sx 0→1 from JS) */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
   .js .about__intro .eyebrow, .js .about__title, .js .about__text {
