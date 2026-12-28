@@ -608,8 +608,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .lines .line-tile { flex: 1; width: auto; }
   .lines--other .line-tile { flex: 0 1 44%; }
   .fnav__bar { padding-inline: 36px; gap: 14px; }
-  .fnav[data-open="true"] .fnav__bar { padding-inline: 14px; gap: 10px; }
-  .fnav__menu { gap: 14px; padding: 0 24px; }
+  .fnav[data-open="true"] .fnav__bar { padding-inline: 10px; gap: 10px; }
+  .fnav__menu { gap: 13px; padding: 0 20px; }
   .fnav__item { font-size: 22px; }
   .fnav__link { font-size: 28px; }
   .toast { width: calc(100% - 40px); justify-content: space-between; }
