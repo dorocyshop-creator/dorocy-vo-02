@@ -252,12 +252,16 @@
     if (!media || !neck || !dt) return;
     const mq = window.matchMedia('(max-width: 768px)');
     function measure() {
+      neck.style.marginTop = '';
       if (mq.matches) { media.style.removeProperty('--rise'); return; }
       // on-screen tops with each element's own lift taken out (the necklace moves, the facts block has its reveal shift)
       const ty = (el) => new DOMMatrixReadOnly(getComputedStyle(el).transform).m42 || 0;
       const facts = dt.closest('.facts');
       const d = Math.round((neck.getBoundingClientRect().bottom - ty(neck)) - (dt.getBoundingClientRect().bottom - ty(facts)));
-      media.style.setProperty('--rise', Math.max(0, d) + 'px');
+      // where the photo column runs short, start the necklace lower so it still has room to rise and ends level
+      const rise = Math.max(40, d);
+      if (rise > d) neck.style.marginTop = (parseFloat(getComputedStyle(neck).marginTop) + rise - d) + 'px';
+      media.style.setProperty('--rise', rise + 'px');
     }
     // scroll progress: each photo moves while it crosses the lower part of the screen; the copy's light crosses it as it passes
     const pics = $$('[data-pic]'), copy = $('.about__intro');
