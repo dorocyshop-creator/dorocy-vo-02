@@ -357,16 +357,17 @@
 
   /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
      and back out when it drops below that line again ---------- */
-  // Footer: everything in it shoots up from below as one, the moment the footer comes into view,
+  // Footer: everything in it shoots up from below as one, once the footer is nearly all on screen (so the whole rise is seen),
   // and resets once it is back under the screen, so it plays again on the next visit.
   function initFooterRise() {
     const foot = $('.site-footer');
     if (!foot || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     foot.classList.add('is-rise');
+    const need = Math.min(0.8, window.innerHeight * 0.8 / foot.offsetHeight);   // a tall footer on a short screen still fires
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && e.intersectionRatio >= 0.2) foot.classList.add('is-up');
+      if (e.isIntersecting && e.intersectionRatio >= need - 0.01) foot.classList.add('is-up');
       else if (!e.isIntersecting && e.boundingClientRect.top > 0) foot.classList.remove('is-up');
-    }, { threshold: [0, 0.2] }).observe(foot);
+    }, { threshold: [0, need] }).observe(foot);
   }
 
   function initFeatureSlide() {
