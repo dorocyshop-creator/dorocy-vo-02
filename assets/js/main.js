@@ -126,7 +126,7 @@
     core.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
     bar.addEventListener('pointerenter', () => clearTimeout(away));
     bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => set(false), 350); });
-    initThread(nav, menu);
+    initPress(nav, menu);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
     const current = document.body.dataset.line;
@@ -136,36 +136,36 @@
     }
   }
 
-  /* The thread on the panel's top edge: a short length that sags over one name and slides to the next */
-  function initThread(nav, menu) {
-    const NS = 'http://www.w3.org/2000/svg';
-    const svg = document.createElementNS(NS, 'svg'), path = document.createElementNS(NS, 'path');
-    svg.setAttribute('class', 'fnav__thread');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.appendChild(path);
-    menu.appendChild(svg);
+  /* The panel's top edge gives under the pointer: a round hollow over one name that slides to the next */
+  function initPress(nav, menu) {
+    const core = menu.parentElement;
     const items = $$('.fnav__item', menu);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, h = 0, tx = 0, th = 0, raf = 0;
+    let x = 0, h = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
     function draw() {
-      const y = 1;   // the panel's top edge
-      path.setAttribute('d', `M${x - 46} ${y}C${x - 34} ${y} ${x - 28} ${y} ${x - 25} ${y + h * .4}S${x - 18} ${y + h} ${x - 8} ${y + h}H${x + 10}C${x + 20} ${y + h} ${x + 24} ${y} ${x + 46} ${y}`);
+      if (h < .1) { core.style.clipPath = ''; return; }
+      const W = core.offsetWidth, H = core.offsetHeight, r = 7;
+      const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the panel
+      const a = Math.max(r, cx - half - 14), b = Math.min(W - r, cx + half + 14);
+      core.style.clipPath = `path('M0 ${r}Q0 0 ${r} 0H${a}C${a + 11} 0 ${a + 9} ${h} ${a + 24} ${h}H${b - 24}C${b - 9} ${h} ${b - 11} 0 ${b} 0H${W - r}Q${W} 0 ${W} ${r}V${H - r}Q${W} ${H} ${W - r} ${H}H${r}Q0 ${H} 0 ${H - r}Z')`;
     }
     function step() {
-      x += (tx - x) * (still ? 1 : .2);
+      const k = still ? 1 : .2;
+      x += (tx - x) * k;
+      half += (thalf - half) * k;
       h += (th - h) * (still ? 1 : .16);
       draw();
-      raf = Math.abs(tx - x) + Math.abs(th - h) > .2 ? requestAnimationFrame(step) : 0;
+      raf = Math.abs(tx - x) + Math.abs(th - h) + Math.abs(thalf - half) > .2 ? requestAnimationFrame(step) : 0;
     }
     function point(a, jump) {
-      const fresh = !svg.classList.contains('is-on');
+      const fresh = th === 0;
       items.forEach((i) => i.classList.toggle('is-near', i === a));
-      svg.classList.toggle('is-on', !!a);
       th = a ? 9 : 0;
-      if (a) tx = a.parentElement.offsetLeft + a.offsetLeft + a.offsetWidth / 2;
-      if (a && (jump || fresh)) { x = tx; h = 0; }
+      if (a) { tx = a.offsetLeft + a.offsetWidth / 2; thalf = a.offsetWidth / 2; }
+      if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; }
       if (!raf) raf = requestAnimationFrame(step);
     }
+    new ResizeObserver(draw).observe(core);   // follows the panel while it widens
     const rest = () => point($('.fnav__item[aria-current="page"]', menu));
     items.forEach((a) => {
       a.addEventListener('pointerenter', () => point(a));
@@ -182,7 +182,10 @@
       });
     });
     menu.addEventListener('pointerleave', rest);
-    new MutationObserver(() => { if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true); }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
+    new MutationObserver(() => {
+      if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true);
+      else { point(null); h = 0; draw(); }
+    }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 
   /* ---------- Search ---------- */
