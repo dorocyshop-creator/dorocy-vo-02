@@ -956,3 +956,9 @@ body[data-page="inquiry"] main { padding-top: 0; }
 @media (max-width: 430px) {
   :root { --edge: 20px; }
 }
+
+/* Footer rising from below (driven by --rise from the scroll; see initFooterRise) */
+.footer__top > * { translate: 0 calc((1 - var(--rise, 1)) * 90px); opacity: var(--rise, 1); }
+.footer__top > .footer__cta { translate: 0 calc((1 - var(--rise, 1)) * 150px); }
+.footer__word { translate: 0 calc((1 - var(--rise, 1)) * 100%); }
+

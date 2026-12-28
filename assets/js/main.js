@@ -360,6 +360,25 @@
 
   /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
      and back out when it drops below that line again ---------- */
+  // Footer: the contact block and the big word come up from below as the foot of the page scrolls in,
+  // and sink back when it scrolls out. --rise runs 0 → 1; without it the footer simply stands.
+  function initFooterRise() {
+    const foot = $('.site-footer');
+    if (!foot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let queued = false;
+    function update() {
+      queued = false;
+      const vh = window.innerHeight, box = foot.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh - box.top) / (Math.min(box.height, vh) - 2)));   // complete at the very end of the page
+      foot.style.setProperty('--rise', (1 - Math.pow(1 - p, 2)).toFixed(4));
+    }
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    window.addEventListener('load', queue);
+  }
+
   function initFeatureSlide() {
     const sec = $('[data-enter]');
     if (!sec || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -956,6 +975,7 @@
     initContact();
     initRails();
     initFall();
+    initFooterRise();
     syncHearts();
     initReveal();
   });
