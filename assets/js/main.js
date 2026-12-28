@@ -320,10 +320,9 @@
     ];
     if (!rules.length) return;
     // the closing line under the About rule: one box per letter (words stay whole), the plain sentence kept for screen readers
-    const typed = $('[data-typed]');
+    const typed = $('[data-typed]'), letters = [];
     if (typed) {
       const text = typed.textContent.trim(), shown = document.createElement('span'), read = document.createElement('span');
-      let i = 0;
       shown.setAttribute('aria-hidden', 'true');
       read.className = 'sr-only';
       read.textContent = text;
@@ -333,9 +332,9 @@
         [...w].forEach((c) => {
           const ch = document.createElement('span');
           ch.className = 'ch';
-          ch.style.setProperty('--i', i++);
           ch.textContent = c;
           word.append(ch);
+          letters.push(ch);
         });
         shown.append(word, ' ');
       });
@@ -353,7 +352,11 @@
         let p = atEnd ? 1 : clamp((vh * 0.5 - top) / h);
         if (el.matches('.lines__drop') && !ready) p = 0;
         el.style.setProperty(name, p.toFixed(4));
-        if (typed && p > 0.999 && el.matches('.about__copy')) typed.classList.add('is-typed');
+        // letters: none until the rule is complete, all of them after a further fifth of a screen
+        if (letters.length && el.matches('.about__copy')) {
+          const n = Math.round((atEnd ? 1 : clamp((vh * 0.5 - r.bottom) / (vh * 0.2))) * letters.length);
+          letters.forEach((ch, i) => ch.classList.toggle('is-on', i < n));
+        }
       });
     }
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
