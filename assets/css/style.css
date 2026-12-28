@@ -601,9 +601,11 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .about__store { aspect-ratio: 127 / 154; align-self: start; }
   .about__necklace { aspect-ratio: 1; align-self: end; }
   .about__copy::before { display: none; }
-  .about__intro { padding: 70px var(--gutter) calc(44px + 72px); }
-  .about__intro::after { left: 50%; right: auto; width: 1px; height: 72px; transform: scaleY(var(--fall-m, 1)); transform-origin: top center; }
-  .facts { padding-top: 44px; }
+  .about__intro { padding: 70px var(--gutter) 52px; }
+  .about__intro::after { content: none; }
+  /* the short upright rule sits under the last fact */
+  .about__copy .facts { padding: 44px 24px 0; }
+  .facts::after { content: ''; justify-self: center; width: 1px; height: 72px; background: var(--line); transform: scaleY(var(--fall-m, 1)); transform-origin: top center; }
 
   .c-hero { grid-template-columns: 1fr; margin-top: 0; }
   .c-hero__photo { aspect-ratio: 430 / 520; }

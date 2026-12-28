@@ -331,7 +331,7 @@
     // [element that carries the value, name of the value, where the rule sits inside it]
     const rules = [
       ...$$('.lines__drop, .lines__rule, .about__copy, .house__copy, .related__rule').map((el) => [el, '--fall', null]),
-      ...$$('.about__intro').map((el) => [el, '--fall-m', 72]),     // phone: the short rule at the foot of the About copy
+      ...$$('.facts').map((el) => [el, '--fall-m', 72]),            // phone: the short rule under the last About fact
     ];
     if (!rules.length) return;
     let queued = false;
