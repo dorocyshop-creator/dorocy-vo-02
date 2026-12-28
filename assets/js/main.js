@@ -136,34 +136,43 @@
     }
   }
 
-  /* The panel's top edge gives under the pointer: a round hollow over one name that slides to the next */
+  /* The pill gives under the pointer: a wide, soft hollow on top and a slight swell underneath, sliding name to name */
   function initPress(nav, menu) {
     const core = menu.parentElement;
     const items = $$('.fnav__item', menu);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, h = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
+    let x = 0, h = 0, v = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
     function draw() {
-      if (h < .1) { core.style.clipPath = ''; return; }
-      const W = core.offsetWidth, H = core.offsetHeight, r = 7;
-      const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the panel
-      const a = Math.max(r, cx - half - 18), b = Math.min(W - r, cx + half + 18);
-      const m = (a + b) / 2, k = (b - a) * .25;   // one round bowl, no flat floor
-      core.style.clipPath = `path('M0 ${r}Q0 0 ${r} 0H${a}C${a + k} 0 ${m - k} ${h} ${m} ${h}C${m + k} ${h} ${b - k} 0 ${b} 0H${W - r}Q${W} 0 ${W} ${r}V${H - r}Q${W} ${H} ${W - r} ${H}H${r}Q0 ${H} 0 ${H - r}Z')`;
+      if (nav.dataset.open !== 'true') { core.style.clipPath = ''; return; }
+      const W = core.offsetWidth, H = 48, r = H / 2;
+      const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the pill
+      const reach = half + 34;
+      const cap = (px) => { const d = px < r ? r - px : px > W - r ? px - (W - r) : 0; return r - Math.sqrt(Math.max(0, r * r - d * d)); };
+      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 + Math.cos(Math.PI * u)) / 2 : 0; };
+      const top = [], under = [];
+      for (let i = 0, n = Math.ceil(W / 2); i <= n; i++) {
+        // closer samples at the two ends, where the curve turns fastest
+        const px = W * (1 - Math.cos(Math.PI * i / n)) / 2, c = cap(px), b = bump(px);
+        top.push(`${px.toFixed(1)} ${(c + h * b).toFixed(2)}`);
+        under.push(`${px.toFixed(1)} ${(H - c + h * .28 * b).toFixed(2)}`);
+      }
+      core.style.clipPath = `path('M${top.join('L')}L${under.reverse().join('L')}Z')`;
     }
     function step() {
-      const k = still ? 1 : .2;
+      const k = still ? 1 : .18;
       x += (tx - x) * k;
       half += (thalf - half) * k;
-      h += (th - h) * (still ? 1 : .16);
+      // a little spring, so the press reads as something elastic
+      if (still) h = th; else { v = (v + (th - h) * .14) * .72; h += v; }
       draw();
-      raf = Math.abs(tx - x) + Math.abs(th - h) + Math.abs(thalf - half) > .2 ? requestAnimationFrame(step) : 0;
+      raf = Math.abs(tx - x) + Math.abs(th - h) + Math.abs(v) + Math.abs(thalf - half) > .2 ? requestAnimationFrame(step) : 0;
     }
     function point(a, jump) {
       const fresh = th === 0;
       items.forEach((i) => i.classList.toggle('is-near', i === a));
-      th = a ? 10 : 0;
+      th = a ? 9 : 0;
       if (a) { tx = a.offsetLeft + a.offsetWidth / 2; thalf = a.offsetWidth / 2; }
-      if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; }
+      if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; v = 0; }
       if (!raf) raf = requestAnimationFrame(step);
     }
     new ResizeObserver(draw).observe(core);   // follows the panel while it widens
@@ -185,7 +194,7 @@
     menu.addEventListener('pointerleave', rest);
     new MutationObserver(() => {
       if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true);
-      else { point(null); h = 0; draw(); }
+      else { point(null); h = 0; v = 0; draw(); }
     }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 
