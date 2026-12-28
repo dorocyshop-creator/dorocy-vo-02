@@ -311,7 +311,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .facts { padding: clamp(60px, 5.5vw, 106px) 24px clamp(40px, 4vw, 80px); display: grid; gap: clamp(36px, 3.6vw, 70px); }
 .facts dt { font-family: var(--display); font-size: clamp(20px, 1.67vw, 32px); letter-spacing: 0; }
 .facts dd { margin: clamp(8px, 1.4vw, 26px) 0 0; font-size: clamp(13px, 1.04vw, 20px); }
-.about__close { margin: clamp(60px, 6vw, 120px) auto 0; padding: 0 var(--gutter); max-width: 760px; text-align: center; font-size: clamp(13px, 1.04vw, 20px); }
+.about__close { margin: clamp(60px, 6vw, 120px) auto 0; padding: 0 clamp(40px, 11vw, 140px); max-width: 840px; text-align: center; font-size: clamp(13px, 1.04vw, 20px); text-wrap: balance; }
 
 /* Footer ----------------------------------------------------------------- */
 .site-footer { padding: clamp(80px, 19vw, 364px) clamp(20px, 2.08vw, 40px) 0; overflow: hidden; }
