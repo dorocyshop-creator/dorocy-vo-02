@@ -343,7 +343,8 @@
       rules.forEach(([el, name, foot]) => {
         const r = el.getBoundingClientRect();
         const top = foot ? r.bottom - foot : r.top, h = (foot || r.height) || 1;
-        let p = atEnd ? 1 : clamp(el.matches('.about__copy') ? (vh * 0.8 - top) * 1.25 / h : (vh * 0.5 - top) / h);
+        let p = atEnd ? 1 : clamp(el.matches('.about__copy') ? (vh * 0.8 - top) * 1.25 / h
+          : (vh * (el.matches('.lines__drop') && window.innerWidth <= 768 ? 0.75 : 0.5) - top) / h);
         if (el.matches('.lines__drop') && !ready) p = 0;
         el.style.setProperty(name, p.toFixed(4));
       });

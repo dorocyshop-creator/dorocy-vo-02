@@ -150,6 +150,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .lines__drop + .lines__title { margin-top: 0; }
 .intro.is-armed ~ * .lines__drop, .intro-hold + .lines .lines__drop { margin-top: calc(clamp(24px, 4svh, 44px) - clamp(104px, 15svh, 160px)); }   /* start just under the intro copy, not after its bottom padding */
+.lines__drop { position: relative; z-index: 3; }   /* it starts inside the intro block, so it must paint above it */
 /* line pages keep the rule between the title and the tiles */
 .lines__rule { width: 1px; height: clamp(48px, 5.2vw, 100px); margin: clamp(20px, 2.6vw, 50px) auto; background: var(--ink); opacity: .35; transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
 .lines--other .lines__title { margin-bottom: 0; }
@@ -192,6 +193,9 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .js .feature[data-enter] .feature__photo { transform: translateX(100%); transition: transform .9s cubic-bezier(.7, 0, .2, 1); will-change: transform; }
 .js .feature[data-enter].is-in .feature__photo { transform: none; }
 @media (prefers-reduced-motion: reduce) { .js .feature[data-enter] .feature__photo { transform: none; } }
+@media (max-width: 768px) {   /* phone: the photo sits still */
+  .js .feature[data-enter] .feature__photo { transform: none; transition: none; will-change: auto; }
+}
 /* desktop: as on the line page, the photo starts across the whole screen and the scroll pushes it back to half
    (--p 0 → 1, from JS): the copy panel comes in from the left, the small box riding with it */
 @media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
@@ -600,7 +604,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .c-hero { grid-template-columns: 1fr; margin-top: 0; }
   .c-hero__photo { aspect-ratio: 430 / 520; }
   .c-hero__copy { padding: 0 var(--gutter); }
-  .c-hero__name { order: -1; margin: 0 0 40px; text-align: left; font-size: clamp(72px, 22vw, 140px); }
+  .c-hero__name { order: -1; margin: clamp(36px, 11vw, 64px) 0 40px; text-align: left; font-size: clamp(72px, 22vw, 140px); }
   .c-hero__name[data-long] { font-size: clamp(64px, 19vw, 120px); }
   .c-hero__tagline { text-align: left; }
   .c-hero__body { text-align: left; margin-left: 0; }
@@ -685,7 +689,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 @media (max-width: 768px) {
   .book__grid { grid-template-columns: 1fr; }
   .book__form { order: -1; grid-template-columns: 1fr; padding: 32px 0 0; }
-  .book__draft { border-right: 0; border-top: 1px solid #acacac; margin-top: 48px; padding: 32px 0 0; }
+  .book__draft { border-right: 0; border-top: 4px solid #acacac; margin-top: 48px; padding: 32px 0 0; }
 }
 
 /* Card → product link (whole card is clickable; heart / remove stay on top) */
@@ -837,7 +841,7 @@ body[data-page="wishlist"] .site-header { display: none; }
 @media (max-width: 768px) {
   .inq { grid-template-columns: 1fr; }
   .inq__panel { order: -1; border-left: 0; }
-  .inq__pieces { border-top: 1px solid #acacac; }
+  .inq__pieces { border-top: 4px solid #acacac; }
   .inq__form { grid-template-columns: 1fr; }
 }
 body[data-page="inquiry"] main { padding-top: 0; }
