@@ -136,25 +136,25 @@
     }
   }
 
-  /* The pill gives under the pointer: a wide, soft hollow on top and a slight swell underneath, sliding name to name */
+  /* The pill gives under the pointer: a shallow dip in the top edge over the name, sliding name to name */
   function initPress(nav, menu) {
     const core = menu.parentElement;
     const items = $$('.fnav__item', menu);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, h = 0, v = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
+    let x = 0, h = 0, half = 40, tx = 0, th = 0, thalf = 40, raf = 0;
     function draw() {
       if (nav.dataset.open !== 'true') { core.style.clipPath = ''; return; }
       const W = core.offsetWidth, H = 48, r = H / 2;
       const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the pill
-      const reach = half + 34;
+      const reach = half + 20;
       const cap = (px) => { const d = px < r ? r - px : px > W - r ? px - (W - r) : 0; return r - Math.sqrt(Math.max(0, r * r - d * d)); };
-      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 + Math.cos(Math.PI * u)) / 2 : 0; };
+      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 - u * u * u * u) ** 2 : 0; };   // flat floor, short shoulders with no corner
       const top = [], under = [];
       for (let i = 0, n = Math.ceil(W / 2); i <= n; i++) {
         // closer samples at the two ends, where the curve turns fastest
         const px = W * (1 - Math.cos(Math.PI * i / n)) / 2, c = cap(px), b = bump(px);
         top.push(`${px.toFixed(1)} ${(c + h * b).toFixed(2)}`);
-        under.push(`${px.toFixed(1)} ${(H - c + h * .28 * b).toFixed(2)}`);
+        under.push(`${px.toFixed(1)} ${(H - c).toFixed(2)}`);
       }
       core.style.clipPath = `path('M${top.join('L')}L${under.reverse().join('L')}Z')`;
     }
@@ -162,17 +162,16 @@
       const k = still ? 1 : .18;
       x += (tx - x) * k;
       half += (thalf - half) * k;
-      // a little spring, so the press reads as something elastic
-      if (still) h = th; else { v = (v + (th - h) * .14) * .72; h += v; }
+      h += (th - h) * (still ? 1 : .24);   // straight to its depth, no wobble: a firm key, not a liquid
       draw();
-      raf = Math.abs(tx - x) + Math.abs(th - h) + Math.abs(v) + Math.abs(thalf - half) > .2 ? requestAnimationFrame(step) : 0;
+      raf = Math.abs(tx - x) + Math.abs(th - h) + Math.abs(thalf - half) > .2 ? requestAnimationFrame(step) : 0;
     }
     function point(a, jump) {
       const fresh = th === 0;
       items.forEach((i) => i.classList.toggle('is-near', i === a));
-      th = a ? 9 : 0;
+      th = a ? 4 : 0;
       if (a) { tx = a.offsetLeft + a.offsetWidth / 2; thalf = a.offsetWidth / 2; }
-      if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; v = 0; }
+      if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; }
       if (!raf) raf = requestAnimationFrame(step);
     }
     new ResizeObserver(draw).observe(core);   // follows the panel while it widens
@@ -194,7 +193,7 @@
     menu.addEventListener('pointerleave', rest);
     new MutationObserver(() => {
       if (nav.dataset.open === 'true') point($('.fnav__item[aria-current="page"]', menu), true);
-      else { point(null); h = 0; v = 0; draw(); }
+      else { point(null); h = 0; draw(); }
     }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 

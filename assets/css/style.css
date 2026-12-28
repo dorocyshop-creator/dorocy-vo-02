@@ -377,7 +377,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
    The pill gives softly under the name being pointed at. */
 .fnav__core { position: relative; flex: none; width: 40px; height: 40px; border-radius: 999px; background: #121212; overflow: hidden;
   transition: width .45s var(--ease), height .45s var(--ease); }
-.fnav[data-open="true"] .fnav__core { width: var(--core-w, 260px); height: 51px; border-radius: 0; }   /* the pill is cut by JS: 48px plus room to swell underneath */
+.fnav[data-open="true"] .fnav__core { width: var(--core-w, 260px); height: 48px; border-radius: 0; }   /* the pill is cut by JS */
 .fnav__menu {
   position: absolute;
   top: 0;
@@ -406,7 +406,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   color: #fff;
 }
 .fnav__item { transition: translate .3s var(--ease); }
-.fnav__item.is-near { translate: 0 4px; }   /* the name goes down with the pressed edge */
+.fnav__item.is-near { translate: 0 2px; }   /* the name goes down with the pressed edge */
 .fnav__bar {
   height: 76px;
   border-radius: 999px;
