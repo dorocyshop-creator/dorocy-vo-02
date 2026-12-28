@@ -360,23 +360,21 @@
 
   /* ---------- Feature photo: sweeps in from one photo-width right when the section's top passes 70% of the screen,
      and back out when it drops below that line again ---------- */
-  // Footer: the contact block and the big word come up from below as the foot of the page scrolls in,
-  // and sink back when it scrolls out. --rise runs 0 → 1; without it the footer simply stands.
+  // Footer: shoots up from below the moment it comes into view (the big word letter by letter),
+  // and resets once it is back under the screen, so it plays again on the next visit.
   function initFooterRise() {
     const foot = $('.site-footer');
-    if (!foot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let queued = false;
-    function update() {
-      queued = false;
-      const vh = window.innerHeight, box = foot.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (vh - box.top) / (Math.min(box.height, vh) - 2)));   // complete at the very end of the page
-      foot.style.setProperty('--rise', (1 - Math.pow(1 - p, 2)).toFixed(4));
+    if (!foot || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const top = $('.footer__top', foot), word = $('.footer__word', foot);
+    if (word) {
+      word.innerHTML = [...word.textContent.trim()].map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
     }
-    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
-    update();
-    window.addEventListener('scroll', queue, { passive: true });
-    window.addEventListener('resize', queue);
-    window.addEventListener('load', queue);
+    foot.classList.add('is-rise');
+    const io = new IntersectionObserver((list) => list.forEach((e) => {
+      if (e.isIntersecting && e.intersectionRatio >= 0.2) e.target.classList.add('is-up');
+      else if (!e.isIntersecting && e.boundingClientRect.top > 0) e.target.classList.remove('is-up');
+    }), { threshold: [0, 0.2] });
+    [top, word].forEach((el) => el && io.observe(el));
   }
 
   function initFeatureSlide() {
