@@ -972,8 +972,9 @@ body[data-page="inquiry"] main { padding-top: 0; }
 }
 
 /* Footer shooting up from below, all of it together (see initFooterRise). The footer box stays put so it can be watched. */
-.is-rise > * { translate: 0 80vh; }
-.is-rise.is-up > * { translate: 0 0; transition: translate 1s cubic-bezier(.3, .7, .2, 1); }
+.is-rise { overflow: clip; }   /* the parts wait below the footer box without lengthening the page */
+.is-rise > * { translate: 0 100vh; }
+.is-rise.is-up > * { translate: 0 0; transition: translate .85s cubic-bezier(.2, 1.2, .3, 1); }   /* fast, a touch past the mark, then settles */
 
 /* Phone roles on the same ladder (Figma "황금비" 430): 12 · 14 · 18 · 23 · 37 · 60 */
 @media (max-width: 768px) {
