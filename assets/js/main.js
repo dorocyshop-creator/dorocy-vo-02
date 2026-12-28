@@ -111,22 +111,24 @@
       window.addEventListener('scroll', away, { passive: true });
     }
     btn.addEventListener('click', () => set(nav.dataset.open !== 'true'));
-    // the square and the three lines share one black panel
-    const bar = $('.fnav__bar', nav), menu = $('.fnav__menu', nav);
-    const core = document.createElement('span');
-    core.className = 'fnav__core';
-    btn.replaceWith(core);
-    core.append(btn, menu);
-    $$('.fnav__item', menu).forEach((a) => a.classList.remove('glass'));
-    const size = () => core.style.setProperty('--core-w', menu.offsetWidth + 'px');
-    size();
-    new ResizeObserver(size).observe(menu);
-    // a mouse opens it by reaching the square (not Wish or Book, which move as it widens) and closes it by leaving the bar
-    let away;
-    core.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
-    bar.addEventListener('pointerenter', () => clearTimeout(away));
-    bar.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') away = setTimeout(() => set(false), 350); });
-    initPress(nav, menu);
+    // the names get their own box so the hover colour can be clipped to the letters
+    $$('.fnav__item, .fnav__link', nav).forEach((a) => {
+      const word = [...a.childNodes].find((n) => n.nodeType === 3 && n.textContent.trim());
+      if (!word) return;
+      const span = document.createElement('span');
+      span.className = 'fnav__mesh';
+      span.textContent = word.textContent.trim();
+      word.replaceWith(span);
+    });
+    // Desktop: open on hover, close shortly after the pointer leaves the bar and menu
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      let t;
+      const zones = [$('.fnav__bar', nav), $('.fnav__menu', nav)];
+      zones.forEach((z) => {
+        z.addEventListener('pointerenter', () => { clearTimeout(t); set(true); });
+        z.addEventListener('pointerleave', () => { clearTimeout(t); t = setTimeout(() => set(false), 280); });
+      });
+    }
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
     document.addEventListener('click', (e) => { if (!nav.contains(e.target)) set(false); });
     const current = document.body.dataset.line;
@@ -134,64 +136,6 @@
       const a = $(`.fnav__item[data-line="${current}"]`, nav);
       if (a) a.setAttribute('aria-current', 'page');
     }
-  }
-
-  /* The pill gives like a key under the pointer: a small round dip right over the middle of the name */
-  function initPress(nav, menu) {
-    const core = menu.parentElement;
-    const items = $$('.fnav__item', menu);
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let x = 0, h = 0, th = 0, raf = 0;
-    function draw() {
-      if (nav.dataset.open !== 'true') { core.style.clipPath = ''; return; }
-      const W = core.offsetWidth, H = 58, r = H / 2, reach = 30;
-      const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the pill
-      const cap = (px) => { const d = px < r ? r - px : px > W - r ? px - (W - r) : 0; return r - Math.sqrt(Math.max(0, r * r - d * d)); };
-      const bump = (px) => { const u = Math.abs(px - cx) / reach; return u < 1 ? (1 + Math.cos(Math.PI * u)) / 2 : 0; };   // one round bowl
-      const top = [], under = [];
-      for (let i = 0, n = Math.ceil(W / 2); i <= n; i++) {
-        // closer samples at the two ends, where the curve turns fastest
-        const px = W * (1 - Math.cos(Math.PI * i / n)) / 2, c = cap(px);
-        top.push(`${px.toFixed(1)} ${(c + h * bump(px)).toFixed(2)}`);
-        under.push(`${px.toFixed(1)} ${(H - c).toFixed(2)}`);
-      }
-      core.style.clipPath = `path('M${top.join('L')}L${under.reverse().join('L')}Z')`;
-    }
-    function step() {
-      h += (th - h) * (still ? 1 : .3);   // only the depth moves: nothing slides or wobbles
-      draw();
-      raf = Math.abs(th - h) > .1 ? requestAnimationFrame(step) : 0;
-    }
-    function point(a) {
-      th = a ? 9 : 0;
-      if (a) {
-        // it never travels: at a new name it starts flat again and goes straight down there
-        const to = a.offsetLeft + a.offsetWidth / 2;
-        if (to !== x) { x = to; h = 0; }
-      }
-      if (!raf) raf = requestAnimationFrame(step);
-    }
-    new ResizeObserver(draw).observe(core);   // follows the panel while it widens
-    const rest = () => point(null);
-    items.forEach((a) => {
-      a.addEventListener('pointerenter', () => point(a));
-      a.addEventListener('focus', () => point(a));
-      a.addEventListener('blur', rest);
-      // touch has no hover: let the thread reach the name before leaving the page
-      let touch = false;
-      a.addEventListener('pointerdown', (e) => { touch = e.pointerType !== 'mouse'; });
-      a.addEventListener('click', (e) => {
-        if (!touch || still) return;
-        e.preventDefault();
-        point(a);
-        setTimeout(() => { location.href = a.href; }, 260);
-      });
-    });
-    menu.addEventListener('pointerleave', rest);
-    new MutationObserver(() => {
-      if (nav.dataset.open !== 'true') { th = 0; h = 0; }
-      draw();
-    }).observe(nav, { attributes: true, attributeFilter: ['data-open'] });
   }
 
   /* ---------- Search ---------- */
