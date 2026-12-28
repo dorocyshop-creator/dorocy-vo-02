@@ -586,7 +586,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 
   .feature { grid-template-columns: 1fr; height: auto; min-height: 0; }
   .feature__photo { order: -1; aspect-ratio: 430 / 520; }
-  .feature__ring { left: auto; right: 4.65vw; top: calc(120.93vw - 17.5vw); width: 35vw; } /* straddles the photo's bottom edge, inset from the right */
+  .feature__ring { left: auto; right: 4.65vw; top: calc(120.93vw - 24vw); width: 48vw; } /* straddles the photo's bottom edge, inset from the right */
   .feature__text { padding: clamp(60px, 16vw, 90px) var(--gutter) 0; }
   .feature__photo img { height: 100%; }
 
