@@ -922,3 +922,14 @@ body[data-page="inquiry"] main { padding-top: 0; }
 .intro.is-armed .intro__star { background: linear-gradient(105deg, #111 0 28%, #7a6036 42%, #b8955a 50%, #7a6036 58%, #111 72% 100%) 100% 0 / 400% 100% no-repeat; }
 .intro.is-armed.is-star .intro__star { animation: shine 3s var(--soft) both; }
 @keyframes shine { to { background-position: 0 0; } }
+
+/* Phone hero title (Figma "Mobile 430", 768px and below): two lines, set from the left on a 430-wide grid.
+   LIGHT stands on the bottom edge of the first screen; a soft shade under the words keeps them legible. */
+@media (max-width: 768px) {
+  .hero__title { height: 0; transform: none; text-align: left; }
+  .hero__of, .hero__light { position: absolute; display: block; line-height: 1; white-space: nowrap; }
+  .hero__of { left: 5.35vw; top: -55.81vw; font-size: 13.95vw; }
+  .hero__light { left: 4.19vw; top: -46.74vw; font-size: 55.81vw; }
+  .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, transparent 57.7%, rgba(0, 0, 0, .4) 89.7%, rgba(0, 0, 0, .46)); }
+}
