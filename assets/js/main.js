@@ -146,8 +146,9 @@
       if (h < .1) { core.style.clipPath = ''; return; }
       const W = core.offsetWidth, H = core.offsetHeight, r = 7;
       const cx = x + menu.offsetLeft - menu.offsetWidth / 2;   // the menu is centred on the panel
-      const a = Math.max(r, cx - half - 14), b = Math.min(W - r, cx + half + 14);
-      core.style.clipPath = `path('M0 ${r}Q0 0 ${r} 0H${a}C${a + 11} 0 ${a + 9} ${h} ${a + 24} ${h}H${b - 24}C${b - 9} ${h} ${b - 11} 0 ${b} 0H${W - r}Q${W} 0 ${W} ${r}V${H - r}Q${W} ${H} ${W - r} ${H}H${r}Q0 ${H} 0 ${H - r}Z')`;
+      const a = Math.max(r, cx - half - 18), b = Math.min(W - r, cx + half + 18);
+      const m = (a + b) / 2, k = (b - a) * .25;   // one round bowl, no flat floor
+      core.style.clipPath = `path('M0 ${r}Q0 0 ${r} 0H${a}C${a + k} 0 ${m - k} ${h} ${m} ${h}C${m + k} ${h} ${b - k} 0 ${b} 0H${W - r}Q${W} 0 ${W} ${r}V${H - r}Q${W} ${H} ${W - r} ${H}H${r}Q0 ${H} 0 ${H - r}Z')`;
     }
     function step() {
       const k = still ? 1 : .2;
@@ -160,7 +161,7 @@
     function point(a, jump) {
       const fresh = th === 0;
       items.forEach((i) => i.classList.toggle('is-near', i === a));
-      th = a ? 9 : 0;
+      th = a ? 10 : 0;
       if (a) { tx = a.offsetLeft + a.offsetWidth / 2; thalf = a.offsetWidth / 2; }
       if (a && (jump || fresh)) { x = tx; half = thalf; h = 0; }
       if (!raf) raf = requestAnimationFrame(step);
