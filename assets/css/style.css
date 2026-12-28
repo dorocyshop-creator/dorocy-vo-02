@@ -239,7 +239,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 }
 .rail::-webkit-scrollbar { display: none; }
 /* with a mouse or trackpad the row moves only when dragged, so it never catches the page's vertical scroll (touch keeps its swipe) */
-@media (hover: hover) and (pointer: fine) { .rail { overflow: hidden; padding-bottom: 4px; } }   /* 4px: room for the letter tails */
+.rail { overflow-y: hidden; overscroll-behavior-y: auto; padding-bottom: 4px; }   /* sideways only; 4px: room for the letter tails */
+@media (hover: hover) and (pointer: fine) { .rail { overflow: hidden; } }
 .rail > * { scroll-snap-align: start; }
 .rail .card__img { aspect-ratio: 560 / 620; }
 .rail .card__name { font-size: clamp(14px, 1.67vw, 32px); padding-left: 10px; }
@@ -690,6 +691,9 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .book__grid { grid-template-columns: 1fr; }
   .book__form { order: -1; grid-template-columns: 1fr; padding: 32px 0 0; }
   .book__draft { border-right: 0; border-top: 4px solid #1a1a1a; margin-top: 48px; padding: 32px 0 0; }
+  .book { --side: clamp(20px, 4.17vw, 80px); }   /* the page's side padding, undone for the dividers */
+  .book__head, .book__draft { margin-inline: calc(-1 * var(--side)); padding-inline: var(--side); }
+  .book__close { right: var(--side); }
 }
 
 /* Card → product link (whole card is clickable; heart / remove stay on top) */
@@ -763,6 +767,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .c-hero.is-pin .c-hero__name { font-size: min(15.6vw, 25svh, 300px); }
   .c-hero.is-pin .c-hero__name[data-long] { font-size: min(12.3vw, 22svh, 236px); }
 }
+.c-hero__tagline { text-wrap: balance; }
+.c-hero__body { text-wrap: pretty; }
 /* desktop: the line name sits close under the copy, and the two are centred together in the panel.
    Auto margins (not justify-content) so a short screen never pushes the copy up out of view. */
 @media (min-width: 769px) {

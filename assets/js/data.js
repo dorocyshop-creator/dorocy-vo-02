@@ -55,13 +55,13 @@ window.DOROCY = {
       name: 'Impasto',
       lead: 'Brushstrokes in Gold',
       thumb: IMG + 'line-impasto.jpg',
-      sub: 'The brushwork of Van Gogh’s The Starry Night becomes layered texture in gold.',
+      sub: 'The brushwork of Van\u00a0Gogh’s The Starry Night becomes layered texture in gold.',
       sets: [
         ['set-impasto-1.jpg', ['Impasto Bold Necklace', 'Impasto Bold Bracelet', 'Impasto Bold Pendant', 'Impasto Bold Earrings']]
       ],
       hero: IMG + 'hero-impasto.jpg',
-      tagline: 'The brushwork of Van Gogh’s The Starry Night<br>becomes layered texture in gold.',
-      body: 'Impasto takes its cue from the rough brushwork of Van Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.',
+      tagline: 'The brushwork of Van\u00a0Gogh’s The Starry Night<br>becomes layered texture in gold.',
+      body: 'Impasto takes its cue from the rough brushwork of Van\u00a0Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.',
       more: 'At the center of Impasto is the Bold set. Necklace, pendant, bracelet and earrings spread the texture across generous proportions, so a single piece makes a clear presence. On the half-tennis bracelets, textured links run into a line of diamonds, made to be worn alongside the Bold set.'
     }
   },
