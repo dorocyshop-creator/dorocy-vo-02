@@ -765,6 +765,12 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .c-hero.is-pin .c-hero__name { font-size: min(15.6vw, 25svh, 300px); }
   .c-hero.is-pin .c-hero__name[data-long] { font-size: min(12.3vw, 22svh, 236px); }
 }
+/* desktop: the line name sits close under the copy, and the two are centred together in the panel.
+   Auto margins (not justify-content) so a short screen never pushes the copy up out of view. */
+@media (min-width: 769px) {
+  .c-hero__copy .c-hero__tagline { margin-top: auto; }
+  .c-hero__copy .c-hero__name { margin: clamp(20px, 4.5svh, 56px) 0 auto; }
+}
 body.has-pin main { padding-top: 0; }
 /* Line page: hero photo runs under the transparent header at every width */
 body[data-page="collection"] main { padding-top: 0; }
