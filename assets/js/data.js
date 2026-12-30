@@ -25,14 +25,14 @@ window.DOROCY = {
     weave: {
       name: 'Weave',
       lead: 'The Rhythm of Gold',
-      thumb: IMG + 'line-weave.jpg',
+      thumb: IMG + 'line-weave-v2.jpg',
       sub: 'A single thread of gold is woven into rhythm, and rhythm becomes structure.',
       // Home feature: each set cut and the pieces it shows, in the order they roll in the small box
       sets: [
         ['set-weave-3.jpg', ['Weave Turquoise Bracelet', 'Weave Turquoise Pendant', 'Weave Turquoise Earrings', 'Weave Turquoise Ring']],
         ['set-weave-1.jpg', ['Weave Marquise Halo Ring', 'Weave Marquise Ring, Large', 'Weave Huggie Earrings, Small', 'Weave Line Necklace', 'Weave Line Bracelet']]
       ],
-      hero: IMG + 'hero-weave.jpg',
+      hero: IMG + 'hero-weave-silk.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
       body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.',
       more: 'The collection runs from rings and earrings to pendants, necklaces and bracelets. At its heart, the turquoise set places smooth turquoise cabochons on woven gold, setting textured metal against clear color. The marquise pieces take the same rhythm in a lighter hand with lab-grown diamonds. Each is designed to feel complete on its own or layered with others.'
@@ -40,13 +40,13 @@ window.DOROCY = {
     yooyoung: {
       name: 'Yooyoung',
       lead: 'Color in Motion',
-      thumb: IMG + 'line-yooyoung.jpg',
+      thumb: IMG + 'line-yooyoung-v2.jpg',
       sub: 'Colors meet and drift freely, never settling in one place.',
       sets: [
         ['set-yooyoung-2.jpg', ['Yooyoung Diamond Necklace', 'Yooyoung Diamond Earrings', 'Yooyoung Diamond Ring']],
         ['set-yooyoung-1.jpg', ['Yooyoung Opal & Pink Sapphire Earrings', 'Yooyoung Opal & Pink Sapphire Ring']]
       ],
-      hero: IMG + 'hero-yooyoung.jpg',
+      hero: IMG + 'hero-yooyoung-v2.jpg',
       tagline: 'Colors meet and drift freely,<br>never settling in one place.',
       body: 'Yooyoung means to swim freely. Colors meet and carry on without a fixed place, creating a free-flowing movement within each piece. Set close together, small stones form a field of color around the center stone.',
       more: 'The main Yooyoung set captures the flow of light in diamond clusters. Pieces in opal and pink sapphire, pearl and blue sapphire, and ruby and sapphire carry the same movement through different pairings of color. Rings, earrings, necklaces and tennis bracelets come together in one story of color.'
@@ -54,12 +54,12 @@ window.DOROCY = {
     impasto: {
       name: 'Impasto',
       lead: 'Brushstrokes in Gold',
-      thumb: IMG + 'line-impasto.jpg',
+      thumb: IMG + 'line-impasto-v2.jpg',
       sub: 'The brushwork of Van\u00a0Gogh’s The Starry Night becomes layered texture in gold.',
       sets: [
         ['set-impasto-1.jpg', ['Impasto Bold Necklace', 'Impasto Bold Bracelet', 'Impasto Bold Pendant', 'Impasto Bold Earrings']]
       ],
-      hero: IMG + 'hero-impasto.jpg',
+      hero: IMG + 'hero-impasto-v2.jpg',
       tagline: 'The brushwork of Van\u00a0Gogh’s The Starry Night<br>becomes layered texture in gold.',
       body: 'Impasto takes its cue from the rough brushwork of Van\u00a0Gogh’s The Starry Night. The thick texture of paint is translated into gold, layer upon layer. Links meet at pavé joints, and each form changes its expression with the direction of light.',
       more: 'At the center of Impasto is the Bold set. Necklace, pendant, bracelet and earrings spread the texture across generous proportions, so a single piece makes a clear presence. On the half-tennis bracelets, textured links run into a line of diamonds, made to be worn alongside the Bold set.'
