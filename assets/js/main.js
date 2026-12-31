@@ -41,7 +41,7 @@
       `<button class="heart" type="button" data-heart="${p.id}" aria-pressed="${wished}" aria-label="${wished ? 'Remove from' : 'Add to'} wishlist: ${esc(p.name)}">${HEART}</button>`;
     const remove = opts.remove ? `<button class="remove" type="button" data-remove="${p.id}">Remove</button>` : '';
     return `<article class="card" data-id="${p.id}" data-cats="${p.cats.join(' ')}">
-      <div class="card__img${heart ? ' has-heart' : ''}">${heart}<img src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="925" height="1000"></div>
+      <div class="card__img${heart ? ' has-heart' : ''}">${heart}<img style="object-position:${p.pos}" src="${p.img}" alt="${esc(p.name)}" loading="lazy" decoding="async" width="925" height="1000"></div>
       <div class="card__body">
         <h3 class="card__name"><a class="card__link" href="product.html?id=${p.id}">${esc(p.name)}</a></h3>
         <p class="card__mat">${esc(p.material)}</p>
@@ -57,7 +57,7 @@
       const name = D.byId[b.dataset.heart] ? D.byId[b.dataset.heart].name : '';
       b.setAttribute('aria-label', (on ? 'Remove from' : 'Add to') + ' wishlist: ' + name);
     });
-    const n = Wish.get().length;
+    const n = Wish.get().filter((id) => D.byId[id]).length;
     $$('[data-wish-count]').forEach((el) => { el.textContent = n ? n : ''; });
   }
   document.addEventListener('wish:change', syncHearts);
@@ -421,7 +421,7 @@
     const clamp = (v) => Math.min(1, Math.max(0, v));
     // [element that carries the value, name of the value, where the rule sits inside it]
     const rules = [
-      ...$$('.lines__drop, .lines__rule, .about__copy, .house__copy, .related__rule').map((el) => [el, '--fall', null]),
+      ...$$('.lines__drop, .lines__rule, .about__copy, .house__copy').map((el) => [el, '--fall', null]),
       ...$$('.facts').map((el) => [el, '--fall-m', 72]),            // phone: the short rule under the last About fact
     ];
     if (!rules.length) return;
@@ -629,10 +629,10 @@
     function buildFeature(key) {
       const L = D.lines[key], sets = setsOf(key);
       if (photoBox) photoBox.innerHTML = [L.hero, ...sets.map((s) => s.img)].map((src, n) =>
-        `<img${n ? '' : ' class="is-on"'} src="${src}" alt="${L.name} — ${n ? 'set' : 'campaign'}" decoding="async">`).join('');
+        `<img${n ? '' : ` class="is-on" style="object-position:${L.heroX || '50%'} 50%"`} src="${src}" alt="${L.name} — ${n ? 'set' : 'campaign'}" decoding="async">`).join('');
       if (ringBox) ringBox.innerHTML = sets.map((s, si) =>
         `<img data-k="s${si}"${si ? '' : ' class="is-on"'} src="${s.img}" alt="" decoding="async">` +
-        s.pieces.map((p, pi) => `<img data-k="s${si}p${pi}" src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('')).join('');
+        s.pieces.map((p, pi) => `<img style="object-position:${p.pos}" data-k="s${si}p${pi}" src="${p.img}" alt="${esc(p.name)}" decoding="async" width="925" height="1000">`).join('')).join('');
       seq.steps = [];
       sets.forEach((s, si) => {
         seq.steps.push({ big: 0, small: `s${si}`, hold: 4200 });
@@ -717,6 +717,7 @@
     document.title = `${L.name} — DOROCY`;
     $$('[data-book]').forEach((a) => { a.href = `book.html?line=${key}`; });
     $('[data-c-photo]').src = L.hero;
+    $('[data-c-photo]').style.objectPosition = `${L.heroX || '50%'} 0`;
     $('[data-c-photo]').alt = `${L.name} — campaign`;
     $('[data-c-tagline]').innerHTML = L.tagline;
     $('[data-c-body]').textContent = L.body;
@@ -777,7 +778,7 @@
     const L = D.lines[p.line];
     document.title = `${p.name} — DOROCY`;
     const img = $('[data-pd-img]');
-    img.src = p.img; img.alt = p.name;
+    img.src = p.img; img.alt = p.name; img.style.objectPosition = p.pos;
     const line = $('[data-pd-line]');
     line.textContent = L.name;
     // Back: return to where the visitor came from on this site, otherwise to the piece's line
@@ -825,7 +826,7 @@
     const list = (ids.length ? ids : Wish.get()).map((id) => D.byId[id]).filter(Boolean);
     const ul = $('[data-inq-list]');
     ul.innerHTML = list.map((p) => `<li class="inq__item">
-        <a class="inq__thumb" href="product.html?id=${p.id}"><img src="${p.img}" alt="" decoding="async" width="925" height="1000"></a>
+        <a class="inq__thumb" href="product.html?id=${p.id}"><img style="object-position:${p.pos}" src="${p.img}" alt="" decoding="async" width="925" height="1000"></a>
         <div><p class="inq__name">${esc(p.name)}</p><p class="inq__meta">${esc(D.lines[p.line].name)} · ${esc(p.material)}</p></div>
       </li>`).join('');
     $('[data-inq-none]').hidden = list.length > 0;
