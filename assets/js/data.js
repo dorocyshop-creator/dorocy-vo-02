@@ -79,7 +79,7 @@ window.DOROCY = {
       ['Weave Marquise Ring, Small', 'The smaller Weave Marquise Ring, with the same marquise-shaped diamond motif on woven gold.', K14, LAB, 'r13'],
       ['Weave Marquise Halo Ring', 'A marquise-cut diamond rises above the woven gold of the band, surrounded by smaller diamonds.', K18, LAB, 'r14'],
       ['Weave Marquise Halo Necklace', 'A marquise-cut diamond surrounded by smaller diamonds, on a gold chain.', K18, LAB, 'r15'],
-      ['Weave Ring, Large', 'A ring that wraps the finger in gold textured like woven thread, with bands of diamonds bringing light into its rhythm.', K14, LAB, 'placeholder'],
+      ['Weave Ring, Large', 'A ring that wraps the finger in gold textured like woven thread, with bands of diamonds bringing light into its rhythm.', K14, LAB, 'r16'],
       ['Weave Huggie Earrings, Medium', 'Huggie earrings in woven gold, crossed by bands of diamonds that gather light where the rhythm pauses.', K14, LAB, 'r17'],
       ['Weave Line Necklace', 'The rhythm of a single gold thread, woven along the neckline, with bands of diamonds bringing light to the front.', K14, LAB, 'r18'],
       ['Weave Line Bracelet', 'The bracelet version of the Weave Line Necklace, with bands of diamonds set between the woven gold.', K14, LAB, 'r19']
