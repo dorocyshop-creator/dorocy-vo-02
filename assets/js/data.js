@@ -14,7 +14,7 @@ const TURQ = 'Turquoise, natural diamond (lab-grown diamond)';
 window.DOROCY = {
   contact: {
     email: 'dorocyshop@gmail.com',
-    sendUrl: '',   // Google Apps Script web app address (ends in /exec). Empty: Send opens the visitor's mail app instead
+    sendUrl: 'https://script.google.com/macros/s/AKfycbwZFWSWXMVyxBVsnNDlUwJh_adz2mHy3ZgxFOZVtp5Jq2F-ShF0ujuVaZ6jikixt8ap/exec',   // Google Apps Script web app address (ends in /exec). Empty: Send opens the visitor's mail app instead
     whatsapp: '+82 10 8402 2520',
     whatsappHref: 'https://wa.me/821084022520'
   },
