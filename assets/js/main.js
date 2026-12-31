@@ -779,8 +779,6 @@
     document.title = `${p.name} — DOROCY`;
     const img = $('[data-pd-img]');
     img.src = p.img; img.alt = p.name; img.style.objectPosition = p.pos;
-    const line = $('[data-pd-line]');
-    line.textContent = L.name;
     // Back: return to where the visitor came from on this site, otherwise to the piece's line
     const back = $('[data-pd-back]');
     back.href = `collection.html?line=${p.line}`;
