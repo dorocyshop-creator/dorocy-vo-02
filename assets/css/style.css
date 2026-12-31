@@ -14,6 +14,8 @@
   --serif: 'Noto Serif KR', 'Noto Serif', Georgia, serif;
   /* Type scale in the golden ratio: a step is x1.618, the small sizes go by half steps (x1.272).
      The middle value is the size at 1440px wide (16px body); the floor is the same ladder from 14px. */
+  --piece: clamp(16px, 4px + .8333vw, 27px);   /* piece names and type filter: 16 at 1440, 20 at 1920 (Figma) */
+  --piece-mat: clamp(12px, 6px + .4167vw, 18px);   /* materials: 12 at 1440, 14 at 1920 (Figma) */
   --t0: clamp(12px, .903vw, 17px);      /* captions, materials  13 */
   --t1: clamp(14px, 1.111vw, 21px);     /* body                 16 */
   --t2: clamp(16px, 1.389vw, 27px);     /* piece names          20 */
@@ -264,8 +266,8 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .card:hover .card__img img { transform: scale(1.035); }
 .card__body { padding: clamp(10px, .9vw, 18px) clamp(4px, .5vw, 10px) 0; padding: round(nearest, clamp(10px, .9vw, 18px), 4px) round(nearest, clamp(4px, .5vw, 10px), 4px) 0; }
-.card__name { font-weight: 500; font-size: var(--t2); line-height: 1.3; }
-.card__mat { margin-top: clamp(2px, .3vw, 6px); margin-top: round(nearest, clamp(2px, .3vw, 6px), 4px); font-size: var(--t0); color: var(--ink-4); }
+.card__name { font-weight: 500; font-size: var(--piece); line-height: 1.3; }
+.card__mat { margin-top: clamp(2px, .3vw, 6px); margin-top: round(nearest, clamp(2px, .3vw, 6px), 4px); font-size: var(--piece-mat); color: var(--ink-4); }
 .heart {
   position: absolute;
   /* Figma: 60×60 hit area, 8px from the top-right of a 444px card; 40px icon, 2px white outline */
@@ -279,7 +281,10 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 }
 .heart svg { width: 66.67%; height: auto; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: fill .25s, transform .25s var(--ease); }
 .heart:hover svg { fill: rgba(255, 255, 255, .35); }
-.heart[aria-pressed="true"] svg { fill: #fff; }
+.heart[aria-pressed="true"] svg { fill: #f33f3f; stroke: none; }
+.heart.is-bounce svg { animation: heart-bounce .5s ease-out; }   /* one bounce, at the moment a piece is saved */
+@keyframes heart-bounce { 0% { scale: .8; } 40% { scale: 1.28; } 70% { scale: .94; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .heart.is-bounce svg { animation: none; } }
 .heart:active svg { transform: scale(.86); }
 
 /* About ------------------------------------------------------------------ */
@@ -354,26 +359,26 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 }
 
 /* Floating nav ----------------------------------------------------------- */
-.glass {   /* Figma "Floating Nav": flat 26% white over a soft blur, one light rim, one shadow */
+.glass {   /* Figma "Floating Nav" glass: clear, 26% white. main.js adds the bent edge where the browser can draw it */
   position: relative;
   background-color: rgba(255, 255, 255, .26);
-  -webkit-backdrop-filter: blur(18px);
-  backdrop-filter: blur(18px);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, .55), 0 8px 24px rgba(0, 0, 0, .14);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 8px 12px -6px rgba(20, 24, 30, .05), 0 8px 24px rgba(0, 0, 0, .14);
 }
-.glass::before {
+.glass::before {   /* light rim, fading at the top right and bottom left corners */
   content: '';
   position: absolute;
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .18) 50%, rgba(255, 255, 255, .5));
+  background: linear-gradient(to bottom right, rgba(255, 255, 255, .95) 0 38%, rgba(255, 255, 255, .25) 49% 51%, rgba(255, 255, 255, .95) 62% 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
 }
-/* --fn is the Wish / Book text size and every box is measured in it. The bar is 191 x 50 on every screen, open or closed. */
+/* --fn is the Wish / Book text size and every box is measured in it. The bar is 204 x 50 on every screen, open or closed. */
 .fnav {
   --fn: 24px;
   position: fixed;
@@ -416,7 +421,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .fnav__item:hover { background-color: rgba(255, 255, 255, .45); }
 .fnav__item[aria-current="page"]::after { content: ''; order: -1; flex: none; width: calc(var(--fn) * .25); height: calc(var(--fn) * .25); border-radius: 50%; background: #e5332b; }
 .fnav__bar {
-  width: calc(var(--fn) * 7.9583);
+  width: calc(var(--fn) * 8.5);
   height: calc(var(--fn) * 2.0833);
   border-radius: calc(var(--fn) * .4167);
   display: flex;
@@ -496,7 +501,7 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .count__label { font-size: var(--t3); font-weight: 300; }
 .count__rule { width: clamp(40px, 4.7vw, 90px); height: 1px; background: var(--ink); opacity: .5; }
 .count__num { font-family: var(--display); font-size: var(--t4); line-height: 1; letter-spacing: 0; }
-.filters { display: flex; gap: clamp(16px, 2.1vw, 40px); gap: round(nearest, clamp(16px, 2.1vw, 40px), 8px); font-family: var(--display); font-size: var(--t3); letter-spacing: 0; color: var(--ink-4); }
+.filters { display: flex; gap: clamp(16px, 1.667vw, 40px); gap: round(nearest, clamp(16px, 1.667vw, 40px), 8px); font-family: var(--serif); font-size: var(--piece); letter-spacing: 0; color: var(--ink-4); }
 .filters button { transition: color .25s; }
 .filters button:hover, .filters button[aria-pressed="true"] { color: var(--ink); }
 .filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
@@ -634,7 +639,6 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
   .catalog__bar { flex-direction: column; align-items: flex-start; }
   .filters { width: 100%; overflow-x: auto; scrollbar-width: none; }
   .filters button { min-height: 44px; }   /* a finger-sized target in height; type and spacing stay the same */
-  .card__mat { font-size: var(--t0); }                                           /* was 9px: readable on a phone */
   .grid { grid-template-columns: repeat(2, 1fr); column-gap: 8px; }
 
   /* Figma "Mobile 430": arch 251x275 and necklace 127x127 fill the width, on one baseline */
@@ -730,15 +734,15 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .pd__name { margin-top: 4px; font-family: var(--display); font-size: var(--t5); line-height: 1.3; letter-spacing: -0.02em; }
 .pd__desc { margin-top: clamp(12px, 1.25vw, 24px); margin-top: round(nearest, clamp(12px, 1.25vw, 24px), 4px); max-width: 880px; font-weight: 500; font-size: var(--t1); line-height: 1.45; }
 .pd__mat { margin-top: clamp(12px, 1.04vw, 20px); margin-top: round(nearest, clamp(12px, 1.04vw, 20px), 4px); font-size: var(--t0); line-height: 1.4; color: var(--ink-3); }
-.pd__actions { margin-top: clamp(20px, 2.1vw, 40px); margin-top: round(nearest, clamp(20px, 2.1vw, 40px), 8px); display: flex; gap: clamp(20px, 2.1vw, 40px); gap: round(nearest, clamp(20px, 2.1vw, 40px), 8px); }
-.pd__wish, .pd__book { font-family: var(--display); font-size: var(--t2); line-height: 1.3; transition: opacity .3s; }
+.pd__actions { margin-top: clamp(32px, 6.5vw, 80px); margin-top: round(nearest, clamp(32px, 6.5vw, 80px), 8px); display: flex; gap: clamp(20px, 2.1vw, 40px); gap: round(nearest, clamp(20px, 2.1vw, 40px), 8px); }
+.pd__wish, .pd__book { font-family: var(--display); font-size: 32px; line-height: 1.3; transition: opacity .3s; }
 .pd__wish:hover, .pd__book:hover { opacity: .55; }
 
 .related { display: grid; grid-template-columns: clamp(140px, 17.5vw, 335px) 1fr; padding: clamp(80px, 9.4vw, 180px) 0 clamp(100px, 10vw, 200px); padding: round(nearest, clamp(80px, 9.4vw, 180px), 8px) 0 round(nearest, clamp(100px, 10vw, 200px), 8px); }
 .related__side { display: flex; flex-direction: column; padding-left: clamp(20px, 3.125vw, 60px); padding-left: round(nearest, clamp(20px, 3.125vw, 60px), 8px); }
 .related__title { font-family: var(--display); font-size: var(--t5); line-height: 1.3; }
 .related__rule { width: 1px; flex: 1; min-height: 80px; margin: clamp(16px, 1.56vw, 30px) 0 clamp(16px, 1.56vw, 30px) 20px; margin: round(nearest, clamp(16px, 1.56vw, 30px), 4px) 0 round(nearest, clamp(16px, 1.56vw, 30px), 4px) 20px; background: #111; transform: scaleY(var(--fall, 1)); transform-origin: top center; will-change: transform; }
-.related__cap { font-family: var(--display); font-size: var(--t2); line-height: 1.3; letter-spacing: -0.02em; }
+.related__cap { font-family: var(--display); font-size: calc(var(--t2) * 1.25); line-height: 1.3; letter-spacing: -0.02em; color: #333; }   /* condensed face: 1.25x reads the same size as the piece names beside it */
 .related__rail { grid-auto-columns: clamp(170px, 26vw, 500px); gap: clamp(20px, 2.1vw, 40px); gap: round(nearest, clamp(20px, 2.1vw, 40px), 8px); padding-left: 0; scroll-padding-left: 0; }
 .related__rail .card__img { aspect-ratio: 500 / 438; }
 
@@ -983,11 +987,12 @@ body[data-page="inquiry"] main { padding-top: 0; }
 
 /* Phone roles on the same ladder (Figma "황금비" 430): 12 · 14 · 18 · 23 · 37 · 60 */
 @media (max-width: 768px) {
-  :root { --t0: 12px; --t1: 14px; --t2: 14px; --t3: 18px; --t4: 37px; --t5: 37px; --t6: 60px; }
+  :root { --piece: 14px; --piece-mat: 12px; --t0: 12px; --t1: 14px; --t2: 14px; --t3: 18px; --t4: 37px; --t5: 37px; --t6: 60px; }
   .pieces__link, .back-link, .inq__back, .count__num { font-size: 23px; }
   .wl-bar__inquire, .wl-bar__count, .book__send { font-size: 37px; }
 }
 
 @media (max-width: 768px) {   /* condensed-face links and small headings stay a step up from body */
-  .pd__wish, .pd__book, .related__cap, .wl-bar__cancel, .wl-group__title, .inquire, .search__close, .inquire a { font-size: var(--t3); }
+  .pd__wish, .pd__book { font-size: 24px; }
+  .related__cap, .wl-bar__cancel, .wl-group__title, .inquire, .search__close, .inquire a { font-size: var(--t3); }
 }

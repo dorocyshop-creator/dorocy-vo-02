@@ -67,6 +67,12 @@
     if (!b) return;
     e.preventDefault();
     Wish.toggle(b.dataset.heart);
+    b.classList.remove('is-bounce');
+    if (Wish.has(b.dataset.heart)) {
+      void b.offsetWidth;   // lets a quick second save bounce again
+      b.classList.add('is-bounce');
+      b.addEventListener('animationend', () => b.classList.remove('is-bounce'), { once: true });
+    }
   });
 
   /* ---------- Toast ---------- */
@@ -137,6 +143,93 @@
       const a = $(`.fnav__item[data-line="${current}"]`, nav);
       if (a) a.setAttribute('aria-current', 'page');
     }
+  }
+
+  /* ---------- Glass edge of the floating nav ----------
+     Bends what lies behind the outer 18px of each glass piece (Figma: refraction .84, depth 18, dispersion).
+     Only Chromium draws SVG filters on a backdrop; other browsers keep the plain blur from the stylesheet. */
+  function initGlass() {
+    const chromium = navigator.userAgentData
+      ? navigator.userAgentData.brands.some((b) => b.brand === 'Chromium')
+      : navigator.userAgent.includes(' Chrome/');
+    const els = $$('.glass');
+    if (!chromium || !els.length || !window.ResizeObserver) return;
+    const NS = 'http://www.w3.org/2000/svg';
+    const DEPTH = 18, BEND = 0.84, SCALE = 32;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.style.cssText = 'position:absolute;width:0;height:0';
+    document.body.append(svg);
+
+    // Red shifts sideways, green up and down, 128 means no shift
+    const drawMap = (w, h) => {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      const img = ctx.createImageData(w, h);
+      const depth = Math.min(DEPTH, h / 2);
+      const radius = depth;   // rounder than the box itself, so the bend turns the corners without a crease
+      for (let y = 0; y < h; y += 1) {
+        for (let x = 0; x < w; x += 1) {
+          const px = x + 0.5 - w / 2;
+          const py = y + 0.5 - h / 2;
+          const qx = Math.abs(px) - w / 2 + radius;
+          const qy = Math.abs(py) - h / 2 + radius;
+          const ox = Math.max(qx, 0);
+          const oy = Math.max(qy, 0);
+          const len = Math.hypot(ox, oy);
+          const inside = radius - len - Math.min(Math.max(qx, qy), 0);   // distance in from the edge
+          let nx = qx > qy ? 1 : 0;
+          let ny = 1 - nx;
+          if (len > 0) { nx = ox / len; ny = oy / len; }
+          const t = Math.min(Math.max(1 - inside / depth, 0), 1);
+          const shift = (t * t * depth * BEND * 255) / SCALE;
+          const i = (y * w + x) * 4;
+          img.data[i] = 128 - Math.sign(px) * nx * shift;
+          img.data[i + 1] = 128 - Math.sign(py) * ny * shift;
+          img.data[i + 2] = 128;
+          img.data[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return c.toDataURL();
+    };
+
+    // Each colour bends by a slightly different amount, which gives the faint dispersion
+    const KEEP = { r: '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0', g: '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0', b: '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0' };
+    const pass = (k, scale) => `<feDisplacementMap in="soft" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G" result="d${k}"/><feColorMatrix in="d${k}" values="${KEEP[k]} 0 0 0 1 0" result="${k}"/>`;
+
+    els.forEach((el, n) => {
+      let filter = null;
+      let last = '';
+      const build = () => {
+        const w = Math.round(el.offsetWidth);
+        const h = Math.round(el.offsetHeight);
+        const size = `${w}x${h}`;
+        if (!w || !h || last === size) return;
+        last = size;
+        if (!filter) {
+          filter = document.createElementNS(NS, 'filter');
+          filter.setAttribute('filterUnits', 'userSpaceOnUse');
+          filter.setAttribute('primitiveUnits', 'userSpaceOnUse');
+          filter.setAttribute('color-interpolation-filters', 'sRGB');
+          filter.setAttribute('x', 0);
+          filter.setAttribute('y', 0);
+          svg.append(filter);
+        }
+        filter.id = `glass-${n}-${size}`;
+        filter.setAttribute('width', w);
+        filter.setAttribute('height', h);
+        filter.innerHTML = `<feImage href="${drawMap(w, h)}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>`
+          + '<feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"/>'
+          + pass('r', SCALE * 1.06) + pass('g', SCALE) + pass('b', SCALE * 0.94)
+          + '<feBlend in="r" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b" mode="screen"/>';
+        el.style.backdropFilter = `url(#${filter.id})`;
+      };
+      new ResizeObserver(build).observe(el);
+      build();
+    });
   }
 
   /* ---------- Search ---------- */
@@ -962,6 +1055,7 @@
     if (page === 'collection') initHeroPush();
     initHeader();
     initFnav();
+    initGlass();
     initSearch();
     initContact();
     initRails();
