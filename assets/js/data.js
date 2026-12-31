@@ -25,14 +25,14 @@ window.DOROCY = {
     weave: {
       name: 'Weave',
       lead: 'The Rhythm of Gold',
-      thumb: IMG + 'line-weave-v2.jpg',
+      thumb: IMG + 'line-weave-v3.jpg',
       sub: 'A single thread of gold is woven into rhythm, and rhythm becomes structure.',
       // Home feature: each set cut and the pieces it shows, in the order they roll in the small box
       sets: [
         ['set-weave-3.jpg', ['Weave Turquoise Bracelet', 'Weave Turquoise Pendant', 'Weave Turquoise Earrings', 'Weave Turquoise Ring']],
         ['set-weave-1.jpg', ['Weave Marquise Halo Ring', 'Weave Marquise Ring, Large', 'Weave Huggie Earrings, Small', 'Weave Line Necklace', 'Weave Line Bracelet']]
       ],
-      hero: IMG + 'hero-weave-silk.jpg',
+      hero: IMG + 'hero-weave-silk-v2.jpg',
       tagline: 'A single thread of gold is woven into rhythm,<br>and rhythm becomes structure.',
       body: 'Weave begins with a single thread of gold. Drawn, crossed and interlaced, the strands build a rhythm that becomes structure. Up close, the gold reads like fine fabric, and where a band of diamonds interrupts the weave, the light gathers.',
       more: 'The collection runs from rings and earrings to pendants, necklaces and bracelets. At its heart, the turquoise set places smooth turquoise cabochons on woven gold, setting textured metal against clear color. The marquise pieces take the same rhythm in a lighter hand with lab-grown diamonds. Each is designed to feel complete on its own or layered with others.'
