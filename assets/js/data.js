@@ -14,6 +14,7 @@ const TURQ = 'Turquoise, natural diamond (lab-grown diamond)';
 window.DOROCY = {
   contact: {
     email: 'dorocyshop@gmail.com',
+    sendUrl: '',   // Google Apps Script web app address (ends in /exec). Empty: Send opens the visitor's mail app instead
     whatsapp: '+82 10 8402 2520',
     whatsappHref: 'https://wa.me/821084022520'
   },
@@ -133,7 +134,7 @@ window.DOROCY = {
         stones: p[3],
         // Which line of the photo stays put when a frame crops it: under the pendant for necklaces,
         // the shared floor line for rings, earrings and bracelets, the centre for the round flat-lay bracelets.
-        pos: /necklace|pendant/i.test(p[0]) ? '50% 81%' : /half-tennis/i.test(p[0]) ? '50% 50%' : '50% 67%',
+        pos: /necklace|pendant/i.test(p[0]) ? '50% 81%' : /half-tennis|marquise halo ring/i.test(p[0]) ? '50% 50%' : '50% 67%',
         img: CARD + (p[4] === 'placeholder' ? 'placeholder.svg' : p[4] + '.jpg'),   // no photo yet: a plain colour tile
         main: !!p[5],
         cats: cats(p[0])

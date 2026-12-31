@@ -671,15 +671,16 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .book__grid { display: grid; grid-template-columns: 1fr 1fr; }
 .book__draft { padding: clamp(20px, 1.05vw, 20px) clamp(24px, 3.6vw, 70px) 0 0; padding: round(nearest, clamp(20px, 1.05vw, 20px), 4px) round(nearest, clamp(24px, 3.6vw, 70px), 8px) 0 0; border-right: 1px solid #acacac; }
 .book__h { font-weight: 500; font-size: var(--t3); line-height: 1.3; }
-.book__lead { margin-top: clamp(14px, 1.9vw, 37px); margin-top: round(nearest, clamp(14px, 1.9vw, 37px), 8px); font-size: var(--t1); color: #484848; }
+.book__lead { text-wrap: balance; margin-top: clamp(14px, 1.9vw, 37px); margin-top: round(nearest, clamp(14px, 1.9vw, 37px), 8px); font-size: var(--t1); color: #484848; }
 .book__meta { margin-top: clamp(28px, 2.6vw, 50px); margin-top: round(nearest, clamp(28px, 2.6vw, 50px), 8px); }
 .book__meta div { display: grid; grid-template-columns: clamp(80px, 6.7vw, 129px) 1fr; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #cdcdcd; }
 .book__meta div:first-child { padding-top: 0; }
 .book__meta dt { font-size: var(--t1); color: #4e4e4e; }
 .book__meta dd { margin: 0; font-weight: 500; font-size: var(--t1); }
 .book__preview { margin-top: clamp(20px, 1.3vw, 24px); margin-top: round(nearest, clamp(20px, 1.3vw, 24px), 4px); }
+.book__preview .book__meta { margin-top: 8px; }
+.book__preview .book__meta dd { white-space: pre-line; overflow-wrap: anywhere; }
 .book__preview-label { font-weight: 500; font-size: var(--t1); }
-.book__preview-body { margin-top: 8px; white-space: pre-line; font-size: var(--t1); color: #484848; }
 .book__form { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(18px, 2vw, 39px); column-gap: round(nearest, clamp(18px, 2vw, 39px), 8px); row-gap: clamp(22px, 1.5vw, 28px); row-gap: round(nearest, clamp(22px, 1.5vw, 28px), 4px); align-content: start; padding: clamp(28px, 3.1vw, 60px) 0 0 clamp(24px, 3.7vw, 71px); padding: round(nearest, clamp(28px, 3.1vw, 60px), 8px) 0 0 round(nearest, clamp(24px, 3.7vw, 71px), 8px); }
 .field { display: flex; flex-direction: column; gap: clamp(6px, .52vw, 10px); gap: round(nearest, clamp(6px, .52vw, 10px), 4px); min-width: 0; }
 .field--wide { grid-column: 1 / -1; }
@@ -705,11 +706,17 @@ body:not([data-page="home"]) main { padding-top: var(--header-h); }
 .field textarea:focus::placeholder { color: transparent; }   /* the suggested message clears as soon as the cursor is in the box */
 .field input:focus, .field textarea:focus { border-color: var(--ink); }
 .field input[type="date"]:invalid, .field input[type="time"]:invalid { color: #5c5c5c; }
-.field.is-error input { border-color: #b3261e; }
+.field.is-error input, .field.is-error textarea { border-color: #b3261e; }
 .book__error { grid-column: 1 / -1; font-size: var(--t0); color: #b3261e; }
 .book__actions { grid-column: 1 / -1; display: flex; justify-content: flex-end; margin-top: clamp(4px, .5vw, 10px); margin-top: round(nearest, clamp(4px, .5vw, 10px), 4px); }
 .book__send { font-family: var(--display); font-size: var(--t5); line-height: 1.3; letter-spacing: 0; transition: opacity .3s; }
 .book__send:hover { opacity: .55; }
+.book__send:disabled { opacity: .45; cursor: default; }
+/* shown in the form's own place once it has been sent */
+.sent { grid-column: 1 / -1; outline: 0; }
+.sent__title { font-family: var(--display); font-weight: 400; font-size: var(--t5); line-height: 1.3; }
+.sent__text { margin-top: 8px; font-size: var(--t1); color: #484848; overflow-wrap: anywhere; }
+.sent__link { display: inline-block; margin-top: 32px; font-size: var(--t1); }
 
 @media (max-width: 768px) {
   .book__grid { grid-template-columns: 1fr; }
@@ -855,7 +862,6 @@ body[data-page="wishlist"] .site-header { display: none; }
 .inq__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .inq__thumb:hover img { transform: scale(1.035); }
 .inq__name { margin-top: 8px; font-weight: 500; font-size: var(--t1); line-height: 1.3; }
-.inq__meta { margin-top: 2px; font-size: var(--t0); color: var(--ink-4); }
 .inq__none { margin-top: 32px; color: var(--ink-3); }
 .inq__panel { border-left: 1px solid #acacac; }
 .inq__head { padding: clamp(24px, 2.08vw, 40px) clamp(20px, 4.17vw, 80px) clamp(24px, 2.08vw, 40px) clamp(20px, 5.8vw, 111px); padding: round(nearest, clamp(24px, 2.08vw, 40px), 8px) round(nearest, clamp(20px, 4.17vw, 80px), 8px) round(nearest, clamp(24px, 2.08vw, 40px), 8px) round(nearest, clamp(20px, 5.8vw, 111px), 8px); text-align: center; border-bottom: 1px solid #acacac; }

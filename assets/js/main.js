@@ -821,13 +821,56 @@
       .map((x) => card(x, { heart: false })).join('');
   }
 
+  /* ---------- Send a form straight from the page ----------
+     Posts to the maison's own Google Apps Script, which mails it on. Without an address (or if it fails)
+     the visitor's mail app is offered with the same text. */
+  let lastSend = { key: '', id: '' };
+  async function sendForm(form, data, mailto, done) {
+    if (!D.contact.sendUrl) { location.href = mailto; return; }
+    if (form.dataset.busy === '1') return;
+    const btn = $('.book__send', form);
+    const err = $('[data-error]');
+    const label = btn.innerHTML;
+    const key = JSON.stringify(data);
+    if (key !== lastSend.key) lastSend = { key, id: `${Date.now()}-${Math.random().toString(36).slice(2, 10)}` };   // a retry of the same text keeps its id, so it is never mailed twice
+    const busy = (on) => {
+      form.dataset.busy = on ? '1' : '0';
+      form.setAttribute('aria-busy', on);
+      btn.disabled = on;
+      $$('input, textarea', form).forEach((i) => { i.readOnly = on; });
+      btn.innerHTML = on ? 'Sending' : label;
+    };
+    busy(true);
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 25000);
+    try {
+      const res = await fetch(D.contact.sendUrl, { method: 'POST', body: JSON.stringify({ ...data, id: lastSend.id }), signal: stop.signal });   // plain text body: no CORS preflight
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error);
+      form.innerHTML = `<div class="sent" tabindex="-1" role="status">
+          <h2 class="sent__title">Thank you</h2>
+          <p class="sent__text">${done}<br>We’ll reply to ${esc(data.email)}.</p>
+          <a class="sent__link u" href="index.html">Back to home</a>
+        </div>`;
+      form.setAttribute('aria-busy', false);
+      $('.sent', form).focus({ preventScroll: true });
+      form.scrollIntoView({ block: 'nearest' });
+    } catch (e) {
+      busy(false);
+      err.innerHTML = `We couldn’t send your message. Please try again, or <a class="u" href="${esc(mailto)}">email us directly</a>.`;
+      err.hidden = false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   function inquiry() {
     const ids = (new URLSearchParams(location.search).get('ids') || '').split(',').filter((id) => D.byId[id]);
     const list = (ids.length ? ids : Wish.get()).map((id) => D.byId[id]).filter(Boolean);
     const ul = $('[data-inq-list]');
     ul.innerHTML = list.map((p) => `<li class="inq__item">
         <a class="inq__thumb" href="product.html?id=${p.id}"><img style="object-position:${p.pos}" src="${p.img}" alt="" decoding="async" width="925" height="1000"></a>
-        <div><p class="inq__name">${esc(p.name)}</p><p class="inq__meta">${esc(D.lines[p.line].name)} · ${esc(p.material)}</p></div>
+        <div><p class="inq__name">${esc(p.name)}</p></div>
       </li>`).join('');
     $('[data-inq-none]').hidden = list.length > 0;
 
@@ -866,7 +909,13 @@
         '',
         'Thank you.'
       ].join('\n');
-      location.href = `mailto:${D.contact.email}?subject=${encodeURIComponent('Wishlist inquiry')}&body=${encodeURIComponent(body)}`;
+      sendForm(form, {
+        type: 'wishlist',
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        message: f.message.value.trim(),
+        pieces: list.map((p) => `${p.name} (${D.lines[p.line].name}) — ${p.material}`)
+      }, `mailto:${D.contact.email}?subject=${encodeURIComponent('Wishlist inquiry')}&body=${encodeURIComponent(body)}`, 'Your inquiry has been sent.');
     });
   }
 
@@ -875,20 +924,8 @@
     const params = new URLSearchParams(location.search);
     const line = D.lines[params.get('line')] ? D.lines[params.get('line')].name : '';
     const msg = form.elements.message;
-    const preset = line ? `I’d like to book a meeting about the ${line} collection.` : '';
+    const preset = line ? `I’d like to know more about the ${line} collection.` : '';
     if (preset) msg.placeholder = preset;                        // a suggestion that clears as soon as they type, not text to delete
-
-    // Date / time: show the designed placeholder, switch to the native picker on focus
-    $$('[data-type]', form).forEach((i) => {
-      const native = () => { if (i.type !== i.dataset.type) { i.type = i.dataset.type; try { i.showPicker(); } catch (_) {} } };
-      i.addEventListener('focus', native);
-      i.addEventListener('pointerdown', native);
-      i.addEventListener('blur', () => { if (!i.value) i.type = 'text'; });
-    });
-
-    // Earliest selectable date: tomorrow
-    const t = new Date(); t.setDate(t.getDate() + 1);
-    form.elements.date.min = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
 
     // Close: go back when we came from this site, otherwise home
     const close = $('[data-close]');
@@ -900,24 +937,16 @@
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.target.closest('input, textarea')) close.click(); });
 
-    const fmtDate = (v) => v ? new Date(v + 'T00:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
-    const fmtTime = (v) => {
-      if (!v) return '';
-      const [h, m] = v.split(':').map(Number);
-      return `${(h % 12) || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'} KST`;
-    };
     function draft() {
       const f = form.elements;
       const name = f.name.value.trim();
       const lines = [
-        'Hello DOROCY BM team,',
+        'Hello DOROCY,',
         '',
-        f.message.value.trim() || preset || 'I’d like to book a meeting.',
+        f.message.value.trim() || preset,
         '',
         `Name: ${name}`,
         `Reply email: ${f.email.value.trim()}`,
-        `Preferred date: ${fmtDate(f.date.value)}`,
-        `Preferred time: ${fmtTime(f.time.value)}`,
         '',
         'Thank you,',
         name
@@ -928,9 +957,13 @@
     const body = $('[data-preview-body]');
     function render() {
       const f = form.elements;
-      const any = [f.name, f.email, f.date, f.time].some((i) => i.value) || (f.message.value.trim() && f.message.value !== preset);
+      const any = [f.name, f.email, f.message].some((i) => i.value.trim());
       preview.hidden = !any;
-      body.textContent = draft();
+      body.innerHTML = [
+        ['Name', f.name.value.trim()],
+        ['Email', f.email.value.trim()],
+        ['Message', f.message.value.trim() || preset]
+      ].filter((r) => r[1]).map((r) => `<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('');
     }
     form.addEventListener('input', (e) => {
       render();
@@ -942,17 +975,24 @@
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const err = $('[data-error]');
-      const bad = [form.elements.name, form.elements.email, form.elements.date, form.elements.time].filter((i) => !i.checkValidity() || !i.value.trim());
+      const bad = [form.elements.name, form.elements.email].filter((i) => !i.checkValidity() || !i.value.trim());
+      if (!msg.value.trim() && !preset) bad.push(msg);
       $$('.field', form).forEach((fl) => fl.classList.remove('is-error'));
       bad.forEach((i) => i.closest('.field').classList.add('is-error'));
       if (bad.length) {
-        err.textContent = 'Please fill in your name, a valid reply email, and a preferred date and time.';
+        err.textContent = 'Please fill in your name, a valid reply email, and a message.';
         err.hidden = false;
         bad[0].focus();
         return;
       }
       err.hidden = true;
-      location.href = `mailto:${D.contact.email}?subject=${encodeURIComponent('Meeting booking request')}&body=${encodeURIComponent(draft())}`;
+      const f = form.elements;
+      sendForm(form, {
+        type: 'consultation',
+        name: f.name.value.trim(),
+        email: f.email.value.trim(),
+        message: f.message.value.trim() || preset
+      }, `mailto:${D.contact.email}?subject=${encodeURIComponent('Email consultation')}&body=${encodeURIComponent(draft())}`, 'Your inquiry has been sent.');
     });
   }
 
@@ -992,7 +1032,8 @@
     }
     function setSelecting(on) {
       selecting = on;
-      if (!on) picked.clear();
+      picked.clear();
+      if (on) items().forEach((p) => picked.add(p.id));   // starts with every piece chosen; a tap leaves one out
       syncBar();
     }
     function inquire(e) {
@@ -1036,8 +1077,9 @@
       const b = e.target.closest('[data-remove]');
       if (!b) return;
       const id = b.dataset.remove;
+      const was = picked.has(id);
       const at = Wish.remove(id);
-      toast('Removed from your wishlist', { label: 'Undo', run: () => Wish.add(id, at) });
+      toast('Removed from your wishlist', { label: 'Undo', run: () => { if (selecting && was) picked.add(id); Wish.add(id, at); } });
     });
     document.addEventListener('wish:change', render);
     window.addEventListener('storage', render);
